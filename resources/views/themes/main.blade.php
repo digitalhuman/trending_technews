@@ -38,12 +38,5 @@
         </footer>
     </article>
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8988498339215782"
-            crossorigin="anonymous" defer="defer"></script>
-    <script>
-        (adsbygoogle = window.adsbygoogle || []).push({
-            google_ad_client: "pub-8988498339215782",
-            enable_page_level_ads: true
-        });
-    </script>
+
 </body>
