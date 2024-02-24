@@ -18,7 +18,19 @@ class Kernel extends ConsoleKernel
         //$schedule->command("twitter:refresh_token")
         //    ->everyThirtyMinutes();
 
+        $schedule->command("rss:read securitymag")
+            ->hourly();
+
+        $schedule->command("rss:read krebsonsec")
+            ->hourly();
+
+        $schedule->command("rss:read thehackernews")
+            ->hourly();
+
         $schedule->command("google:trends")
+            ->everyTenMinutes();
+
+        $schedule->command("sitemap:create")
             ->everyTenMinutes();
     }
 

@@ -6,6 +6,8 @@
         $keywords = $news->keywords;
     }
 ?>
+@section("seo_title", substr($news->title,0,69))
+@section("seo_description", substr($news->description,0,159))
 @section("title", $news->title)
 @section("description", $news->description)
 @section("pubDate", $news->published_at)
@@ -17,19 +19,24 @@
     @if(count($news->sources) > 0)
         <ul class="keywords">
             @foreach($news->sources as $source)
+                @php($parts = parse_url($source))
+                <?php if(isset($parts["host"])): ?>
                 <li>
                     <h3>
-                        <span class="label label-default">{{$source}}</span>
+                        <span class="label label-default">
+                            <a class="text-white" href="{{$source}}" title="{{$parts["host"]}}" target="_blank">{{$parts["host"]}}</a>
+                        </span>
                     </h3>
                 </li>
+                <?php endif; ?>
             @endforeach
         </ul>
     @endif
 @endsection
 @section("seo_keywords", join(",", $keywords))
-@if(count($news->img_urls) > 0)
+@if(is_array($news->img_urls) && count($news->img_urls) >= 1)
     <?php
-        list($width, $height) = getimagesize($news->img_urls[0]);
+        list($width, $height) = getimagesize(current($news->img_urls));
     ?>
     @section("seo_image", $news->img_urls[0])
     @section("seo_image_width", $width)
@@ -50,7 +57,11 @@
         @foreach($keywords as $keyword)
             <li>
                 <h3>
-                    <span class="label label-default">{{$keyword}}</span>
+                    <a class="label label-default"
+                       href="{{route("nieuws-overzicht-by-tag", ["tag" => $keyword])}}"
+                       title="Hashtag {{$keyword}}">
+                        {{$keyword}}
+                    </a>
                 </h3>
             </li>
         @endforeach

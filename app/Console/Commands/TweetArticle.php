@@ -74,7 +74,7 @@ class TweetArticle extends Command
                     "year" => $article->published_at->format("Y"),
                     "month" => $article->published_at->format("m"),
                     "id" => $article->id,
-                    "title" => rawurlencode(trim($article->title))
+                    "title" => rawurlencode(trim($article->slug))
                 ]);
 
                 $settings = [
@@ -102,7 +102,7 @@ class TweetArticle extends Command
                         'text' => "{$article->title} {$url} {$hashtags}"
                     ]);
 
-                Artisan::call("post:linkedin", ["article_id" => $id]);
+                //Artisan::call("post:linkedin", ["article_id" => $id]);
             }
         }
 

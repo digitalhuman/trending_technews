@@ -10,26 +10,25 @@ $articles = \App\Models\TrendingNews::whereRaw("YEAR(published_at)={$year}")
     ->whereRaw("MONTH(published_at)={$month}")
     ->orderBy("views", "DESC")
     ->get()
-    ->take(15);
+    ->take(20);
 $date = new DateTime("1-{$month}-{$year}");
 
-$maand_string = \App\Models\TrendingNews::formatDate($date->format("Y-m-d"), "MMMM yyyy");
 ?>
 @if(count($articles) > 0)
-    <h2>Meest gelezen trending nieuws van {{$maand_string}}</h2>
+    <h2 class="h2">Meest gelezen trending nieuws</h2>
     <ul class="keywords">
         @foreach($articles as $article)
             <li>
-                    <?php
-                    $url = route("show.nieuws.article", [
-                        "id" => $article->id,
-                        "title" => $article->title,
-                        "year" => $article->published_at->format("Y"),
-                        "month" => $article->published_at->format("m"),
-                    ]);
-                    ?>
+                <?php
+                $url = route("show.nieuws.article", [
+                    "id" => $article->id,
+                    "title" => $article->slug,
+                    "year" => $article->published_at->format("Y"),
+                    "month" => $article->published_at->format("m"),
+                ]);
+                ?>
                 <a class="text-dark" href="{{$url}}" title="{{$article->title}}">
-                    <h1 class="h1">{{$article->title}}</h1>
+                    <h3 class="h3">{{$article->title}}</h3>
                     <span class="label label-info"><?=\App\Models\TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))?></span>
                 </a>
             </li>

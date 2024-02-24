@@ -12,6 +12,72 @@ class NewsController extends Controller
 {
     /**
      * @param Request $request
+     * @param string $tag
+     * @return void
+     */
+    public function byTag(Request $request, string $tag)
+    {
+        if(empty($tag)){
+            abort(404);
+        }
+
+        $articles = TrendingNews::tag($tag)
+            ->orderBy("published_at", "DESC")
+            ->get()
+            ->take(50);
+
+        return view("nieuws-overzicht-tag")
+                ->with("tag", $tag)
+                ->with("articles", $articles);
+    }
+
+    /**
+     * @param Request $request
+     * @return Application|Factory|View
+     */
+    public function all(Request $request, string $maand = "", int $year = 0)
+    {
+        //Set year
+        $year = ($year > 0 ? $year : date("Y"));
+
+        if(empty($maand)){
+            $maand = date("m");
+        }else {
+            /** @var \IntlDateFormatter $dformat */
+            $dformat = TrendingNews::getPresentationDateFormatter("MMMM");
+            $ts = datefmt_parse($dformat, $maand);
+
+            $maand = date("n", $ts);
+        }
+        $datum = mktime(
+            date("h"),
+            date("i"),
+            date("s"),
+            date("m"),
+            date("d"),
+            $year
+        );
+        $maand_string = TrendingNews::formatDate(date("Y-m-d", $datum), "MMMM yyyy");
+
+        $articles = TrendingNews::month($maand, $year)
+            ->orderBy("published_at", "DESC")
+            ->get()
+            ->take(50);
+
+        if($articles->count() === 0){
+            $articles = TrendingNews::month($maand, date("Y"))
+                ->orderBy("published_at", "DESC")
+                ->get()
+                ->take(50);
+        }
+
+        return view("nieuws-overzicht")
+            ->with("articles", $articles)
+            ->with("maand", $maand_string);
+    }
+
+    /**
+     * @param Request $request
      * @return Application|Factory|View
      */
     public function index(Request $request)
@@ -54,9 +120,13 @@ class NewsController extends Controller
         }
 
         $news = TrendingNews::find($id);
-        $news->increaseViews();
+        if(!empty($news)) {
+            $news->increaseViews();
+        }else{
+            abort(404);
+        }
 
-        return view("laatste-nieuws")
+        return view("show-nieuws")
             ->with("news", $news);
     }
 }

@@ -22,7 +22,7 @@ class PostLinkedIN extends Command
      */
     protected $description = 'Post to LinkedIN';
 
-    protected $access_token = "AQX5pySGAKpc9JGWr2R6jRQ5-qVH12yHWgyQIgg-_HybRhttknSMcErHtPuPH_-KrLtIKISOdnIiEcWeoQYwP1cf6oPPyjEcXgmtG7asqvk5QgHHSzfVA4VujJQsFnCshIr2ZkgWWMpXmDyInGTnrFxHYJ2h9KvV6BoQi5jmNBZSmrT0clZiGTQRS8gES7Dsop-O1lby1Rz_-TSOcJYDC7sF5F9nJY8_foBT0Tkpo6GysBYc0Cp7o3MVsZuCeoj0Hgs4cyxdCkiIrf7jDj5rfsL8Ti9ziZXbHocAQtf78EVYKqeIfPTTCawG7yaPoVIIPgGRuUSQ11ItowqQQXuvBO71CjbXBQ";
+    protected $access_token = "AQVgkUlN84oIdYLAHTtmPzLiIXRokFT3odSbt5PTcOZhozk_6r5HupJhik--JJEtqFY8ACS9IoTAPBgJo7E1ezx46BY81ptgbma9nnC9hGbKPvYaKe3E6fVwxhu1iRPuXLffc_WY8QsQz5URT2nIj75YFoA8vn8Oh2fnpVgBXsLii-B2TepRB7LUoY8jfRHNWBVp47DjB7eWAvJ5aiW_zVR_XJ1k76IMVlPtzejN615dANg8BDdgfxrjPZZbsZRSu6mIWCUB6_cMo5j-TpJGpklBrWk7yoIKvMh-KyXyl-werIUAWI_i5R4XsYJbs3iOzr0CrBW6UQDCo1vByO-hpXTloYvaIA";
 
     protected $urn = "S3LA0Owzn1";
 
@@ -53,7 +53,7 @@ class PostLinkedIN extends Command
                     "year" => $article->published_at->format("Y"),
                     "month" => $article->published_at->format("m"),
                     "id" => $article->id,
-                    "title" => rawurlencode(trim($article->title))
+                    "title" => rawurlencode(trim($article->slug))
                 ]);
 
                 if(is_array($article->keywords)) {
@@ -71,19 +71,19 @@ class PostLinkedIN extends Command
                     "specificContent" => [
                         "com.linkedin.ugc.ShareContent" => [
                             "shareCommentary" => [
-                                "text" => "{$article->title} $url {$hashtags}"
+                                "text" => "{$article->title} {$hashtags}"
                             ],
                             "shareMediaCategory" => "ARTICLE",
                             "media" => [
                                 [
                                     "status"=> "READY",
-                                    "description"=> [
-                                        "text" => "{$article->description} {$hashtags}"
-                                    ],
-                                    "originalUrl"=> $url,
-                                    "title"=> [
-                                        "text"=> "$article->title"
-                                    ]
+                                    //"description"=> [
+                                    //    "text" => "{$article->description} {$hashtags}"
+                                    //],
+                                    "originalUrl" => "{$url}",
+                                    //"title"=> [
+                                    //    "text"=> "{$article->title}"
+                                    //]
                                 ]
                             ],
                         ],
@@ -99,6 +99,8 @@ class PostLinkedIN extends Command
                         "X-Restli-Protocol-Version" => "2.0.0"
                     ])
                     ->post("https://api.linkedin.com/v2/ugcPosts", $params);
+
+                dd($req->body());
             }
 
         }

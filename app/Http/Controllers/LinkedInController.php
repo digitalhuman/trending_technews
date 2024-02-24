@@ -11,7 +11,7 @@ class LinkedInController extends Controller
 
     protected $client_secret = "Voy4KqEXfS2aPG4q";
 
-    protected $redirect_uri = "https://www.trendingnieuws.nl/oauth/linkedin/callback";
+    protected $redirect_uri = "https://www.trendingtech.news/oauth/linkedin/callback";
 
     /**
      * Get authorization code

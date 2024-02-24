@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Providers\RSSServiceProvider;
+use App\Services\SecurityMagazinService;
+use App\Services\KrebsOnSecurityService;
+use App\Services\TheHackerNewsService;
+use App\Services\TheRecordService;
+use Illuminate\Console\Command;
+
+class ReadRSS extends Command
+{
+    /**
+     * The name and signature of the console command.
+     *
+     * @var string
+     */
+    protected $signature = 'rss:read {provider}';
+
+    /**
+     * The console command description.
+     *
+     * @var string
+     */
+    protected $description = 'Read RSS feed';
+
+    /**
+     * Create a new command instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    /**
+     * Execute the console command.
+     *
+     * @return int
+     */
+    public function handle()
+    {
+        \Log::info("Reading RSS feeds.");
+
+        $provider = $this->argument("provider");
+        switch($provider){
+            case "securitymag":
+                $service = new SecurityMagazinService();
+                break;
+            case "krebsonsec":
+                $service = new KrebsOnSecurityService();
+                break;
+            case "thehackernews":
+                $service = new TheHackerNewsService();
+                break;
+            case "therecord":
+                $service = new TheRecordService();
+                break;
+        }
+        $provider = new RSSServiceProvider($service);
+        $provider->read();
+
+        return 0;
+    }
+}

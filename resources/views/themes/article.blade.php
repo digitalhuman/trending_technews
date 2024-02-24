@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="{{request()->url()}}" />
+    <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="//pagead2.googlesyndication.com"/>
+    
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <title>@yield('seo_title')</title>
+    <meta name="description" content="@yield("seo_description")" />
+    <meta name="keywords" content="@yield("seo_keywords")" />
+    <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+
+    <meta name="revised" content="@yield('pubDate')" />
+    <meta name="dateModified" content="@yield('pubDate')" />
+    <meta name="article:updated_time" content="@yield('pubDate')" />
+    <meta name="article:published_time" content="@yield('pubDate')" />
+    <meta name="distribution" content="global" />
+
+    <meta name="csrf-token" content="<?=csrf_token();?>" />
+    <meta name="googlebot" content="NOODP" />
+
+    <meta property="og:title" content="@yield("title")" />
+    <meta property="og:description" content="@yield("description")" />
+    <meta property="og:url" content="{{request()->url()}}" />
+    <meta property="og:image:width" content="@yield("seo_image_width")" />
+    <meta property="og:image:height" content="@yield("seo_image_height")" />
+    <meta property="og:image" content="@yield("seo_image")" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Het laatste, trending tech nieuws" />
+    <meta property="og:locale" content="nl_NL" />
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Trending tech nieuws | Actueel tech nieuws, trending, breaking">
+    <meta name="twitter:description" content="Het laatste trending tech nieuws. Breaking tech nieuws. Het meest actuele tech nieuws vind je hier. Meest gelezen tech nieuws.">
+
+    <!-- Bestaande head-elementen -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            "headline": "@yield("title")",
+            "description": "@yield("description")",
+            "author": {
+                "@type": "Person",
+                "name": "V.A. (Victor) Angelier"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tech Nieuws",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "@yield("seo_image")"
+                }
+            },
+            "datePublished": "@yield('pubDate')"
+        }
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" as="style" media="all" />
+</head>
+<body>
+@component("components/navbar")
+@endcomponent
+<article class="container">
+    <header class="page-header">
+        <h1>@yield("title")</h1>
+        Laatst gewijzigd: <time datetime="@yield('pubDate')">@yield('pubDate')</time><br/>
+        Auteur: <a href="https://www.linkedin.com/in/victorangelier/" target="_blank" title="V.A. (Victor) Angelier BSCyS">V.A. (Victor) Angelier BSCyS</a>
+    </header>
+    <article class="row-fluid">
+        <main class="media-body">
+            <div class="container-fluid">
+                <div class="row">
+                    <p>
+                        @yield("description")
+                    </p>
+                </div>
+                <hr />
+                <div class="row">
+                    @yield("images")
+                </div>
+            </div>
+        </main>
+        <hr />
+        <footer>
+            <div class="row">
+                <div class="col-sm-6">
+                    Tags: @yield("keywords")
+                </div>
+                <div class="col-sm-6">
+                    Bronnen: @yield("sources")
+                </div>
+            </div>
+            <hr />
+            <div class="row">
+                <div class="col-sm-6">
+                    <h2>Meer actueel trending nieuws</h2>
+                    @component("components/nieuws-article-list")
+                    @endcomponent
+                </div>
+                <div class="col-sm-6">
+                    @component("components/most-read-news", ["year" => date("Y"), "month" => date("m", mktime(0,0,0,date("m")-1,1,date("Y")))])
+                    @endcomponent
+                </div>
+            </div>
+        </footer>
+    </article>
+    <br/>
+</article>
+@include("partitials/page-footer")
+</body>

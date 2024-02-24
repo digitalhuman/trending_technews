@@ -1,0 +1,3 @@
+Contact: mailto:victor@thecodingcompany.nl
+Contact: tel:+31553020010
+Preferred-Languages: nl,en,se,de

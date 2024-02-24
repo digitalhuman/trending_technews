@@ -51,12 +51,18 @@ class CreateSitemap extends Command
                 "year" => $article->published_at->format("Y"),
                 "month" => $article->published_at->format("m"),
                 "id" => $article->id,
-                "title" => rawurlencode(trim($article->title))
+                "title" => rawurlencode(trim($article->slug))
             ]);
 
             $xml_data .= $this->createURL($url, $article->published_at->format("Y-m-d\TH:i:sP"));
-
         }
+
+        $url = route("nieuws-overzicht-maand-jaar", [
+            "jaar" => date("Y"),
+            "maand" => $this->getMonthName(date("m")),
+        ]);
+
+        $xml_data .= $this->createURL($url, $article->published_at->format("Y-m-d\TH:i:sP"));
 
         $xml_data .= '</urlset>';
 
@@ -74,6 +80,13 @@ class CreateSitemap extends Command
         return 0;
     }
 
+    private function getMonthName(int $maand) {
+        /** @var \IntlDateFormatter $dformat */
+        $dformat = TrendingNews::getPresentationDateFormatter("MMMM");
+        $ts = datefmt_parse($dformat, $maand);
+        return date("F", $ts);
+    }
+    
     /**
      * Create entry
      * @param string $url

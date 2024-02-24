@@ -155,3 +155,67 @@ h4,.h4
     font-weight: 500;
     font-size: 1.5vh;
 }
+ul.keywords
+{
+    list-style-type: none;
+    display: block;
+    width: 100%;
+    margin: 0px;
+    padding: 0px;
+}
+ul.keywords li
+{
+    display: inline-block;
+    margin-right: 10px;
+}
+h2.h3
+{
+    font-weight: 400 !important;
+    line-height: 32px !important;
+}
+h1.h1
+{
+    color: black !important;
+}
+.label-info {
+    background-color: #145971 !important;
+}
+body
+{
+    background-color: #165E6F;
+    height: 100%;
+    width: auto;
+}
+article
+{
+    margin: 5px auto;
+    background-color: #fff;
+    min-height: 400px;
+    display: block;
+    color: black;
+}
+.label-default
+{
+    background-color: #555 !important;
+}
+.navbar
+{
+    border-style: solid !important;
+    border-radius: 0px !important;
+}
+ul.block > li
+{
+    display: block !important;
+}
+.text-white,.text-white:hover
+{
+    color: #fff;
+}
+.mb2
+{
+    margin-bottom: 2px !important;
+}
+.mt2
+{
+    margin-top: 2px !important;
+}

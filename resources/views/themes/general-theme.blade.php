@@ -1,0 +1,58 @@
+<?php
+$pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))->format("Y-m-d H:i:s");
+?>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="{{request()->url()}}" />
+    <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="//pagead2.googlesyndication.com"/>
+
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <title>@yield("page-title", "Trending tech nieuws")</title>
+    <meta name="description" content="Het laatste tech nieuws. Breaking tech nieuws. Het meest actuele tech nieuws vind je hier. Meest gelezen tech nieuws van Nederland." />
+    <meta name="keywords" content="trending nieuws, breaking nieuws, laatste nieuws, actuele nieuws, wat is trending in Nederland" />
+    <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="revised" content="{{$pubDate}}" />
+    <meta name="dateModified" content="{{$pubDate}}" />
+
+    <meta name="csrf-token" content="<?=csrf_token();?>" />
+    <meta name="googlebot" content="NOODP" />
+
+    <meta property="og:title" content="Trending tech nieuws  | Actueel tech nieuws, trending, breaking" />
+    <meta property="og:description" content="Het laatste trending tech nieuws. Breaking tech nieuws. Het meest actuele tech nieuws vind je hier. Meest gelezen tech nieuws van Nederland." />
+    <meta property="og:url" content="{{request()->url()}}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Het laatste, trending tech nieuws" />
+    <meta property="og:locale" content="nl_NL" />
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Trending tech nieuws | Actueel tech nieuws, trending, breaking">
+    <meta name="twitter:description" content="Het laatste trending tech nieuws. Breaking tech nieuws. Het meest actuele tech nieuws vind je hier. Meest gelezen tech nieuws van Nederland.">
+    <meta name="twitter:image" content="@yield("seo_image")">
+
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "NewsMediaOrganization",
+          "name": "Tech Nieuws",
+          "url": "https://www.trendingtech.news",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.trendingtech.news/logo.webp"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "klantenservice",
+            "telephone": "+31-55-3020010",
+            "email": "info@trendingtech.news"
+          }
+        }
+    </script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" as="style" media="all" />
+</head>

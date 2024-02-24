@@ -121,18 +121,20 @@ class GetGoogleTrends extends Command
                                 }
                                 $description = $this->askChatGPT("Write an SEO friendly summary in Dutch from these titles: " . join("\n", $titles));
 
-                                $news = TrendingNews::create([
-                                    "title" => $this->cleanString($title),
-                                    "description" => $description,
-                                    "link" => $recent_article["url"],
-                                    "published_at" => $pubTime->format("Y-m-d H:i:s"),
-                                    "keywords" => (count($words) > 0 ? $words : $keywords[0]),
-                                    "sources" => $bronnen,
-                                    "img_urls" => $images,
-                                    "signature" => $signature
-                                ]);
-                                if ($i === $lucky_lot) {
-                                    Artisan::call("twitter:tweet_article", ["article_id" => $news->id]);
+                                if (!empty($title) && !empty($description)) {
+                                    $news = TrendingNews::create([
+                                        "title" => $this->cleanString($title),
+                                        "description" => $description,
+                                        "link" => $recent_article["url"],
+                                        "published_at" => $pubTime->format("Y-m-d H:i:s"),
+                                        "keywords" => (count($words) > 0 ? $words : $keywords[0]),
+                                        "sources" => $bronnen,
+                                        "img_urls" => $images,
+                                        "signature" => $signature
+                                    ]);
+                                    if ($i === $lucky_lot) {
+                                        Artisan::call("twitter:tweet_article", ["article_id" => $news->id]);
+                                    }
                                 }
                             }
                         }

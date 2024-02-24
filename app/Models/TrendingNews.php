@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use IntlDateFormatter;
+use Illuminate\Database\Eloquent\Builder;
 
 class TrendingNews extends Model
 {
@@ -28,6 +29,32 @@ class TrendingNews extends Model
         "img_urls" => "array",
         "sources" => "array"
     ];
+
+    protected $appends = [
+        "slug"
+    ];
+
+    public function getSlugAttribute():string
+    {
+        return strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $this->title)));
+    }
+
+    /**
+     * @param Builder $query
+     * @param int $month
+     * @param int $year
+     * @return void
+     */
+    public function scopeMonth(Builder $query, int $month = 0, int $year = 0)
+    {
+        if($month !== 0){
+            $query->whereRaw("MONTH(published_at) = {$month} AND YEAR(published_at) = {$year}");
+        }
+    }
+    public function scopeTag(Builder $query, string $tag)
+    {
+        $query->where("keywords", "LIKE", "%{$tag}%");
+    }
 
     /**
      * Format date to presentation

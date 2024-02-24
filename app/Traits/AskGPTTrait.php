@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Http;
 
 trait AskGPTTrait
 {
-    private $openai_access_token = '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';
+    private $openai_access_token = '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';
 
-    private $openai_model = 'gpt-3.5-turbo-16k-0613';
+    private $openai_model = 'gpt-4-turbo-preview';
 
     /**
      * Ask ChatGPT
@@ -35,6 +35,16 @@ trait AskGPTTrait
         if($request->successful()){
             $response = current($request->json()["choices"]);
             return (trim($response["message"]["content"]) ?? null);
+        }else{
+            $error = $request->json("error")["type"];
+            switch($error){
+                case "billing_not_active":
+                case "insufficient_quota":
+                    @mail("vangelier@hotmail.com,victor@thecodingcompany.se", "Trending Tech", "OpenAI payment reminder!",
+                        null, "-f no-reply@trendingtech.news");
+                    break;
+            }
+            \Log::error($request->json("error"));
         }
 
         return null;

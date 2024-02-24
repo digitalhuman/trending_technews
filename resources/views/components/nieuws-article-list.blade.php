@@ -4,25 +4,27 @@ if(empty($articles)) {
         ->whereRaw("MONTH(published_at)=".date("m"))
         ->orderBy("published_at", "DESC")
         ->get()
-        ->take(25);
+        ->take(20);
 }
 ?>
 @if(count($articles) > 0)
-<ul class="keywords">
+<ul class="keywords block">
     @foreach($articles as $article)
         <li>
             <?php
             $url = route("show.nieuws.article", [
                 "id" => $article->id,
-                "title" => $article->title,
+                "title" => $article->slug,
                 "year" => $article->published_at->format("Y"),
                 "month" => $article->published_at->format("m"),
             ]);
             ?>
             <a class="text-dark" href="{{$url}}" title="{{$article->title}}">
-                <h1 class="h1">{{$article->title}}</h1>
+                <h3 class="h3">{{$article->title}}</h3>
                 <span class="label label-info"><?=\App\Models\TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))?></span>
             </a>
+            @component("components/keywords", ["keywords" => $article->keywords])
+            @endcomponent
         </li>
     @endforeach
 </ul>

@@ -30,6 +30,21 @@ Route::get("oauth2/twitter/callback", [
     \App\Http\Controllers\TwitterController::class, "callback2"
 ]);
 
+Route::get("victor-dev", [\App\Http\Controllers\GeneralController::class, "victor"]);
+
+Route::get("about", [\App\Http\Controllers\GeneralController::class, "aboutUs"]);
+Route::get("contact", [\App\Http\Controllers\GeneralController::class, "getContact"]);
+Route::post("contact", [\App\Http\Controllers\GeneralController::class, "postContact"])->name("post-contact-form");
+
+Route::get("tag/{tag}", [
+    \App\Http\Controllers\NewsController::class, "byTag"
+])->name("nieuws-overzicht-by-tag");
+
+
+Route::get("overzicht/{maand?}/{jaar?}", [
+    \App\Http\Controllers\NewsController::class, "all"
+])->name("nieuws-overzicht-maand-jaar");
+
 Route::get("trending-news", [
     \App\Http\Controllers\NewsController::class, "index"
 ])->name("home");
