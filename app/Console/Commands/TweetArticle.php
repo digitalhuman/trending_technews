@@ -102,7 +102,7 @@ class TweetArticle extends Command
                         'text' => "{$article->title} {$url} {$hashtags}"
                     ]);
 
-                //Artisan::call("post:linkedin", ["article_id" => $id]);
+                Artisan::call("post:linkedin", ["article_id" => $id]);
             }
         }
 

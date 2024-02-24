@@ -16,6 +16,13 @@ use Illuminate\Support\Facades\Route;
 Route::get("/", function(){
     return redirect("/trending-news", 301);
 });
+Route::get("oauth2/facebook", [
+    \App\Http\Controllers\FacebookController::class, "auth2"
+]);
+Route::get("oauth2/facebook/callback", [
+    \App\Http\Controllers\FacebookController::class, "callback"
+]);
+
 Route::get("oauth/linkedin", [
     \App\Http\Controllers\LinkedInController::class, "auth"
 ]);
@@ -25,7 +32,6 @@ Route::get("oauth/linkedin/callback", [
 Route::get("oauth2/twitter", [
     \App\Http\Controllers\TwitterController::class, "auth2"
 ]);
-
 Route::get("oauth2/twitter/callback", [
     \App\Http\Controllers\TwitterController::class, "callback2"
 ]);

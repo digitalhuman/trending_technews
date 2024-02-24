@@ -8,6 +8,11 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="{{request()->url()}}" />
+
+    <meta property="fb:app_id" content="283029684631081">
+    <meta property="fb:admins" content="203805466323736">
+    <meta name="facebook-domain-verification" content="vg4cxb5zdlecfev6uqg8s95xldhofb" />
+
     <link rel="dns-prefetch" href="//www.googletagmanager.com" />
     <link rel="dns-prefetch" href="//pagead2.googlesyndication.com"/>
 

@@ -154,7 +154,11 @@ class TheHackerNewsService extends BaseRSSService implements RSSServiceInterface
         }//End foreach
 
         $lucky_lot = rand(0, count($articles));
+        //Tweet
         Artisan::call("twitter:tweet_article", ["article_id" => $articles[$lucky_lot]]);
+
+        //LinkedIN
+        Artisan::call("post:linkedin", ["article_id" => $articles[$lucky_lot]]);
 
         //Send to search engines
         $this->indexNow($articles[$lucky_lot]);

@@ -29,6 +29,12 @@ return [
         'secret' => env('AWS_SECRET_ACCESS_KEY'),
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
+    'facebook' => [
+        "client_id" =>   "283029684631081",
+        "client_secret" => "5da14e5d730329034837d08e923a00e4",
+        "client_token" => "91f5027ca377c4c273ebcba9aa0465a9",
+        "redirect_uri" => "https://staging.trendingtech.news/oauth2/facebook/callback"
+    ],
     'twitter' => [
         "oauth_access_token" => "1686649051125514240-pyX7uUkHmFoQw2rlgtVoUMclXXCojD",
         "oauth_access_secret" => "7QXmSdnz7RfQTQnq4JE0JsHabzFJh79XB847WKb3dlWAg",
