@@ -6,15 +6,18 @@ use App\Interfaces\RSSServiceInterface;
 use App\Models\ArticleSignatures;
 use App\Models\TrendingNews;
 use App\Traits\AskGPTTrait;
+use App\Traits\CheckTitleExistsTrait;
 use App\Traits\CleanStringTrait;
 use Illuminate\Support\Facades\Artisan;
 use App\Traits\IndexNowTrait;
+use Illuminate\Support\Facades\Http;
 
 class BaseRSSService implements RSSServiceInterface
 {
     use CleanStringTrait;
     use AskGPTTrait;
     use IndexNowTrait;
+    use CheckTitleExistsTrait;
 
     /**
      * Ask for SEO keywords
@@ -54,47 +57,20 @@ class BaseRSSService implements RSSServiceInterface
 
             if (empty($existing_item) || $existing_item->exists === false) {
 
-                //Create keywords
-                $str_keywords = $this->askChatGPT(
-                    sprintf($this->q_seo_keywords,
-                        $this->end_tekst,
-                        $article["description"]
-                    )
-                );
-                $keywords = explode(", ", trim($str_keywords));
-                $words = [];
+                /** @var array $article */
+                $new_article = $this->writeArticle($article["url"]);
 
-                $obj = $this;
-                if (count($keywords) > 0) {
-                    $words = array_map(function ($keyword) use ($obj) {
-                        return $obj->cleanString($keyword);
-                    }, $keywords);
-                }
+                //Check if title exists
+                $titleExists = $this->titleExists($new_article["title"]);
 
-                //Create title
-                $title = $this->askChatGPT(
-                    sprintf($this->q_seo_title,
-                        $this->end_tekst,
-                        $article["title"]
-                    )
-                );
-
-                //Create description
-                $description = $this->askChatGPT(
-                    sprintf($this->q_seo_description,
-                        $this->end_tekst,
-                        $article["description"]
-                    )
-                );
-
-                if (!empty($title) && !empty($description)) {
+                if ($titleExists !== true && !isset($new_article["body"])) {
                     $news = TrendingNews::create([
-                        "title" => ucfirst(strtolower($title)),
-                        "description" => $description,
+                        "title" => $titleExists,
+                        "description" => $new_article["body"],
                         "sources" => [
                             $article["url"]
                         ],
-                        "keywords" => (count($words) > 0 ? $words : $keywords[0]),
+                        "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
                         "published_at" => $article["created"],
                         "signature" => $article["signature"],
                         "img_urls" => ($article["attachments"] ?? [])
@@ -107,7 +83,7 @@ class BaseRSSService implements RSSServiceInterface
 
                     $articles[] = $news->id;
 
-                    echo (string)$title . "\r\n";
+                    echo (string)$titleExists . "\r\n";
                 }
 
             }
@@ -133,5 +109,46 @@ class BaseRSSService implements RSSServiceInterface
     public function read(string $feed_url = "")
     {
         //implemented in extended class
+    }
+
+    /**
+     * Write article and return title, body, keywords
+     * @param string $link
+     * @return array|null
+     */
+    public function writeArticle(string $link): ?array
+    {
+        $article = $this->getArticleByUrl($link);
+
+        $question = "Schrijf een korte samenvatting van het volgende artiekel in het Nederlands. ";
+        $question .= "Denk aan het correct gebruiken van hoofdletters, kleine letters en leestekens. ";
+        $question .= "De samenvatting moet SEO vriendelijk zijn en bedenk er direct een goede title. Geef me ook 5 unieke SEO keywords terug. ";
+        $question .= "Geef je response terug als een JSON, zonder verdere tekst of andere toevoegingen. Gebruik ";
+        $question .= "de volgende keys in de JSON structuur: title, body, keywords. Hier is het artiekel: %s";
+
+        $result = $this->askChatGPT(
+            sprintf($question, $article)
+        );
+        $clean_result = str_replace(['```json', '```'], "", $result);
+
+        return json_decode($clean_result, true);
+    }
+
+    /**
+     * Get article by url
+     * @param string $url
+     * @return false|string
+     */
+    private function getArticleByUrl(string $url): false|string
+    {
+        $response = Http::withHeaders([
+            "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+        ])
+            ->get($url);
+        if($response->successful()){
+            return strip_tags(htmlentities($response->body(), ENT_QUOTES, 'utf-8'));
+        }
+
+        return false;
     }
 }

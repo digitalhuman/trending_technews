@@ -12,6 +12,7 @@
 @section("description", $news->description)
 @section("pubDate", $news->published_at)
 @section("link", $news->link)
+@section("views", $news->views)
 @section("sources")
     @if(!is_array($news->sources))
         @php($news->sources = explode(",", str_replace(["]", "[", '"'], "", $news->sources)))
@@ -20,15 +21,17 @@
         <ul class="keywords">
             @foreach($news->sources as $source)
                 @php($parts = parse_url($source))
-                <?php if(isset($parts["host"])): ?>
                 <li>
                     <h3>
                         <span class="label label-default">
+                            @if(isset($parts["host"]))
                             <a class="text-white" href="{{$source}}" title="{{$parts["host"]}}" target="_blank">{{$parts["host"]}}</a>
+                            @else
+                                <span class="text-white">{{$source}}</span>
+                            @endif
                         </span>
                     </h3>
                 </li>
-                <?php endif; ?>
             @endforeach
         </ul>
     @endif

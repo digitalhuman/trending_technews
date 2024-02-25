@@ -67,6 +67,8 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" as="style" media="all" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css" integrity="sha512-d0olNN35C6VLiulAobxYHZiXJmq+vl+BGIgAxQtD5+kqudro/xNMvv2yIHAciGHpExsIbKX3iLg+0B6d0k4+ZA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css" integrity="sha512-pZlKGs7nEqF4zoG0egeK167l6yovsuL8ap30d07kA5AJUq+WysFlQ02DLXAmN3n0+H3JVz5ni8SJZnrOaYXWBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 @component("components/navbar")
@@ -75,7 +77,8 @@
     <header class="page-header">
         <h1>@yield("title")</h1>
         Laatst gewijzigd: <time datetime="@yield('pubDate')">@yield('pubDate')</time><br/>
-        Auteur: <a href="https://www.linkedin.com/in/victorangelier/" target="_blank" title="V.A. (Victor) Angelier BSCyS">V.A. (Victor) Angelier BSCyS</a>
+        Auteur: <a href="https://www.linkedin.com/in/victorangelier/" target="_blank" title="V.A. (Victor) Angelier BSCyS">V.A. (Victor) Angelier BSCyS</a><br/>
+        Gelezen: <i class="fa-regular fa-eye"></i> @yield("views")<br/>
     </header>
     <article class="row-fluid">
         <main class="media-body">

@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Providers\RSSServiceProvider;
+use App\Services\CSOOnlineService;
+use App\Services\DarkReadingService;
 use App\Services\SecurityMagazinService;
 use App\Services\KrebsOnSecurityService;
 use App\Services\TheHackerNewsService;
@@ -57,6 +59,12 @@ class ReadRSS extends Command
                 break;
             case "therecord":
                 $service = new TheRecordService();
+                break;
+            case "csoonline":
+                $service = new CSOOnlineService();
+                break;
+            case "darkreading":
+                $service = new DarkReadingService();
                 break;
         }
         $provider = new RSSServiceProvider($service);

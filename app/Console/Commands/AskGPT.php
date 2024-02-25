@@ -21,7 +21,7 @@ class AskGPT extends Command
      *
      * @var string
      */
-    protected $signature = 'gpt:ask {question}';
+    protected $signature = 'gpt:ask {question?}';
 
     /**
      * The console command description.
@@ -51,15 +51,39 @@ class AskGPT extends Command
      */
     public function handle()
     {
-        $q_seo_description = "Herschrijf de volgende tekst in het Nederlands, letop spel- en grammatica fouten, zorg ervoor dat er ook een introductie one-liner bij zit, %s: %s";
-        $end_tekst = "en retourneer het antwoord zonder extra text of andere toevoegingen";
+        $article = $this->getArticleByUrl("https://www.csoonline.com/article/1309608/insecure-apex-code-plagues-many-salesforce-deployments.html");
 
+        $question = "Schrijf een korte samenvatting van het volgende artiekel in het Nederlands. ";
+        $question .= "Denk aan het correct gebruiken van hoofdletters, kleine letters en leestekens. ";
+        $question .= "De samenvatting moet SEO vriendelijk zijn en bedenk er direct een goede title. Geef me ook 5 unieke SEO keywords terug. ";
+        $question .= "Geef je response terug als een JSON, zonder verdere tekst of andere toevoegingen. Gebruik ";
+        $question .= "de volgende keys in de JSON structuur: title, body, keywords. Hier is het artiekel: %s";
 
-        $this->askChatGPT(sprintf($q_seo_description,
-            
-            $end_tekst
-        ));
+        $result = $this->askChatGPT(
+            sprintf($question, $article)
+        );
+        $clean_result = str_replace(['```json', '```'], "", $result);
+
+        return json_decode($clean_result, true);
 
         return 0;
+    }
+
+    /**
+     * Get article by url
+     * @param string $url
+     * @return false|string
+     */
+    private function getArticleByUrl(string $url): false|string
+    {
+        $response = Http::withHeaders([
+            "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+        ])
+        ->get($url);
+        if($response->successful()){
+            return strip_tags(htmlentities($response->body(), ENT_QUOTES, 'utf-8'));
+        }
+
+        return false;
     }
 }

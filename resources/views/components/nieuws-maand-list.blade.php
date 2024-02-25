@@ -13,10 +13,17 @@ $months = TrendingNews::whereRaw("YEAR(published_at)=".date("Y"))
     ->orderBy("published_at", "DESC")
     ->get()
     ->take(20);
+
 ?>
 @if(count($months) > 0)
     <ul class="keywords block">
         @foreach($months as $maand)
+            <?php
+                $count = TrendingNews::select("id")
+                    ->whereRaw("YEAR(published_at)=".date("Y"))
+                    ->whereRaw("MONTH(published_at)=".$maand->month)
+                    ->get();
+            ?>
             <li>
                     <?php
                     $url = route("nieuws-overzicht-maand-jaar", [
@@ -28,6 +35,7 @@ $months = TrendingNews::whereRaw("YEAR(published_at)=".date("Y"))
                     <h3 class="h3">{{$monthName($maand->month)}}</h3>
                     <span class="label label-info">Technieuws van <?=$monthName($maand->month)?></span>
                 </a>
+                <span class="label label-info">{{$count->count()}} artiekelen</span>
             </li>
         @endforeach
     </ul>

@@ -31,6 +31,7 @@ $date = new DateTime("1-{$month}-{$year}");
                     <h3 class="h3">{{$article->title}}</h3>
                     <span class="label label-info"><?=\App\Models\TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))?></span>
                 </a>
+                <i class="fa-regular fa-eye"></i> {{$article->views}}
             </li>
         @endforeach
     </ul>
