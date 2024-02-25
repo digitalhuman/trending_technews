@@ -35,6 +35,8 @@ class DarkReadingService extends BaseRSSService implements RSSServiceInterface
             $this->results[] = $record;
         }
 
+        echo count($this->results)." articles found.";
+
         return $this;
     }
 

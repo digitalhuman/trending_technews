@@ -60,6 +60,8 @@ class BaseRSSService implements RSSServiceInterface
                 /** @var array $article */
                 $new_article = $this->writeArticle($article["url"]);
 
+                \Log::info("Article written: {$new_article["title"]}");
+
                 //Check if title exists
                 $titleExists = $this->titleExists($new_article["title"]);
 
@@ -118,6 +120,8 @@ class BaseRSSService implements RSSServiceInterface
      */
     public function writeArticle(string $link): ?array
     {
+        \Log::info("Writing article for {$link}");
+
         $article = $this->getArticleByUrl($link);
 
         $question = "Schrijf een korte samenvatting van het volgende artiekel in het Nederlands. ";
