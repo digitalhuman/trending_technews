@@ -5,10 +5,13 @@ namespace App\Console\Commands;
 use App\Providers\RSSServiceProvider;
 use App\Services\CSOOnlineService;
 use App\Services\DarkReadingService;
+use App\Services\GeekWireService;
 use App\Services\SecurityMagazinService;
 use App\Services\KrebsOnSecurityService;
+use App\Services\TechCrunchService;
 use App\Services\TheHackerNewsService;
 use App\Services\TheRecordService;
+use App\Services\TomsHardwareService;
 use Illuminate\Console\Command;
 
 class ReadRSS extends Command
@@ -65,6 +68,15 @@ class ReadRSS extends Command
                 break;
             case "darkreading":
                 $service = new DarkReadingService();
+                break;
+            case "tomshardware":
+                $service = new TomsHardwareService();
+                break;
+            case "geekwire":
+                $service = new GeekWireService();
+                break;
+            case "techcrunch":
+                $service = new TechCrunchService();
                 break;
         }
         $provider = new RSSServiceProvider($service);

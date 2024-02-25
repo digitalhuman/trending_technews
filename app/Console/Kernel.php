@@ -19,24 +19,41 @@ class Kernel extends ConsoleKernel
         //    ->everyThirtyMinutes();
 
         $schedule->command("rss:read securitymag")
+            ->withoutOverlapping()
             ->hourly();
 
         $schedule->command("rss:read krebsonsec")
+            ->withoutOverlapping()
             ->hourly();
 
         $schedule->command("rss:read thehackernews")
+            ->withoutOverlapping()
             ->hourly();
 
+        $schedule->command("rss:read tomshardware")
+            ->withoutOverlapping()
+            ->hourly();
+        $schedule->command("rss:read geekwire")
+            ->withoutOverlapping()
+            ->hourly();
+        $schedule->command("rss:read techcrunch")
+            ->withoutOverlapping()
+            ->everyThirtyMinutes();
+
         $schedule->command("rss:read csoonline")
+            ->withoutOverlapping()
             ->everyThirtyMinutes();
 
         $schedule->command("rss:read darkreading")
+            ->withoutOverlapping()
             ->everyThirtyMinutes();
 
         $schedule->command("google:trends")
+            ->withoutOverlapping()
             ->everyTenMinutes();
 
         $schedule->command("sitemap:create")
+            ->withoutOverlapping()
             ->everyTenMinutes();
     }
 
