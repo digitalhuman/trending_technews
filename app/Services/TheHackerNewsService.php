@@ -85,33 +85,34 @@ class TheHackerNewsService extends BaseRSSService implements RSSServiceInterface
 
                 /** @var array $article */
                 $new_article = $this->writeArticle($article["url"]."?m=1");
+                if (!empty($new_article)) {
 
-                //Check title exists
-                $titleExists = $this->titleExists($new_article["title"]);
+                    //Check title exists
+                    $titleExists = $this->titleExists($new_article["title"]);
 
-                if ($titleExists !== true && isset($new_article["body"])) {
-                    $news = TrendingNews::create([
-                        "title" => $titleExists,
-                        "description" => $new_article["body"],
-                        "sources" => [
-                            $article["url"]
-                        ],
-                        "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
-                        "published_at" => $article["created"],
-                        "signature" => $article["signature"],
-                        "img_urls" => ($article["attachments"] ?? [])
-                    ]);
+                    if ($titleExists !== true && isset($new_article["body"])) {
+                        $news = TrendingNews::create([
+                            "title" => $titleExists,
+                            "description" => $new_article["body"],
+                            "sources" => [
+                                $article["url"]
+                            ],
+                            "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
+                            "published_at" => $article["created"],
+                            "signature" => $article["signature"],
+                            "img_urls" => ($article["attachments"] ?? [])
+                        ]);
 
-                    ArticleSignatures::firstOrCreate([
-                        "url" => $article["url"],
-                        "signature" => $article["signature"]
-                    ]);
+                        ArticleSignatures::firstOrCreate([
+                            "url" => $article["url"],
+                            "signature" => $article["signature"]
+                        ]);
 
-                    $articles[] = $news->id;
+                        $articles[] = $news->id;
 
-                    echo (string)$titleExists."\r\n";
+                        echo (string)$titleExists . "\r\n";
+                    }
                 }
-
             }
         }//End foreach
 

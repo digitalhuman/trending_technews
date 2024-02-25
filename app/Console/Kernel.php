@@ -28,10 +28,10 @@ class Kernel extends ConsoleKernel
             ->hourly();
 
         $schedule->command("rss:read csoonline")
-            ->hourly();
+            ->everyThirtyMinutes();
 
         $schedule->command("rss:read darkreading")
-            ->hourly();
+            ->everyThirtyMinutes();
 
         $schedule->command("google:trends")
             ->everyTenMinutes();

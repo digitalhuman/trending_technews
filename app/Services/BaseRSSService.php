@@ -59,35 +59,36 @@ class BaseRSSService implements RSSServiceInterface
 
                 /** @var array $article */
                 $new_article = $this->writeArticle($article["url"]);
+                if (!empty($new_article)) {
 
-                \Log::info("Article written: {$new_article["title"]}");
+                    \Log::info("Article written: {$new_article["title"]}");
 
-                //Check if title exists
-                $titleExists = $this->titleExists($new_article["title"]);
+                    //Check if title exists
+                    $titleExists = $this->titleExists($new_article["title"]);
 
-                if ($titleExists !== true && isset($new_article["body"])) {
-                    $news = TrendingNews::create([
-                        "title" => $titleExists,
-                        "description" => $new_article["body"],
-                        "sources" => [
-                            $article["url"]
-                        ],
-                        "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
-                        "published_at" => $article["created"],
-                        "signature" => $article["signature"],
-                        "img_urls" => ($article["attachments"] ?? [])
-                    ]);
+                    if ($titleExists !== true && isset($new_article["body"])) {
+                        $news = TrendingNews::create([
+                            "title" => $titleExists,
+                            "description" => $new_article["body"],
+                            "sources" => [
+                                $article["url"]
+                            ],
+                            "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
+                            "published_at" => $article["created"],
+                            "signature" => $article["signature"],
+                            "img_urls" => ($article["attachments"] ?? [])
+                        ]);
 
-                    ArticleSignatures::firstOrCreate([
-                        "url" => $article["url"],
-                        "signature" => $article["signature"]
-                    ]);
+                        ArticleSignatures::firstOrCreate([
+                            "url" => $article["url"],
+                            "signature" => $article["signature"]
+                        ]);
 
-                    $articles[] = $news->id;
+                        $articles[] = $news->id;
 
-                    echo (string)$titleExists . "\r\n";
+                        echo (string)$titleExists . "\r\n";
+                    }
                 }
-
             }
         }//End foreach
 
