@@ -57,6 +57,8 @@ class BaseRSSService implements RSSServiceInterface
 
             if (empty($existing_item) || $existing_item->exists === false) {
 
+                sleep(rand(3,7)); //Sleep 3/7 seconds prevent rate limit
+
                 /** @var array $article */
                 $new_article = $this->writeArticle($article["url"]);
                 if (!empty($new_article)) {
