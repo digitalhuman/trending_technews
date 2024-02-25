@@ -63,7 +63,7 @@ class BaseRSSService implements RSSServiceInterface
                 //Check if title exists
                 $titleExists = $this->titleExists($new_article["title"]);
 
-                if ($titleExists !== true && !isset($new_article["body"])) {
+                if ($titleExists !== true && isset($new_article["body"])) {
                     $news = TrendingNews::create([
                         "title" => $titleExists,
                         "description" => $new_article["body"],
