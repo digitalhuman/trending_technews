@@ -148,8 +148,6 @@ class BaseRSSService implements RSSServiceInterface
      */
     private function getArticleByUrl(string $url): false|string
     {
-
-
         $response = Http::withHeaders([
             "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
         ])
@@ -163,7 +161,7 @@ class BaseRSSService implements RSSServiceInterface
                 return trim(strip_tags((string)$matches[0]));
             }
 
-            return strip_tags($response->body());
+            return strip_tags($html_body);
         }
 
         return false;
