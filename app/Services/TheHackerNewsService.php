@@ -46,7 +46,7 @@ class TheHackerNewsService extends BaseRSSService implements RSSServiceInterface
                 "title" => (string)$item->title,
                 "description" => (string)$item->description,
                 "created" => date("Y-m-d H:i:s", strtotime((string)$item->pubDate)),
-                "url" => (string)$item->link,
+                "url" => (string)$item->link."?m=1",
                 "signature" => hash("sha256", (string)$item->guid),
                 "attachments" => []
             ];
@@ -73,64 +73,6 @@ class TheHackerNewsService extends BaseRSSService implements RSSServiceInterface
      */
     public function process()
     {
-        \Log::info("Processing The Hacker News");
-
-        $articles = [];
-
-        foreach ($this->results as $article) {
-            $existing_item = TrendingNews::where("signature", $article["signature"])
-                ->first();
-
-            if (empty($existing_item) || $existing_item->exists === false) {
-                
-                sleep(rand(3,7)); //Sleep 3/7 seconds prevent rate limit
-
-                /** @var array $article */
-                $new_article = $this->writeArticle($article["url"]."?m=1");
-                if (!empty($new_article)) {
-
-                    //Check title exists
-                    $titleExists = $this->titleExists($new_article["title"]);
-
-                    if ($titleExists !== true && isset($new_article["body"])) {
-                        $news = TrendingNews::create([
-                            "title" => $titleExists,
-                            "description" => $new_article["body"],
-                            "sources" => [
-                                $article["url"]
-                            ],
-                            "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
-                            "published_at" => $article["created"],
-                            "signature" => $article["signature"],
-                            "img_urls" => ($article["attachments"] ?? [])
-                        ]);
-
-                        ArticleSignatures::firstOrCreate([
-                            "url" => $article["url"],
-                            "signature" => $article["signature"]
-                        ]);
-
-                        $articles[] = $news->id;
-
-                        echo (string)$titleExists . "\r\n";
-                    }
-                }
-            }
-        }//End foreach
-
-        if (count($articles) > 0) {
-
-            $lucky_lot = rand(0, count($articles));
-            //Tweet
-            Artisan::call("twitter:tweet_article", ["article_id" => $articles[$lucky_lot]]);
-
-            //LinkedIN
-            Artisan::call("post:linkedin", ["article_id" => $articles[$lucky_lot]]);
-
-            //Send to search engines
-            $this->indexNow($articles[$lucky_lot]);
-        }
-
-        \Log::info("Done processing The Hacker News");
+        parent::process();
     }
 }

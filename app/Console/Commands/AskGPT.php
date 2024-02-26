@@ -52,10 +52,11 @@ class AskGPT extends Command
     public function handle()
     {
         $article = $this->getArticleByUrl("https://www.csoonline.com/article/1309608/insecure-apex-code-plagues-many-salesforce-deployments.html");
+        dd($article);
 
-        $question = "Schrijf een korte samenvatting van het volgende artiekel in het Nederlands. ";
-        $question .= "Denk aan het correct gebruiken van hoofdletters, kleine letters en leestekens. ";
-        $question .= "De samenvatting moet SEO vriendelijk zijn en bedenk er direct een goede title. Geef me ook 5 unieke SEO keywords terug. ";
+        $question = "Schrijf een korte SEO vriendelijke samenvatting van de volgende tekst in het Nederlands. ";
+        $question .= "Denk aan: Correct gebruik van hoofdletters, kleine letters, leestekens spelling en grammatica. ";
+        $question .= "Bedenk er direct een goede titel bij, inclusief 5 unieke SEO keywords. ";
         $question .= "Geef je response terug als een JSON, zonder verdere tekst of andere toevoegingen. Gebruik ";
         $question .= "de volgende keys in de JSON structuur: title, body, keywords. Hier is het artiekel: %s";
 
@@ -76,12 +77,33 @@ class AskGPT extends Command
      */
     private function getArticleByUrl(string $url): false|string
     {
+        $tidy_config = array(
+            'output-xml' => true, // Zet de output om naar XML
+            'input-xml' => false, // Gaat ervan uit dat de input HTML is
+            'add-xml-decl' => true, // Voegt XML-declaratie toe aan het begin
+            'indent' => true, // Netjes inspringen voor leesbaarheid
+            'wrap' => 0 // Voorkomt wrapping om de leesbaarheid te verbeteren,
+        );
         $response = Http::withHeaders([
             "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
         ])
         ->get($url);
         if($response->successful()){
-            return strip_tags(htmlentities($response->body(), ENT_QUOTES, 'utf-8'));
+
+            $tidy = new \Tidy();
+            $tidy->parseString(
+                $response->body(),
+                $tidy_config,
+                'utf8'
+            );
+            $tidy->cleanRepair();
+            $body = tidy_get_output($tidy);
+
+            $fixedXML = preg_replace('/<svg.*?<\/svg>/is', '', $body);
+            $xml = simplexml_load_string($fixedXML);
+            $body = $xml->xpath("/html/body")[0];
+
+            return strip_tags((string)$body->saveXML());
         }
 
         return false;

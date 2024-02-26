@@ -36,14 +36,13 @@ class Kernel extends ConsoleKernel
         $schedule->command("rss:read geekwire")
             ->withoutOverlapping()
             ->hourly();
+
         $schedule->command("rss:read techcrunch")
             ->withoutOverlapping()
             ->everyThirtyMinutes();
-
         $schedule->command("rss:read csoonline")
             ->withoutOverlapping()
             ->everyThirtyMinutes();
-
         $schedule->command("rss:read darkreading")
             ->withoutOverlapping()
             ->everyThirtyMinutes();
@@ -51,7 +50,6 @@ class Kernel extends ConsoleKernel
         $schedule->command("google:trends")
             ->withoutOverlapping()
             ->everyTenMinutes();
-
         $schedule->command("sitemap:create")
             ->withoutOverlapping()
             ->everyTenMinutes();
