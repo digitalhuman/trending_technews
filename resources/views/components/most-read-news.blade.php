@@ -1,21 +1,27 @@
 <?php
-if(!isset($year) || is_null($month)){
+use App\Models\TrendingNews;
+
+if(!isset($year) || is_null($year)){
     $year = date("Y");
 }
 if(!isset($month) || is_null($month)){
     $month = date("m");
 }
 
-$articles = \App\Models\TrendingNews::whereRaw("YEAR(published_at)={$year}")
-    ->whereRaw("MONTH(published_at)={$month}")
+$monthName = function(int $maand) {
+    /** @var \IntlDateFormatter $dformat */
+    $dformat = TrendingNews::getPresentationDateFormatter("MMMM");
+    $ts = datefmt_parse($dformat, $maand);
+    return date("F", $ts);
+};
+
+$articles = TrendingNews::whereRaw("YEAR(published_at)={$year} AND MONTH(published_at)={$month}")
     ->orderBy("views", "DESC")
     ->get()
     ->take(20);
-$date = new DateTime("1-{$month}-{$year}");
-
 ?>
 @if(count($articles) > 0)
-    <h2 class="h2">Meest gelezen trending nieuws</h2>
+    <h2 class="h2">Meest gelezen tech nieuws {{$monthName($month)}}</h2>
     <ul class="keywords">
         @foreach($articles as $article)
             <li>
@@ -29,7 +35,7 @@ $date = new DateTime("1-{$month}-{$year}");
                 ?>
                 <a class="text-dark" href="{{$url}}" title="{{$article->title}}">
                     <h3 class="h3">{{$article->title}}</h3>
-                    <span class="label label-info"><?=\App\Models\TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))?></span>
+                    <span class="label label-info"><?=TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))?></span>
                 </a>
                 <i class="fa-regular fa-eye"></i> {{$article->views}}
             </li>

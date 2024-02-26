@@ -16,44 +16,45 @@ use Illuminate\Support\Facades\Route;
 Route::get("/", function(){
     return redirect("/trending-news", 301);
 });
-Route::get("oauth2/facebook", [
+Route::get("/oauth2/facebook", [
     \App\Http\Controllers\FacebookController::class, "auth2"
 ]);
-Route::get("oauth2/facebook/callback", [
+Route::get("/oauth2/facebook/callback", [
     \App\Http\Controllers\FacebookController::class, "callback"
 ]);
 
-Route::get("oauth/linkedin", [
+Route::get("/oauth/linkedin", [
     \App\Http\Controllers\LinkedInController::class, "auth"
 ]);
-Route::get("oauth/linkedin/callback", [
+Route::get("/oauth/linkedin/callback", [
     \App\Http\Controllers\LinkedInController::class, "callback"
 ]);
-Route::get("oauth2/twitter", [
+Route::get("/oauth2/twitter", [
     \App\Http\Controllers\TwitterController::class, "auth2"
 ]);
-Route::get("oauth2/twitter/callback", [
+Route::get("/oauth2/twitter/callback", [
     \App\Http\Controllers\TwitterController::class, "callback2"
 ]);
 
-Route::get("victor-dev", [\App\Http\Controllers\GeneralController::class, "victor"]);
+Route::get("/victor-dev", [\App\Http\Controllers\GeneralController::class, "victor"]);
 
-Route::get("about", [\App\Http\Controllers\GeneralController::class, "aboutUs"]);
-Route::get("contact", [\App\Http\Controllers\GeneralController::class, "getContact"]);
-Route::post("contact", [\App\Http\Controllers\GeneralController::class, "postContact"])->name("post-contact-form");
+Route::get("/feed", [\App\Http\Controllers\RSSFeedController::class, "index"]);
+Route::get("/about", [\App\Http\Controllers\GeneralController::class, "aboutUs"]);
+Route::get("/contact", [\App\Http\Controllers\GeneralController::class, "getContact"]);
+Route::post("/contact", [\App\Http\Controllers\GeneralController::class, "postContact"])->name("post-contact-form");
 
-Route::get("tag/{tag}", [
+Route::get("/tag/{tag}", [
     \App\Http\Controllers\NewsController::class, "byTag"
 ])->name("nieuws-overzicht-by-tag");
 
 
-Route::get("overzicht/{maand?}/{jaar?}", [
+Route::get("/overzicht/{maand?}/{jaar?}", [
     \App\Http\Controllers\NewsController::class, "all"
 ])->name("nieuws-overzicht-maand-jaar");
 
-Route::get("trending-news", [
+Route::get("/trending-news", [
     \App\Http\Controllers\NewsController::class, "index"
 ])->name("home");
-Route::get("trending-news/{year}/{month?}/{id?}/{title?}", [
+Route::get("/trending-news/{year}/{month?}/{id?}/{title?}", [
     \App\Http\Controllers\NewsController::class, "show"
 ])->name("show.nieuws.article");

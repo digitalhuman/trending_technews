@@ -9,6 +9,8 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="{{request()->url()}}" />
 
+    <link rel="alternate" type="application/rss+xml" href="//www.trendingtech.news/feed" />
+
     <meta property="fb:app_id" content="283029684631081">
     <meta property="fb:admins" content="203805466323736">
     <meta name="facebook-domain-verification" content="vg4cxb5zdlecfev6uqg8s95xldhofb" />
@@ -93,7 +95,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
             @endcomponent
         </div>
         <div class="col-sm-6">
-            @component("components/most-read-news", ["year" => date("Y"), "month" => date("m", mktime(0,0,0,date("m")-1,1,date("Y")))])
+            @component("components/most-read-news", ["year" => date("Y"), "month" => date("m", strtotime("-1 month"))])
             @endcomponent
         </div>
     </div>
