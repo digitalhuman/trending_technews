@@ -33,9 +33,6 @@ class Kernel extends ConsoleKernel
         $schedule->command("rss:read tomshardware")
             ->withoutOverlapping()
             ->hourly();
-        $schedule->command("rss:read geekwire")
-            ->withoutOverlapping()
-            ->hourly();
 
         $schedule->command("rss:read techcrunch")
             ->withoutOverlapping()
