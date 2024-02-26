@@ -148,14 +148,49 @@ class BaseRSSService implements RSSServiceInterface
      */
     private function getArticleByUrl(string $url): false|string
     {
+
+
         $response = Http::withHeaders([
             "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
         ])
             ->get($url);
         if($response->successful()){
+
+            $html_body = $this->cleanHtmlBody($response->body());
+
+            //Grab only the <body> element to save data
+            if(preg_match('/<body[^>]*>(.*?)<\/body>/is', $html_body, $matches)) {
+                return trim(strip_tags((string)$matches[0]));
+            }
+
             return strip_tags($response->body());
         }
 
         return false;
+    }
+
+    /**
+     * Clean and fix HTML body
+     * @param string $html
+     * @return string
+     */
+    private function cleanHtmlBody(string $html = "")
+    {
+        $tidy_config = array(
+            'output-xhtml' => true, // Zet de output om naar XML
+            'input-xml' => false, // Gaat ervan uit dat de input HTML is
+            'add-xml-decl' => true, // Voegt XML-declaratie toe aan het begin
+            'indent' => true, // Netjes inspringen voor leesbaarheid
+            'wrap' => 0 // Voorkomt wrapping om de leesbaarheid te verbeteren,
+        );
+
+        $tidy = new \Tidy();
+        $tidy->parseString(
+            $html,
+            $tidy_config,
+            'utf8'
+        );
+        $tidy->cleanRepair();
+        return tidy_get_output($tidy);
     }
 }

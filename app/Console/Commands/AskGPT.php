@@ -78,7 +78,7 @@ class AskGPT extends Command
     private function getArticleByUrl(string $url): false|string
     {
         $tidy_config = array(
-            'output-xml' => true, // Zet de output om naar XML
+            'output-xhtml' => true, // Zet de output om naar XML
             'input-xml' => false, // Gaat ervan uit dat de input HTML is
             'add-xml-decl' => true, // Voegt XML-declaratie toe aan het begin
             'indent' => true, // Netjes inspringen voor leesbaarheid
@@ -99,11 +99,9 @@ class AskGPT extends Command
             $tidy->cleanRepair();
             $body = tidy_get_output($tidy);
 
-            $fixedXML = preg_replace('/<svg.*?<\/svg>/is', '', $body);
-            $xml = simplexml_load_string($fixedXML);
-            $body = $xml->xpath("/html/body")[0];
-
-            return strip_tags((string)$body->saveXML());
+            if(preg_match('/<body[^>]*>(.*?)<\/body>/is', $body, $matches)) {
+                return strip_tags((string)$matches[0]);
+            }
         }
 
         return false;
