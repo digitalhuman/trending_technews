@@ -114,7 +114,7 @@
                     @endcomponent
                 </div>
                 <div class="col-sm-6">
-                    @component("components/most-read-news", ["year" => date("Y"), "month" => date("m", mktime(0,0,0,date("m")-1,1,date("Y")))])
+                    @component("components/most-read-news")
                     @endcomponent
                 </div>
             </div>
