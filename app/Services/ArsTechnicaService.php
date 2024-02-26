@@ -6,14 +6,14 @@ use App\Interfaces\RSSServiceInterface;
 use App\Models\ArticleSignatures;
 use App\Models\TrendingNews;
 
-class GeekWireService extends BaseRSSService implements RSSServiceInterface
+class ArsTechnicaService extends BaseRSSService implements RSSServiceInterface
 {
     /**
      * Read the feed and store them in $results
      * @param string $feed_url
      * @return void
      */
-    public function read(string $feed_url = "https://www.geekwire.com/feed")
+    public function read(string $feed_url = "https://arstechnica.com/feed/")
     {
         /** @var \SimpleXMLElement $xml */
         $xml = simplexml_load_string(file_get_contents($feed_url));

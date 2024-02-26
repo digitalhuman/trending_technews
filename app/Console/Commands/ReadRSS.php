@@ -3,9 +3,9 @@
 namespace App\Console\Commands;
 
 use App\Providers\RSSServiceProvider;
+use App\Services\ArsTechnicaService;
 use App\Services\CSOOnlineService;
 use App\Services\DarkReadingService;
-use App\Services\GeekWireService;
 use App\Services\SecurityMagazinService;
 use App\Services\KrebsOnSecurityService;
 use App\Services\TechCrunchService;
@@ -72,8 +72,8 @@ class ReadRSS extends Command
             case "tomshardware":
                 $service = new TomsHardwareService();
                 break;
-            case "geekwire":
-                $service = new GeekWireService();
+            case "arstechnica":
+                $service = new ArsTechnicaService();
                 break;
             case "techcrunch":
                 $service = new TechCrunchService();
