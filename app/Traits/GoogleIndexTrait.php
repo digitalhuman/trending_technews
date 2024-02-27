@@ -2,6 +2,7 @@
 
 namespace App\Traits;
 
+use App\Models\TrendingNews;
 use Google\Client as GoogleClient;
 use GuzzleHttp\Psr7\Response;
 
@@ -12,31 +13,43 @@ trait GoogleIndexTrait
      * @param string $url
      * @return bool
      */
-    public function googleIndex(string $url): bool
+    public function googleIndex(int $article_id = 0): bool
     {
-        $client = new GoogleClient();
-        $client->setAuthConfig(app_path("/../config/google_service.json"));
-        $client->addScope('https://www.googleapis.com/auth/indexing');
-        $httpClient = $client->authorize();
-        $endpoint = 'https://indexing.googleapis.com/v3/urlNotifications:publish';
-        $content = [
-            "url" => $url,
-            "type" => "URL_UPDATED"
-        ];
-        /** @var Response $response */
-        $response = $httpClient->post($endpoint, ['body' => json_encode($content) ]);
-        if ($response->getStatusCode() === 200) {
-            $content = $response->getBody()
-                ->getContents();
-            $response_json = json_decode($content, true);
-            if (isset($response_json["urlNotificationMetadata"])) {
-                return true;
+        $article = TrendingNews::find($article_id);
+        if (!empty($article)) {
+
+            //Create URL
+            $url = route("show.nieuws.article", [
+                "year" => $article->published_at->format("Y"),
+                "month" => $article->published_at->format("m"),
+                "id" => $article->id,
+                "title" => rawurlencode(trim($article->slug))
+            ]);
+
+            $client = new GoogleClient();
+            $client->setAuthConfig(app_path("/../config/google_service.json"));
+            $client->addScope('https://www.googleapis.com/auth/indexing');
+            $httpClient = $client->authorize();
+            $endpoint = 'https://indexing.googleapis.com/v3/urlNotifications:publish';
+            $content = [
+                "url" => $url,
+                "type" => "URL_UPDATED"
+            ];
+            /** @var Response $response */
+            $response = $httpClient->post($endpoint, ['body' => json_encode($content)]);
+            if ($response->getStatusCode() === 200) {
+                $content = $response->getBody()
+                    ->getContents();
+                $response_json = json_decode($content, true);
+                if (isset($response_json["urlNotificationMetadata"])) {
+                    return true;
+                }
+            } else {
+                $content = $response->getBody()->getContents();
+                \Log::info("Google Index failed.");
+                \Log::info($content);
+                return false;
             }
-        }else{
-            $content = $response->getBody()->getContents();
-            \Log::info("Google Index failed.");
-            \Log::info($content);
-            return false;
         }
     }
 }

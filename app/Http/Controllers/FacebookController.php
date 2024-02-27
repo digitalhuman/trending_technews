@@ -32,8 +32,13 @@ class FacebookController extends Controller
         $params = http_build_query([
             "client_id" => $this->client_id,
             "redirect_uri" => $this->redirect_uri,
-            "state" => $session_state
+            "state" => $session_state,
+            "response_type" => "code",
+            "auth_type" => "rerequest",
+            "scope" => "public_profile,business_management"
         ]);
+        echo "<pre>".print_r("https://www.facebook.com/v19.0/dialog/oauth?".$params, true)."</pre>";
+        die();
 
         return redirect("https://www.facebook.com/v19.0/dialog/oauth?".$params);
     }
@@ -43,7 +48,8 @@ class FacebookController extends Controller
         $params = [
             "client_id" => $this->client_id,
             "client_secret" => $this->client_secret,
-            "redirect_uri" => $this->redirect_uri
+            "redirect_uri" => $this->redirect_uri,
+            //"scope" => "public_profile, pages_read_user_content, pages_read_engagement, pages_show_list, pages_manage_posts"
         ];
         if($request->has("state")) {
             if($request->has("code")) {
@@ -51,6 +57,16 @@ class FacebookController extends Controller
 
                 $response = Http::get("https://graph.facebook.com/v19.0/oauth/access_token?" . http_build_query($params));
                 $access_token = $response->json("access_token");
+
+                $response = Http::withToken($access_token)
+                                ->get("https://graph.facebook.com/v19.0/me");
+                if ($response->successful()) {
+                    $user_id = $response->json("id");
+
+                    $response = Http::withToken($access_token)
+                        ->get("https://graph.facebook.com/v19.0/{$user_id}/permissions");
+                    dd($response->body());
+                }
 
                 $params = [
                     "client_id" => $this->client_id,

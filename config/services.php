@@ -30,9 +30,9 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
     'facebook' => [
-        "client_id" =>   "283029684631081",
-        "client_secret" => "5da14e5d730329034837d08e923a00e4",
-        "client_token" => "91f5027ca377c4c273ebcba9aa0465a9",
+        "client_id" =>   "445069437852527",
+        "client_secret" => "13bda3dfdfa485276a2b525cefd65110",
+        "client_token" => "0df9773939e9754decbfabd8a9f659ee",
         "redirect_uri" => "https://staging.trendingtech.news/oauth2/facebook/callback"
     ],
     'twitter' => [
