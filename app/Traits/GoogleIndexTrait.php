@@ -17,6 +17,7 @@ trait GoogleIndexTrait
     {
         $article = TrendingNews::find($article_id);
         if (!empty($article)) {
+            \Log::info("Google Index start");
 
             //Create URL
             $url = route("show.nieuws.article", [
@@ -42,14 +43,17 @@ trait GoogleIndexTrait
                     ->getContents();
                 $response_json = json_decode($content, true);
                 if (isset($response_json["urlNotificationMetadata"])) {
+                    \Log::info($response_json);
+                    \Log::info("Google Index voltooid.");
                     return true;
                 }
             } else {
                 $content = $response->getBody()->getContents();
                 \Log::info("Google Index failed.");
                 \Log::info($content);
-                return false;
             }
         }
+
+        return false;
     }
 }

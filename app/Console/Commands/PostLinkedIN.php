@@ -93,14 +93,17 @@ class PostLinkedIN extends Command
                     ]
                 ];
 
+                try {
+                    $req = Http::withToken($this->access_token)
+                        ->withHeaders([
+                            "X-Restli-Protocol-Version" => "2.0.0"
+                        ])
+                        ->post("https://api.linkedin.com/v2/ugcPosts", $params);
 
-                $req = Http::withToken($this->access_token)
-                    ->withHeaders([
-                        "X-Restli-Protocol-Version" => "2.0.0"
-                    ])
-                    ->post("https://api.linkedin.com/v2/ugcPosts", $params);
-
-                dd($req->body());
+                }catch(\Exception $err)
+                {
+                    //
+                }
             }
 
         }

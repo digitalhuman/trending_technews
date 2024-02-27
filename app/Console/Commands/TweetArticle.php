@@ -96,13 +96,18 @@ class TweetArticle extends Command
                     $hashtags = "#{$article->keywords}"." #Trending #News #Nieuws";
                 }
 
-                $this->client->tweet()
-                    ->create()
-                    ->performRequest([
-                        'text' => "{$article->title} {$url} {$hashtags}"
-                    ]);
+                try
+                {
+                    $this->client->tweet()
+                        ->create()
+                        ->performRequest([
+                            'text' => "{$article->title} {$url} {$hashtags}"
+                        ]);
 
-                Artisan::call("post:linkedin", ["article_id" => $id]);
+                }catch (\Exception $err)
+                {
+                    //
+                }
             }
         }
 
