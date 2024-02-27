@@ -8,6 +8,7 @@ use App\Models\TrendingNews;
 use App\Traits\AskGPTTrait;
 use App\Traits\CheckTitleExistsTrait;
 use App\Traits\CleanStringTrait;
+use App\Traits\GoogleIndexTrait;
 use Illuminate\Support\Facades\Artisan;
 use App\Traits\IndexNowTrait;
 use Illuminate\Support\Facades\Http;
@@ -18,6 +19,7 @@ class BaseRSSService implements RSSServiceInterface
     use AskGPTTrait;
     use IndexNowTrait;
     use CheckTitleExistsTrait;
+    use GoogleIndexTrait;
 
     /**
      * Ask for SEO keywords
@@ -103,6 +105,7 @@ class BaseRSSService implements RSSServiceInterface
 
             //Send to search engines
             $this->indexNow($articles[$lucky_lot]);
+            $this->googleIndex($articles[$lucky_lot]);
         }
     }
 

@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "trendingtechnews",
+  "private_key_id": "d49c94e509c345cc911797c5deca26579bb77841",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC5r3fpokym/6G+\nij8rLgtvFSkMX3lwL/88isFKBuvBZpiXbpKhI9efmMixBu75JI35eSMNYBrM23bx\nfP0Au7MlRJsGpjCpOkto1x+Bw0uQ0Lmm/nD9LGrINgOs9lXa19rAjmelvWqrXTCP\nkVSHoTdE+ZmPMo29xWodpHSoRXJvhQPwwnOpwPQ5SNaBH6Mq0dmvonXr47tVAVnx\np+3QgTzDb53p1oj1kT5AjtzSWe4L3TcMT6Hq9+MDyLJ/c8SFIVGsRyL+iNtRQLh6\nNTfET0ki1WBS+LVH+mkD44tqApMGyUD+9muN+tmGVJn52vbCJcu49h4uw69HWo8g\nitWVmjlHAgMBAAECggEAEs8N3/ojNpVVXnYlgOu4l8d2cXzoUa9i9NB/VM7PqbcJ\nROmb67u0N0PkLF5t7YnA4eDd5phyDoc6jKqi/CSHOIKzC2DhM/smMVf9JolQSbqC\n28IRUuvhYydphucq+jB8RZ4HLLg7qmEVrq1DeTug3BlGb0VpKyxom9kRQgxK07Xi\n5Gd8/YCvfV4BbkxAUag2Gx42Aj3lmhDhQbyl5yKet4BjbOJsqSa16Iw/EIVXCnhw\nY1ON+RSVrfut/6+NBOTL3lh4k1PSvh8S1rai1LT6RA9GkOedDJi6vTOK1g0Jd95E\nm0HEM7CM6qpg6V0IrE057nq9khqZHMu736n1ztW4dQKBgQDi0OGFuPRiWwwfs4qQ\ncJ7UfgMUssr36cNRvQePRt8k/zzR9b0dmCnnb2tjB4+hIVSBZCUtnfdYo9BopC8f\nKKoj2p9CLhgax+V7Y9clxhqNqLpAHf/lBQhJRhXZ+hT7YCVtG0d/S/M4J2cBRFcH\nbvwS5vCUwCA/kkONJ4KJJebCNQKBgQDRk8i8O71Hptd5kpzR3jdFdy2JgPtOq8wf\nvmVro1qQdrPBAqmfrCxktXulQvS8kCmeboknPzHBjkoUx6NAj1Fgj/NjLxjYXt38\n3niyP06+e8M3ffICSe8pNhb2E1zYf4ctKV8UdiNLj1oNQZP5wzExtQ3iP6Saq6rL\nKNZrI+x9CwKBgD0yAkbj+fu3ePPsqwwBdrj6Lrac7qooxev9xlZf1sDSpIQ5ewbL\nETNCGoUjexsMNRKcBHPkVOHzgL1a3uPXQuBdke53JUXEfSPnchrc8jkaNvYpoesW\nin/Kiwa+tH6GGFLxsz6jLUIPT3lGCP0Wcqhe6rYXiBveyJ8C8/Mw6KupAoGBAKRs\ndqu/jsPdUOZPsXsyBVkZpH9h00ionnA1N2rYcWAv0N1X0m60bOviOoyw2EPsMsra\n2/4PpWC+2r4s1pb7GhRRO9mQBMUUwML4Y+cspgHqJYGu7SUAjoNdrWwISuqMOyii\ncbci7JQGdtc5oPfuPPVLoAXmeqTilA/qDTdnqs17AoGBAJiTqtvGNoV5KSRIM/5I\nE9NoxV7WuqiRw/46JuyBoCqJLF5Bbino3K97rn1NebhzboBF7LnIsQK499sKa40A\nZ3y+0XvLm/8VwOUS+ryeXjt3d9IGmzzlE4w7b3dXmJr7wNF/fjNTm8aYcl+LylNU\nWJMZx2xRuZ8UTbAlfvbMl/3J\n-----END PRIVATE KEY-----\n",
+  "client_email": "technews-service@trendingtechnews.iam.gserviceaccount.com",
+  "client_id": "113214594969391904288",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/technews-service%40trendingtechnews.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

@@ -2,12 +2,17 @@
 
 namespace App\Http\Controllers;
 
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Response;
 use Illuminate\Http\Request;
 use App\Models\TrendingNews;
 use App\Http\Requests\ContactFormRequest;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use App\Traits\AskGPTTrait;
 use Illuminate\Support\Facades\Artisan;
+use Google\Client as GoogleClient;
+use GuzzleHttp\Client as HttpClient;
 
 class GeneralController extends Controller
 {
@@ -15,7 +20,7 @@ class GeneralController extends Controller
 
     public function victor()
     {
-        Artisan::call("post:linkedin", ["article_id" => 240]);
+
     }
 
     public function aboutUs()
