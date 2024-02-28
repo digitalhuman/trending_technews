@@ -13,7 +13,7 @@
                 <description>{{ Str::limit($item->description, 100) }}</description>
                 <pubDate>{{ $item->published_at->toRssString() }}</pubDate>
                 <author><![CDATA[
-                    <a href="mailto:victor@thecodingcompany.nl">V.A. (Victor) Angelier</a>
+                    <a href="mailto:victor@thecodingcompany.nl">V.A. (Victor) Angelier BSCyS</a>
                 ]]></author>
                 <guid isPermaLink="false">{{$item->signature}}</guid>
                 @foreach($item->keywords as $keyword)

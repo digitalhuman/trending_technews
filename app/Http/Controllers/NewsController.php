@@ -126,6 +126,15 @@ class NewsController extends Controller
             abort(404);
         }
 
+        //Create permanlink URL
+        $url = route("show.nieuws.article", [
+            "year" => $news->published_at->format("Y"),
+            "month" => $news->published_at->format("m"),
+            "id" => $news->id,
+            "title" => rawurlencode(trim($news->slug))
+        ]);
+        $news->url = $url;
+
         return view("show-nieuws")
             ->with("news", $news);
     }

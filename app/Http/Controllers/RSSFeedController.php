@@ -12,7 +12,8 @@ class RSSFeedController extends Controller
     {
         $items = Cache::remember("rss-feed", now()->addMinutes(15), function() {
             return TrendingNews::orderBy("published_at", "DESC")
-                ->get();
+                ->get()
+                ->take(50);
         });
 
         foreach($items as $article){

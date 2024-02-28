@@ -18,6 +18,7 @@ Route::get("/", function(){
 });
 
 Route::get("/facebook/delete", [\App\Http\Controllers\FacebookController::class, "delete"]);
+Route::get("/facebook", [\App\Http\Controllers\FacebookController::class, "index"]);
 
 Route::get("/oauth2/facebook", [
     \App\Http\Controllers\FacebookController::class, "auth2"

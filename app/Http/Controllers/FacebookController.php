@@ -36,6 +36,12 @@ class FacebookController extends Controller
         return response("User delete", 200);
     }
 
+    public function index()
+    {
+        return view("facebook");
+    }
+
+
     public function auth2()
     {
         $session_state = uniqid();
@@ -47,9 +53,9 @@ class FacebookController extends Controller
             "state" => $session_state,
             "response_type" => "code",
             "auth_type" => "rerequest",
-            "scope" => "public_profile,business_management,pages_show_list, pages_read_engagement"
+            "scope" => "public_profile,email"
         ]);
-        echo "<pre>".print_r("https://www.facebook.com/v17.0/dialog/oauth?".$params, true)."</pre>";
+        echo "<pre>".print_r("https://www.facebook.com/v16.0/dialog/oauth?".$params, true)."</pre>";
         die();
 
         return redirect("https://www.facebook.com/v19.0/dialog/oauth?".$params);

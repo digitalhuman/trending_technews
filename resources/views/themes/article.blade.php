@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="canonical" href="{{request()->url()}}" />
+    <link rel="canonical" href="@yield("permaurl")" />
 
     <link rel="alternate" type="application/rss+xml" href="//www.trendingtech.news/feed" />
 
@@ -32,7 +32,7 @@
 
     <meta property="og:title" content="@yield("title")" />
     <meta property="og:description" content="@yield("description")" />
-    <meta property="og:url" content="{{request()->url()}}" />
+    <meta property="og:url" content="@yield("permaurl")" />
     <meta property="og:image:width" content="@yield("seo_image_width")" />
     <meta property="og:image:height" content="@yield("seo_image_height")" />
     <meta property="og:image" content="@yield("seo_image")" />
@@ -51,19 +51,25 @@
             "@type": "NewsArticle",
             "headline": "@yield("title")",
             "description": "@yield("description")",
+            "url": "@yield("permaurl")",
+            "articleBody": "@yield("description")",
             "author": {
                 "@type": "Person",
-                "name": "V.A. (Victor) Angelier"
+                "name": "V.A. (Victor) Angelier",
+                "url": "https://www.linkedin.com/in/victorangelier/"
             },
             "publisher": {
                 "@type": "Organization",
                 "name": "Tech Nieuws",
                 "logo": {
                     "@type": "ImageObject",
-                    "url": "@yield("seo_image")"
+                    "url": "https://www.trendingtech.news/logo.webp"
                 }
             },
-            "datePublished": "@yield('pubDate')"
+            "isAccessibleForFree": true,
+            "image": ["@yield("seo_image")"],
+            "datePublished": "@yield('pubDate')",
+            "datemodified": "@yield('updated_at')"
         }
     </script>
 
