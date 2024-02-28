@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\TrendingNews;
 use Illuminate\Console\Command;
 use DOMDocument;
+use Illuminate\Support\Facades\File;
 
 class CreateSitemap extends Command
 {
@@ -65,8 +66,9 @@ class CreateSitemap extends Command
 
         $xml_data .= '</urlset>';
 
-        file_put_contents(app_path("/../public/sitemap.xml"), $xml_data);
-
+        //For debug purposed.
+        //$this->loadString($xml_data);
+        
         //Validate
         $xml_file = new DOMDocument("2.0", "UTF-8");
         $xml_file->loadXML($xml_data);
@@ -79,6 +81,22 @@ class CreateSitemap extends Command
         }
 
         return 0;
+    }
+
+    public function loadString($string)
+    {
+        // Enable internal errors
+        libxml_use_internal_errors(true);
+        $xml = simplexml_load_string($string);
+        if (false === $xml) {
+            // Put breakpoint here
+            $errors = libxml_get_errors();
+            foreach($errors as $error){
+                echo substr($string, $error->column-10, 10)."\r\n";
+                dd();
+            }
+            die();
+        }
     }
 
     private function getMonthName(int $maand) {
@@ -96,14 +114,14 @@ class CreateSitemap extends Command
     private function createNewsUrl(string $url, TrendingNews $news)
     {
         $line = '<url>';
-            $line .= '<loc>'.$url. '</loc>';
+            $line .= '<loc>'.$url.'</loc>';
             $line .= '<news:news>';
                 $line .= '<news:publication>';
-                    $line .= "<news:name>Tech Nieuws</news:name>";
-                    $line .= "<news:language>nl_NL</news:language>";
+                    $line .= '<news:name>Tech Nieuws</news:name>';
+                    $line .= '<news:language>nl_NL</news:language>';
                 $line .= '</news:publication>';
                 $line .= '<news:publication_date>'.$news->published_at->format("Y-m-d\TH:i:sP").'</news:publication_date>';
-                $line .= '<news:title>'.utf8_decode($news->title).'</news:title>';
+                $line .= '<news:title>'.htmlspecialchars($news->title, ENT_QUOTES).'</news:title>';
             $line .= '</news:news>';
         $line .= '</url>';
 
@@ -119,7 +137,7 @@ class CreateSitemap extends Command
     private function createURL(string $url, $date): string
     {
         $line = '<url>';
-        $line .= '<loc>'.$url. '</loc>';
+        $line .= '<loc>'.$url.'</loc>';
         $line .= '<lastmod>'.$date.'</lastmod>';
         $line .= '<xhtml:link rel="alternate" hreflang="nl" href="'.$url.'"></xhtml:link>';
         $line .= '</url>';
