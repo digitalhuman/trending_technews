@@ -84,7 +84,7 @@
 <article class="container">
     <header class="page-header">
         <h1>@yield("title")</h1>
-        Laatst gewijzigd: <time datetime="@yield('pubDate')">@yield('pubDate')</time><br/>
+        Laatst gewijzigd: <time datetime="@yield('updated_at')">@yield('updated_at')</time><br/>
         Auteur: <a href="https://www.linkedin.com/in/victorangelier/" target="_blank" title="V.A. (Victor) Angelier BSCyS">V.A. (Victor) Angelier BSCyS</a><br/>
         Gelezen: <i class="fa-regular fa-eye"></i> @yield("views")<br/>
     </header>

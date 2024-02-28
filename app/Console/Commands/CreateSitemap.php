@@ -42,7 +42,7 @@ class CreateSitemap extends Command
         $articles = TrendingNews::orderBy("published_at", "DESC")->get();
 
         $xml_data = '<?xml version="1.0" encoding="UTF-8"?>';
-        $xml_data .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">';
+        $xml_data .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
 
         foreach ($articles as $article) {
 
@@ -54,17 +54,18 @@ class CreateSitemap extends Command
                 "title" => rawurlencode(trim($article->slug))
             ]);
 
-            $xml_data .= $this->createURL($url, $article->published_at->format("Y-m-d\TH:i:sP"));
+            $xml_data .= $this->createNewsUrl($url, $article);
         }
 
         $url = route("nieuws-overzicht-maand-jaar", [
             "jaar" => date("Y"),
             "maand" => $this->getMonthName(date("m")),
         ]);
-
         $xml_data .= $this->createURL($url, $article->published_at->format("Y-m-d\TH:i:sP"));
 
         $xml_data .= '</urlset>';
+
+        file_put_contents(app_path("/../public/sitemap.xml"), $xml_data);
 
         //Validate
         $xml_file = new DOMDocument("2.0", "UTF-8");
@@ -86,7 +87,29 @@ class CreateSitemap extends Command
         $ts = datefmt_parse($dformat, $maand);
         return date("F", $ts);
     }
-    
+
+    /**
+     * @param string $url
+     * @param TrendingNews $news
+     * @return string
+     */
+    private function createNewsUrl(string $url, TrendingNews $news)
+    {
+        $line = '<url>';
+            $line .= '<loc>'.$url. '</loc>';
+            $line .= '<news:news>';
+                $line .= '<news:publication>';
+                    $line .= "<news:name>Tech Nieuws</news:name>";
+                    $line .= "<news:language>nl_NL</news:language>";
+                $line .= '</news:publication>';
+                $line .= '<news:publication_date>'.$news->published_at->format("Y-m-d\TH:i:sP").'</news:publication_date>';
+                $line .= '<news:title>'.utf8_decode($news->title).'</news:title>';
+            $line .= '</news:news>';
+        $line .= '</url>';
+
+        return $line;
+    }
+
     /**
      * Create entry
      * @param string $url
@@ -98,6 +121,7 @@ class CreateSitemap extends Command
         $line = '<url>';
         $line .= '<loc>'.$url. '</loc>';
         $line .= '<lastmod>'.$date.'</lastmod>';
+        $line .= '<xhtml:link rel="alternate" hreflang="nl" href="'.$url.'"></xhtml:link>';
         $line .= '</url>';
         return $line;
     }
