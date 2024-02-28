@@ -50,7 +50,6 @@
             "@context": "https://schema.org",
             "@type": "NewsArticle",
             "headline": "@yield("title")",
-            "description": "@yield("description")",
             "url": "@yield("permaurl")",
             "articleBody": "@yield("description")",
             "author": {
