@@ -115,12 +115,12 @@ class CreateSitemap extends Command
     {
         $line = '<url>';
             $line .= '<loc>'.$url.'</loc>';
-            $line .= '<news:news xmlns="news">';
+            $line .= '<news:news xmlns:news="news">';
                 $line .= '<news:publication>';
                     $line .= '<news:name>Tech Nieuws</news:name>';
-                    $line .= '<news:language>nl_NL</news:language>';
+                    $line .= '<news:language>nl</news:language>';
                 $line .= '</news:publication>';
-                $line .= '<news:publication_date>'.$news->published_at->format("Y-m-d\TH:i:sP").'</news:publication_date>';
+                $line .= '<news:publication_date>'.$news->published_at->format("Y-m-d").'</news:publication_date>';
                 $line .= '<news:title>'.htmlspecialchars($news->title, ENT_QUOTES).'</news:title>';
             $line .= '</news:news>';
         $line .= '</url>';
@@ -139,7 +139,7 @@ class CreateSitemap extends Command
         $line = '<url>';
         $line .= '<loc>'.$url.'</loc>';
         $line .= '<lastmod>'.$date.'</lastmod>';
-        $line .= '<xhtml:link xmlns="xhtml" rel="alternate" hreflang="nl" href="'.$url.'"></xhtml:link>';
+        $line .= '<xhtml:link xmlns:xhtml="xhtml" rel="alternate" hreflang="nl" href="'.$url.'"></xhtml:link>';
         $line .= '</url>';
         return $line;
     }
