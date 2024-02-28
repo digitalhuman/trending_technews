@@ -139,7 +139,7 @@ class CreateSitemap extends Command
         $line = '<url>';
         $line .= '<loc>'.$url.'</loc>';
         $line .= '<lastmod>'.$date.'</lastmod>';
-        $line .= '<xhtml:link xmlns:xhtml="xhtml" rel="alternate" hreflang="nl" href="'.$url.'"></xhtml:link>';
+        $line .= '<xhtml:link xmlns:xhtml="xhtml" rel="alternate" hreflang="nl-nl" href="'.$url.'"></xhtml:link>';
         $line .= '</url>';
         return $line;
     }
