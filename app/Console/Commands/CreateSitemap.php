@@ -68,7 +68,7 @@ class CreateSitemap extends Command
 
         //For debug purposed.
         //$this->loadString($xml_data);
-        
+
         //Validate
         $xml_file = new DOMDocument("2.0", "UTF-8");
         $xml_file->loadXML($xml_data);
@@ -115,7 +115,7 @@ class CreateSitemap extends Command
     {
         $line = '<url>';
             $line .= '<loc>'.$url.'</loc>';
-            $line .= '<news:news>';
+            $line .= '<news:news xmlns:news="news">';
                 $line .= '<news:publication>';
                     $line .= '<news:name>Tech Nieuws</news:name>';
                     $line .= '<news:language>nl_NL</news:language>';
