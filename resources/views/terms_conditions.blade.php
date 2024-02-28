@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-sm-12">
             <h1 class="h1">Terms & Conditions</h1>
-<p>
+            <pre class="bg-dark" style="text-wrap: pretty; max-width: 100%; text-align: justify;">
     These Terms & Conditions ("Agreement") constitute a legally binding agreement between you, individually or on behalf of an entity ("you"), and The Coding Company B.V., operating as trendingtech.news ("trendingtech.news", "we," "us," or "our"), regarding your use of the website https://www.trendingtech.news/ ("Site") and any other associated media forms, channels, mobile websites, or applications. By accessing the Site, you acknowledge that you have read, understood, and agree to be bound by these Terms & Conditions. If you do not agree with these terms, you are expressly prohibited from using the Site, and you must discontinue your use immediately.
 
     Additional terms and conditions or documents that may be posted on the Site from time to time are hereby incorporated into this Agreement by reference. We reserve the right to modify or change these Terms & Conditions at our sole discretion. We will notify you of any such changes by updating the "Last updated" date of these Terms & Conditions. Your continued use of the Site after any modifications signifies your acceptance of the revised terms.
@@ -349,7 +349,7 @@
     CONTACT US
 
     In order to resolve a complaint regarding the Site or to receive further information regarding the use of the Site, please contact us at: support@trendingtech.news
-</p>
+</pre>
         </div>
     </div>
 </div>
