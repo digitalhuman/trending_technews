@@ -98,7 +98,7 @@ class BaseRSSService implements RSSServiceInterface
 
         if (count($articles) > 0) {
             $lucky_lot = rand(0, count($articles)-1);
-            
+
             //Tweet
             Artisan::call("twitter:tweet_article", ["article_id" => $articles[$lucky_lot]]);
             //LinkedIN

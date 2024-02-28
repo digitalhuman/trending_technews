@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use App\Models\TrendingNews;
 use App\Http\Requests\ContactFormRequest;
@@ -20,7 +23,22 @@ class GeneralController extends Controller
 
     public function victor()
     {
+    }
 
+    /**
+     * @return Application|Factory|View
+     */
+    public function privacy()
+    {
+        return view("privacy_policy");
+    }
+
+    /**
+     * @return Application|Factory|View
+     */
+    public function terms()
+    {
+        return view("terms_conditions");
     }
 
     public function aboutUs()

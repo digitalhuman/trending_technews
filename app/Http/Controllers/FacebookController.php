@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Http;
 
 class FacebookController extends Controller
@@ -24,6 +27,15 @@ class FacebookController extends Controller
         $this->redirect_uri = config("services.facebook.redirect_uri");
     }
 
+    /**
+     * @param Request $request
+     * @return Application|ResponseFactory|Response
+     */
+    public function delete(Request $request)
+    {
+        return response("User delete", 200);
+    }
+
     public function auth2()
     {
         $session_state = uniqid();
@@ -35,9 +47,9 @@ class FacebookController extends Controller
             "state" => $session_state,
             "response_type" => "code",
             "auth_type" => "rerequest",
-            "scope" => "public_profile,business_management"
+            "scope" => "public_profile,business_management,pages_show_list, pages_read_engagement"
         ]);
-        echo "<pre>".print_r("https://www.facebook.com/v19.0/dialog/oauth?".$params, true)."</pre>";
+        echo "<pre>".print_r("https://www.facebook.com/v17.0/dialog/oauth?".$params, true)."</pre>";
         die();
 
         return redirect("https://www.facebook.com/v19.0/dialog/oauth?".$params);
