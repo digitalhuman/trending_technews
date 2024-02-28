@@ -17,7 +17,7 @@
 <script async src="<?=asset("js/app.min.js")?>" defer="defer"></script>
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0HDQJ977GN"></script>
+<script async src="//www.googletagmanager.com/gtag/js?id=G-0HDQJ977GN"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
