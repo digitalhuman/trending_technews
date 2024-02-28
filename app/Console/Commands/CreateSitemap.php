@@ -115,7 +115,7 @@ class CreateSitemap extends Command
     {
         $line = '<url>';
             $line .= '<loc>'.$url.'</loc>';
-            $line .= '<news:news xmlns:news="news">';
+            $line .= '<news:news xmlns="news">';
                 $line .= '<news:publication>';
                     $line .= '<news:name>Tech Nieuws</news:name>';
                     $line .= '<news:language>nl_NL</news:language>';
@@ -139,7 +139,7 @@ class CreateSitemap extends Command
         $line = '<url>';
         $line .= '<loc>'.$url.'</loc>';
         $line .= '<lastmod>'.$date.'</lastmod>';
-        $line .= '<xhtml:link rel="alternate" hreflang="nl" href="'.$url.'"></xhtml:link>';
+        $line .= '<xhtml:link xmlns="xhtml" rel="alternate" hreflang="nl" href="'.$url.'"></xhtml:link>';
         $line .= '</url>';
         return $line;
     }
