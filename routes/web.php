@@ -38,6 +38,9 @@ Route::get("/oauth2/twitter/callback", [
 
 Route::get("/victor-dev", [\App\Http\Controllers\GeneralController::class, "victor"]);
 
+Route::get("/privacy", [\App\Http\Controllers\GeneralController::class, "privacy"]);
+Route::get("/terms", [\App\Http\Controllers\GeneralController::class, "terms"]);
+
 Route::get("/feed", [\App\Http\Controllers\RSSFeedController::class, "index"]);
 Route::get("/about", [\App\Http\Controllers\GeneralController::class, "aboutUs"]);
 Route::get("/contact", [\App\Http\Controllers\GeneralController::class, "getContact"]);

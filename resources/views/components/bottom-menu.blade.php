@@ -6,8 +6,11 @@
                     Menu
                     <ul class="dropdown-menu">
                         <li>
-                            <a href="#">Actueel nieuws</a>
+                            <a href="/">Actueel nieuws</a>
                             <a href="/about">Over ons</a>
+                            <a href="/contact">Contact</a>
+                            <a href="/terms">Voorwaarden</a>
+                            <a href="/privacy">Privacy</a>
                         </li>
                     </ul>
                 </a>

@@ -23,8 +23,10 @@
                 <li class="active"><a href="/">Actueel nieuws <span class="sr-only">(current)</span></a></li>
             </ul>
             <ul class="nav navbar-nav navbar-right">
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="/terms">Voorwaarden</a></li>
                 <li><a href="/about">Over ons</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="/contact">Contact</a></li>
             </ul>
         </div><!-- /.navbar-collapse -->
     </div><!-- /.container-fluid -->
