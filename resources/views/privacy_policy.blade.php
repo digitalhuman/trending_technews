@@ -1,4 +1,4 @@
-@extends("themes/general")
+@extends("themes/general-theme")
 
 <p>
     Privacy Policy
