@@ -16,6 +16,9 @@ use Illuminate\Support\Facades\Route;
 Route::get("/", function(){
     return redirect("/trending-news", 301);
 });
+
+Route::get("/facebook/delete", [\App\Http\Controllers\FacebookController::class, "delete"]);
+
 Route::get("/oauth2/facebook", [
     \App\Http\Controllers\FacebookController::class, "auth2"
 ]);
