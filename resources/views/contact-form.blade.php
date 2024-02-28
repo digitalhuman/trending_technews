@@ -38,6 +38,7 @@
         <hr/>
         <p>
             <b>The Coding Company B.V.</b><br/>
+            Pieterstraat 6<br/>
             Den Haag - The Netherlands<br/>
             T: +31 55 302 0010
         </p>
