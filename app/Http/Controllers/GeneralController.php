@@ -31,7 +31,7 @@ class GeneralController extends Controller
     //Index page
     public function homepage()
     {
-        $items = TrendingNews::get();
+        $items = TrendingNews::orderBy("published_at", "DESC")->get();
         return view("homepage")->with([
             "articles" => $items
         ]);
