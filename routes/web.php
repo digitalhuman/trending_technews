@@ -13,9 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get("/", function(){
-    return redirect("/trending-news", 301);
-});
+Route::get("/", [\App\Http\Controllers\GeneralController::class, "homepage"]);
 
 Route::get("/facebook/delete", [\App\Http\Controllers\FacebookController::class, "delete"]);
 Route::get("/facebook", [\App\Http\Controllers\FacebookController::class, "index"]);

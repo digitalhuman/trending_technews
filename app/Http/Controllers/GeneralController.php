@@ -11,6 +11,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use App\Models\TrendingNews;
 use App\Http\Requests\ContactFormRequest;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use App\Traits\AskGPTTrait;
@@ -25,19 +26,15 @@ class GeneralController extends Controller
 
     public function victor(Request $request, string $tag)
     {
-        $article = TrendingNews::find(792);
-        $keywords = array_map(function($item){
-            $s_encoding = mb_detect_encoding($item);
-            $d_encoding = mb_convert_encoding($item, "utf-8", $s_encoding);
-            return strtolower(trim(preg_replace("#\P{L}+#u", "-", $d_encoding)));
-        }, $article->keywords);
+    }
 
-        echo "<pre>".print_r($keywords, true)."</pre>";
-
-        //$tag = filter_var(html_entity_decode($tag), FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_SANITIZE_ENCODED);
-        //$tag = html_entity_decode($tag);
-        $article = TrendingNews::where("keywords", "LIKE", "%{$tag}%")->first();
-        dd($article);
+    //Index page
+    public function homepage()
+    {
+        $items = TrendingNews::get();
+        return view("homepage")->with([
+            "articles" => $items
+        ]);
     }
 
     /**
