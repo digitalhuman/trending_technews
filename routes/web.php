@@ -40,7 +40,7 @@ Route::get("/oauth2/twitter/callback", [
     \App\Http\Controllers\TwitterController::class, "callback2"
 ]);
 
-Route::get("/victor-dev", [\App\Http\Controllers\GeneralController::class, "victor"]);
+Route::get("/victor-dev/{iets?}", [\App\Http\Controllers\GeneralController::class, "victor"]);
 
 Route::get("/privacy", [\App\Http\Controllers\GeneralController::class, "privacy"]);
 Route::get("/terms", [\App\Http\Controllers\GeneralController::class, "terms"]);

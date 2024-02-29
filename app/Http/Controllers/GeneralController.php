@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Traits\CreateSlugTrait;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Contracts\Foundation\Application;
@@ -20,9 +21,23 @@ use GuzzleHttp\Client as HttpClient;
 class GeneralController extends Controller
 {
     use AskGPTTrait;
+    use CreateSlugTrait;
 
-    public function victor()
+    public function victor(Request $request, string $tag)
     {
+        $article = TrendingNews::find(792);
+        $keywords = array_map(function($item){
+            $s_encoding = mb_detect_encoding($item);
+            $d_encoding = mb_convert_encoding($item, "utf-8", $s_encoding);
+            return strtolower(trim(preg_replace("#\P{L}+#u", "-", $d_encoding)));
+        }, $article->keywords);
+
+        echo "<pre>".print_r($keywords, true)."</pre>";
+
+        //$tag = filter_var(html_entity_decode($tag), FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_SANITIZE_ENCODED);
+        //$tag = html_entity_decode($tag);
+        $article = TrendingNews::where("keywords", "LIKE", "%{$tag}%")->first();
+        dd($article);
     }
 
     /**

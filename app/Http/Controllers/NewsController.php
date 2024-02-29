@@ -21,6 +21,8 @@ class NewsController extends Controller
             abort(404);
         }
 
+        $tag = filter_var($tag, FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_SANITIZE_ENCODED);
+
         $articles = TrendingNews::tag($tag)
             ->orderBy("published_at", "DESC")
             ->get()

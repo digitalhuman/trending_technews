@@ -6,6 +6,7 @@ use App\Providers\RSSServiceProvider;
 use App\Services\ArsTechnicaService;
 use App\Services\CSOOnlineService;
 use App\Services\DarkReadingService;
+use App\Services\NSCSNLService;
 use App\Services\SecurityMagazinService;
 use App\Services\KrebsOnSecurityService;
 use App\Services\TechCrunchService;
@@ -77,6 +78,9 @@ class ReadRSS extends Command
                 break;
             case "techcrunch":
                 $service = new TechCrunchService();
+                break;
+            case "ncsc-nl":
+                $service = new NSCSNLService();
                 break;
         }
         $provider = new RSSServiceProvider($service);

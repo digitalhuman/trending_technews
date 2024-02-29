@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use IntlDateFormatter;
 use Illuminate\Database\Eloquent\Builder;
+use App\Traits\CreateSlugTrait;
 
 class TrendingNews extends Model
 {
     use HasFactory;
+    use CreateSlugTrait;
 
     protected $fillable = [
         "title",
@@ -36,7 +38,7 @@ class TrendingNews extends Model
 
     public function getSlugAttribute():string
     {
-        return strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $this->title)));
+        return $this->createSlug($this->title);
     }
 
     /**
