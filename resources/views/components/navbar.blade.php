@@ -20,7 +20,7 @@
         <!-- Collect the nav links, forms, and other content for toggling -->
         <div class="collapse navbar-collapse" id="tm-navbar-collapse">
             <ul class="nav navbar-nav">
-                <li class="active"><a href="/">Actueel nieuws <span class="sr-only">(current)</span></a></li>
+                <li class="active"><a href="/trending-news">Actueel nieuws <span class="sr-only">(current)</span></a></li>
             </ul>
             <ul class="nav navbar-nav navbar-right">
                 <li><a href="/privacy">Privacy</a></li>
