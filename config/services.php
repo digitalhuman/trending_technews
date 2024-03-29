@@ -30,10 +30,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
     'facebook' => [
-        "client_id" =>   "445069437852527",
-        "client_secret" => "13bda3dfdfa485276a2b525cefd65110",
-        "client_token" => "0df9773939e9754decbfabd8a9f659ee",
-        "redirect_uri" => "https://staging.trendingtech.news/oauth2/facebook/callback"
+        "client_id" =>   "1456971698579399",
+        "client_secret" => "340b56b3414aa43cfebcf63abaa67971",
+        "client_token" => "6b197f2c25c2e66b9c9be97cda99bbc2",
+        "redirect_uri" => "https://staging.trendingtech.news/oauth2/facebook/callback",
+        "access_token" => env("FB_PAGE_ACCESS_TOKEN")
     ],
     'twitter' => [
         "oauth_access_token" => "1686649051125514240-pyX7uUkHmFoQw2rlgtVoUMclXXCojD",

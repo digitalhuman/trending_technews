@@ -25,6 +25,10 @@ class FacebookController extends Controller
         $this->client_id = config("services.facebook.client_id");
         $this->client_secret = config("services.facebook.client_secret");
         $this->redirect_uri = config("services.facebook.redirect_uri");
+
+        if(!app()->environment("local")){
+            $this->redirect_uri = str_replace("staging", "www", $this->redirect_uri);
+        }
     }
 
     /**
@@ -41,7 +45,6 @@ class FacebookController extends Controller
         return view("facebook");
     }
 
-
     public function auth2()
     {
         $session_state = uniqid();
@@ -52,40 +55,38 @@ class FacebookController extends Controller
             "redirect_uri" => $this->redirect_uri,
             "state" => $session_state,
             "response_type" => "code",
-            "auth_type" => "rerequest",
-            "scope" => "public_profile,email"
+            "scope" => "email,pages_show_list,business_management,pages_read_engagement,pages_manage_metadata,pages_read_user_content,pages_manage_posts"
         ]);
-        echo "<pre>".print_r("https://www.facebook.com/v16.0/dialog/oauth?".$params, true)."</pre>";
-        die();
-
         return redirect("https://www.facebook.com/v19.0/dialog/oauth?".$params);
     }
 
+    /**
+     * Callback from Facebook
+     * @param Request $request
+     * @return void
+     */
     public function callback(Request $request)
     {
         $params = [
             "client_id" => $this->client_id,
             "client_secret" => $this->client_secret,
             "redirect_uri" => $this->redirect_uri,
-            //"scope" => "public_profile, pages_read_user_content, pages_read_engagement, pages_show_list, pages_manage_posts"
+            "scope" => "email,pages_show_list,business_management,pages_read_engagement,pages_manage_metadata,pages_read_user_content,pages_manage_posts"
         ];
-        if($request->has("state")) {
+        if ($request->has("state")) {
             if($request->has("code")) {
+
+                //Exchange code for access token
                 $params["code"] = $request->get("code");
 
                 $response = Http::get("https://graph.facebook.com/v19.0/oauth/access_token?" . http_build_query($params));
                 $access_token = $response->json("access_token");
 
-                $response = Http::withToken($access_token)
-                                ->get("https://graph.facebook.com/v19.0/me");
-                if ($response->successful()) {
-                    $user_id = $response->json("id");
+                $request->session()->put([
+                    "access_token" => $access_token
+                ]);
 
-                    $response = Http::withToken($access_token)
-                        ->get("https://graph.facebook.com/v19.0/{$user_id}/permissions");
-                    dd($response->body());
-                }
-
+                //Exchange short-lived access token for long-lived
                 $params = [
                     "client_id" => $this->client_id,
                     "client_secret" => $this->client_secret,
@@ -93,10 +94,24 @@ class FacebookController extends Controller
                     "fb_exchange_token" => $access_token
                 ];
                 $response = Http::get("https://graph.facebook.com/v19.0/oauth/access_token?" . http_build_query($params));
-                \Log::info("Facebook access token:");
-                \Log::info($response->json("access_token"));
+                $access_token = $response->json("access_token");
 
-            }else {
+                //Get all pages from this account
+                $response = Http::withToken($access_token)
+                    ->get("https://graph.facebook.com/v19.0/me/accounts?fields=name,id,access_token");
+                if($response->successful()){
+
+                    //Find Trending Tech News page in the list
+                    $pages = $response->json("data");
+                    $trending_news = array_search(219516037919235, array_column($pages, "id"));
+                    if($trending_news !== false){
+                        $page = $pages[$trending_news];
+                        \Log::info("Facebook access token:");
+                        \Log::info($page);
+                    }
+                }
+
+            } else {
                 \Log::info($request->all());
             }
         }
