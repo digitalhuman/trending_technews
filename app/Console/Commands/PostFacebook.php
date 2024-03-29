@@ -33,7 +33,7 @@ class PostFacebook extends Command
     {
         parent::__construct();
 
-        $this->access_token = config("services.facebook.access_token");
+        $this->access_token = config("services.facebook.access_token") ?? "";
         if(empty($this->access_token)){
             \Log::info("No valid access_token for Facebook found.");
             die();
