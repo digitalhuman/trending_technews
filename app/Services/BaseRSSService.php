@@ -72,17 +72,6 @@ class BaseRSSService implements RSSServiceInterface
 
                     if ($titleExists !== true && isset($new_article["body"])) {
 
-                        //Fix keywords
-                        /* Needs testing first
-                        if(isset($new_article["keywords"]) && count($new_article["keywords"]) > 0){
-                            $keywords = array_map(function($item){
-                                $s_encoding = mb_detect_encoding($item);
-                                $d_encoding = mb_convert_encoding($item, "utf-8", $s_encoding);
-                                return strtolower(trim(preg_replace("#\P{L}+#u", "-", $d_encoding)));
-                            }, $new_article["keywords"]);
-                            $new_article["keywords"] = $keywords;
-                        }*/
-
                         $news = TrendingNews::create([
                             "title" => $titleExists,
                             "description" => $new_article["body"],
@@ -115,6 +104,8 @@ class BaseRSSService implements RSSServiceInterface
             Artisan::call("twitter:tweet_article", ["article_id" => $articles[$lucky_lot]]);
             //LinkedIN
             Artisan::call("post:linkedin", ["article_id" => $articles[$lucky_lot]]);
+            //Facebook
+            Artisan::call("post:facebook", ["article_id" => $articles[$lucky_lot]]);
 
             //Send to search engines
             $this->indexNow($articles[$lucky_lot]);
