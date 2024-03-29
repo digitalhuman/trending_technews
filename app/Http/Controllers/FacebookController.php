@@ -26,7 +26,7 @@ class FacebookController extends Controller
         $this->client_secret = config("services.facebook.client_secret");
         $this->redirect_uri = config("services.facebook.redirect_uri");
 
-        if(!app()->environment("local")){
+        if(app()->environment("production")){
             $this->redirect_uri = str_replace("staging", "www", $this->redirect_uri);
         }
     }
