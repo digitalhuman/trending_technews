@@ -74,7 +74,8 @@ class PostMastodon extends Command
                     "status" => "{$article->title} {$url} {$hashtags}",
                     "visibility" => "public"
                 ];
-                try {
+                try
+                {
                     $req = Http::withToken($this->access_token)
                         ->withHeaders([
                             "Content-Type" => "application/json",
@@ -82,10 +83,14 @@ class PostMastodon extends Command
                         ])
                         ->post("https://mastodon.social/api/v1/statuses", $params);
 
+                    \Log::info($req->json());
+
                 }catch(\Exception $err)
                 {
-                    //
+                    \Log::info($err->getTraceAsString());
                 }
+            }else{
+                \Log::info("Article niet gevonden.");
             }
 
         }
