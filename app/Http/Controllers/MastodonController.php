@@ -16,6 +16,9 @@ class MastodonController extends Controller
         $this->client_id = config("services.mastodon.client_id") ?? "";
         $this->client_secret = config("services.mastodon.client_secret") ?? "";
         $this->redirect_uri = config("services.mastodon.redirect_uri") ?? "";
+        if(app()->environment("production")){
+            $this->redirect_uri = str_replace("staging", "www", $this->redirect_uri);
+        }
     }
 
     /**
