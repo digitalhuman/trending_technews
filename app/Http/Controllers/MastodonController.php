@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+
+class MastodonController extends Controller
+{
+    protected string $client_id = "";
+    protected string $client_secret = "";
+    protected string $redirect_uri = "";
+
+    public function __construct()
+    {
+        $this->client_id = config("services.mastodon.client_id") ?? "";
+        $this->client_secret = config("services.mastodon.client_secret") ?? "";
+        $this->redirect_uri = config("services.mastodon.redirect_uri") ?? "";
+    }
+
+    /**
+     * Get authorization code
+     * @return string|void
+     */
+    public function auth2()
+    {
+        $params = http_build_query([
+            "response_type" => "code",
+            "client_id" => $this->client_id,
+            "redirect_uri" => $this->redirect_uri,
+            "scope" => "read write"
+        ]);
+
+        return redirect("https://mastodon.social/oauth/authorize?".$params, 301);
+    }
+
+    /**
+     * Callback function
+     * @param Request $request
+     * @return string
+     */
+    public function callback(Request $request)
+    {
+        $code = $request->get("code");
+        $params = [
+            "grant_type" => "authorization_code",
+            "client_id" => $this->client_id,
+            "client_secret" => $this->client_secret,
+            "redirect_uri" => $this->redirect_uri,
+            "scope" => "read write",
+            "code" => $code
+        ];
+
+        $response = Http::post("https://mastodon.social/oauth/token", $params);
+        if($response->successful()){
+            \Log::info("Mastodon access_token");
+            \Log::info($response->json("access_token"));
+        }
+    }
+}

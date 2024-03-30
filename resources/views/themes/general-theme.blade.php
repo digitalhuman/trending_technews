@@ -8,6 +8,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="{{request()->url()}}" />
+    <a rel="me" href="https://mastodon.nl/@technieuws">Mastodon</a>
 
     <link rel="alternate" type="application/rss+xml" href="//www.trendingtech.news/feed" />
 

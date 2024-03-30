@@ -44,6 +44,13 @@ return [
         "client_id" => "U1NfVkU0clBkR2daYmNDRm9Pcy06MTpjaQ",
         "client_secret" => "l4dFCv8oTAPFWBRYoTy35tOWf0stl3uvQeb1Ome_QcpajLIhYU",
         "redirect_uri" => "https://www.trendingtech.news/oauth2/twitter/callback"
+    ],
+    "mastodon" => [
+        "client_id" => "dsdaBkKZptDCS2r8xg3XYnlELUGC-abLZVmBJvtCg6M",
+        "client_secret" => "d9jeDNciNNoMP-7z37vTG46MCYaTXBsZ2BYTwhg2CxQ",
+        "toegangs_code" => "YlOym9SasX-GlUNDVnIUeD8FQcBJu3ifAwxXVIyk4Rk",
+        "redirect_uri" => "https://staging.trendingtech.news/oauth2/mastodon/callback",
+        "access_token" => "YlOym9SasX-GlUNDVnIUeD8FQcBJu3ifAwxXVIyk4Rk"
     ]
 
 ];

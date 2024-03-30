@@ -25,6 +25,13 @@ Route::get("/oauth2/facebook/callback", [
     \App\Http\Controllers\FacebookController::class, "callback"
 ]);
 
+Route::get("/oauth2/mastodon", [
+    \App\Http\Controllers\MastodonController::class, "auth2"
+]);
+Route::get("/oauth2/mastodon/callback", [
+    \App\Http\Controllers\MastodonController::class, "callback"
+]);
+
 Route::get("/oauth/linkedin", [
     \App\Http\Controllers\LinkedInController::class, "auth"
 ]);

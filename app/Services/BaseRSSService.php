@@ -106,6 +106,8 @@ class BaseRSSService implements RSSServiceInterface
             Artisan::call("post:linkedin", ["article_id" => $articles[$lucky_lot]]);
             //Facebook
             Artisan::call("post:facebook", ["article_id" => $articles[$lucky_lot]]);
+            //Mastodon
+            Artisan::call("post:mastodon", ["article_id" => $articles[$lucky_lot]]);
 
             //Send to search engines
             $this->indexNow($articles[$lucky_lot]);
