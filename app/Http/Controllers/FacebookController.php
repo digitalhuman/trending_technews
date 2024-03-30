@@ -107,7 +107,7 @@ class FacebookController extends Controller
                     if($trending_news !== false){
                         $page = $pages[$trending_news];
                         \Log::info("Facebook access token:");
-                        \Log::info($page);
+                        \Log::info($pages);
                     }
                 }
 
