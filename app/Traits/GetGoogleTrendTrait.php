@@ -9,7 +9,7 @@ trait GetGoogleTrendTrait
     /**
      * Get Google Trend URL
      * @param string $url
-     * @return array|false|null
+     * @return array|null
      */
     private function getTrendUrl(string $url): ?array
     {

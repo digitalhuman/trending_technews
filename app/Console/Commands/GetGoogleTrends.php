@@ -59,10 +59,9 @@ class GetGoogleTrends extends Command
     {
         \Log::info("Getting the latest news.");
 
+        $stories = [];
         $records = $this->getTrendUrl("https://trends.google.com/trends/api/realtimetrends?hl=en-US&tz=-120&cat=t&fi=0&fs=0&geo=NL&ri=300&rs=20&sort=0");
-        if($records){
-
-            $lucky_lot = rand(0, 5);
+        if(is_array($records) && count($records) > 0){
 
             for($i = 0; $i<10; $i++){
                 $storyId = $records["trendingStoryIds"][$i];
@@ -142,19 +141,7 @@ class GetGoogleTrends extends Command
                                             "img_urls" => $images,
                                             "signature" => $signature
                                         ]);
-                                        if ($i === $lucky_lot) {
-                                            Artisan::call("twitter:tweet_article", ["article_id" => $news->id]);
-                                            //LinkedIN
-                                            Artisan::call("post:linkedin", ["article_id" => $news->id]);
-                                            //Facebook
-                                            Artisan::call("post:facebook", ["article_id" => $news->id]);
-                                            //Mastodon
-                                            Artisan::call("post:mastodon", ["article_id" => $news->id]);
-
-                                            //Send to search engines
-                                            $this->indexNow($news->id);
-                                            $this->googleIndex($news->id);
-                                        }
+                                        $stories[] = $news->id;
                                     }
                                 }
                             }
@@ -163,6 +150,19 @@ class GetGoogleTrends extends Command
                 }
             }
         }
+
+        $lucky_lot = rand(0, count($stories));
+        Artisan::call("twitter:tweet_article", ["article_id" => $stories[$lucky_lot]]);
+        //LinkedIN
+        Artisan::call("post:linkedin", ["article_id" => $stories[$lucky_lot]]);
+        //Facebook
+        Artisan::call("post:facebook", ["article_id" => $stories[$lucky_lot]]);
+        //Mastodon
+        Artisan::call("post:mastodon", ["article_id" => $stories[$lucky_lot]]);
+
+        //Send to search engines
+        $this->indexNow($stories[$lucky_lot]);
+        $this->googleIndex($stories[$lucky_lot]);
 
         \Log::info("FINISHED Getting the latest news. Generating new sitemap");
 
