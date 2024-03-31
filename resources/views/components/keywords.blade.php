@@ -3,13 +3,12 @@
             <?php
                 $url = "#";
             try {
-                if(!stristr($word, "{") && stristr($word, "}")) {
-                    $url = route("nieuws-overzicht-by-tag", ["tag" => $word]);
+                if(stristr($word, "{") === false || stristr($word, "}") === false) {
+                    $url = route("nieuws-overzicht-by-tag", ["tag" => urlencode($word)]);
                 }
             }catch (\Exception $err)
             {
-                echo print_r($keywords, true)."<br/>";
-                dd($err->getTraceAsString());
+                \Log::info($err->getTraceAsString());
             }
     ?>
         <a class="badge" href="{{$url}}"

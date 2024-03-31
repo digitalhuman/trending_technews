@@ -33,9 +33,9 @@ $months = TrendingNews::whereRaw("YEAR(published_at)=".date("Y"))
                     ?>
                 <a class="text-dark" href="{{$url}}" title="Technieuws van {{$monthName($maand->month)}}">
                     <h3 class="h3">{{$monthName($maand->month)}}</h3>
-                    <span class="label label-info">Technieuws van <?=$monthName($maand->month)?></span>
                 </a>
-                <span class="label label-info">{{$count->count()}} artiekelen</span>
+                <span class="label label-info rounded">Technieuws van <?=$monthName($maand->month)?></span>
+                <span class="label label-info rounded">{{$count->count()}} artiekelen</span>
             </li>
         @endforeach
     </ul>

@@ -82,6 +82,8 @@ class TrendingNews extends Model
      */
     public static function getPresentationDateFormatter(string $format = "EEEE, d MMMM H:mm"): ?IntlDateFormatter
     {
+        setlocale(LC_ALL, "nl_NL");
+
         return datefmt_create(
             'nl-NL',
             IntlDateFormatter::FULL,

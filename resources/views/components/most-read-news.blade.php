@@ -47,8 +47,8 @@ $articles = TrendingNews::whereRaw("YEAR(published_at)={$year} AND MONTH(publish
                 ?>
                 <a class="text-dark" href="{{$url}}" title="{{$article->title}}">
                     <h3 class="h3">{{$article->title}}</h3>
-                    <span class="label label-info"><?=TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))?></span>
                 </a>
+                <span class="label label-info rounded"><?=TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))?></span>
                 <i class="fa-regular fa-eye"></i> {{$article->views}}
             </li>
         @endforeach
