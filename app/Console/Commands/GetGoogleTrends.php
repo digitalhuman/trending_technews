@@ -60,13 +60,15 @@ class GetGoogleTrends extends Command
         \Log::info("Getting the latest news.");
 
         $stories = [];
+        $max = 10;
         $records = $this->getTrendUrl("https://trends.google.com/trends/api/realtimetrends?hl=en-US&tz=-120&cat=t&fi=0&fs=0&geo=NL&ri=300&rs=20&sort=0");
         if(is_array($records) && count($records) > 0){
 
-            for($i = 0; $i<10; $i++){
+            for($i = 0; $i<count($records); $i++){
                 $storyId = $records["trendingStoryIds"][$i];
                 $story = $this->getTrendUrl("https://trends.google.com/trends/api/stories/{$storyId}?hl=en-US&tz=-120");
                 if ($story) {
+
                     if (!$this->titleExists(trim($story["title"]))) {
 
                         $tekst = $story["title"] . "\r\n";
@@ -147,6 +149,10 @@ class GetGoogleTrends extends Command
                             }
                         }
                     } // If title exists
+                }
+                //Max records
+                if($i === count($stories) || $i === $max){
+                    break;
                 }
             }
         }
