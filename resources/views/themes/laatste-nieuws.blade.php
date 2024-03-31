@@ -89,17 +89,21 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
         </div>
     </div>
     <hr />
-    <div class="row">
+    <div class="row-fluid">
         <div class="col-sm-6">
             @component("components/most-read-news")
             @endcomponent
         </div>
         <div class="col-sm-6">
-            @component("components/most-read-news", ["year" => date("Y"), "month" => date("m", strtotime("-1 month"))])
-            @endcomponent
+            <h2 class="h2">Nieuws artikelen bij #hashtag</h2>
+            <br/>
+            @foreach($articles as $article)
+                @component("components/keywords", ["keywords" => $article->keywords])
+                @endcomponent
+            @endforeach
         </div>
     </div>
-    <br/>
+    <p><br/></p>
 </article>
 @include("partitials/page-footer")
 </body>

@@ -20,7 +20,6 @@
             </div>
         </div>
     </main>
-    @include("partitials/page-footer")
 </article>
 </body>
 </html>

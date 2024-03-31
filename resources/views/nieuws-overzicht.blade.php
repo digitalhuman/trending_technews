@@ -15,12 +15,11 @@
                 @endcomponent
             </div>
             <div class="col-sm-6">
-                @component("components/most-read-news")
+                @component("components/most-read-news", ["month_year" => $maand])
                 @endcomponent
             </div>
         </div>
     </main>
-    @include("partitials/page-footer")
 </article>
 </body>
 </html>

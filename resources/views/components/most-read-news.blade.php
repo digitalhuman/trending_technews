@@ -1,27 +1,39 @@
 <?php
 use App\Models\TrendingNews;
 
+if(!isset($limit)){
+    $limit = 20;
+}
+
+if(isset($month_year)){
+    $parts = explode(" ", $month_year);
+    $dformat = new \IntlDateFormatter("nl_NL", \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, null, null, "MMMM");
+    $ts = datefmt_parse($dformat, $month_year);
+    $month = date("n", $ts);
+    $year = (int)$parts[1];
+}
+
 if(!isset($year) || is_null($year)){
     $year = date("Y");
 }
 if(!isset($month) || is_null($month)){
-    $month = date("m");
+    $month = date("n");
 }
 
-$monthName = function(int $maand) {
+$monthName = function(int $maand)use($year) {
     /** @var \IntlDateFormatter $dformat */
     $dformat = TrendingNews::getPresentationDateFormatter("MMMM");
     $ts = datefmt_parse($dformat, $maand);
-    return date("F", $ts);
+    return TrendingNews::formatDate(date("Y-m-d", $ts), "MMMM");
 };
 
 $articles = TrendingNews::whereRaw("YEAR(published_at)={$year} AND MONTH(published_at)={$month}")
     ->orderBy("views", "DESC")
     ->get()
-    ->take(20);
+    ->take($limit);
 ?>
 @if(count($articles) > 0)
-    <h2 class="h2">Meest gelezen tech nieuws {{$monthName($month)}}</h2>
+    <h2 class="h2">Meest gelezen tech nieuws {{$monthName($month)}} {{$year}}</h2>
     <ul class="keywords">
         @foreach($articles as $article)
             <li>
@@ -41,5 +53,6 @@ $articles = TrendingNews::whereRaw("YEAR(published_at)={$year} AND MONTH(publish
             </li>
         @endforeach
     </ul>
+    <br>
 @endif
 

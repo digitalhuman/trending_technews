@@ -32,4 +32,5 @@ if (empty($articles)) {
         </li>
     @endforeach
 </ul>
+    <br>
 @endif

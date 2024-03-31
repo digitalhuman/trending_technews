@@ -43,23 +43,22 @@ class NewsController extends Controller
         $year = ($year > 0 ? $year : date("Y"));
 
         if(empty($maand)){
-            $maand = date("m");
+            $maand = date("n");
+            $ts = time();
         }else {
             /** @var \IntlDateFormatter $dformat */
-            $dformat = TrendingNews::getPresentationDateFormatter("MMMM");
-            $ts = datefmt_parse($dformat, $maand);
-
+            $dformat = datefmt_create(
+                'en-US',
+                \IntlDateFormatter::FULL,
+                \IntlDateFormatter::FULL,
+                'Europe/Amsterdam',
+                \IntlDateFormatter::GREGORIAN,
+                "MMMM dd"
+            );
+            $ts = datefmt_parse($dformat, $maand." 1");
             $maand = date("n", $ts);
         }
-        $datum = mktime(
-            date("h"),
-            date("i"),
-            date("s"),
-            date("m"),
-            date("d"),
-            $year
-        );
-        $maand_string = TrendingNews::formatDate(date("Y-m-d", $datum), "MMMM yyyy");
+        $maand_string = TrendingNews::formatDate(date("Y-m-d", $ts), "MMMM")." ".$year;
 
         $articles = TrendingNews::month($maand, $year)
             ->orderBy("published_at", "DESC")
