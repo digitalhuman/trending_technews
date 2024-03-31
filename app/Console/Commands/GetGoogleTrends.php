@@ -157,18 +157,20 @@ class GetGoogleTrends extends Command
             }
         }
 
-        $lucky_lot = rand(0, count($stories));
-        Artisan::call("twitter:tweet_article", ["article_id" => $stories[$lucky_lot]]);
-        //LinkedIN
-        Artisan::call("post:linkedin", ["article_id" => $stories[$lucky_lot]]);
-        //Facebook
-        Artisan::call("post:facebook", ["article_id" => $stories[$lucky_lot]]);
-        //Mastodon
-        Artisan::call("post:mastodon", ["article_id" => $stories[$lucky_lot]]);
+        if (count($stories) > 0) {
+            $lucky_lot = rand(0, count($stories));
+            Artisan::call("twitter:tweet_article", ["article_id" => $stories[$lucky_lot]]);
+            //LinkedIN
+            Artisan::call("post:linkedin", ["article_id" => $stories[$lucky_lot]]);
+            //Facebook
+            Artisan::call("post:facebook", ["article_id" => $stories[$lucky_lot]]);
+            //Mastodon
+            Artisan::call("post:mastodon", ["article_id" => $stories[$lucky_lot]]);
 
-        //Send to search engines
-        $this->indexNow($stories[$lucky_lot]);
-        $this->googleIndex($stories[$lucky_lot]);
+            //Send to search engines
+            $this->indexNow($stories[$lucky_lot]);
+            $this->googleIndex($stories[$lucky_lot]);
+        }
 
         \Log::info("FINISHED Getting the latest news. Generating new sitemap");
 
