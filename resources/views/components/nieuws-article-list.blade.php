@@ -1,10 +1,13 @@
 <?php
-if(empty($articles)) {
+if (!isset($limit) ) {
+    $limit = 20;
+}
+if (empty($articles)) {
     $articles = \App\Models\TrendingNews::whereRaw("YEAR(published_at)=".date("Y"))
         ->whereRaw("MONTH(published_at)=".date("m"))
         ->orderBy("published_at", "DESC")
         ->get()
-        ->take(20);
+        ->take($limit);
 }
 ?>
 @if(count($articles) > 0)

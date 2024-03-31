@@ -11,7 +11,7 @@
         <div class="row">
             <div class="col-sm-6">
                 <h2 class="h2">Het nieuws van {{$maand}}</h2>
-                @component("components/nieuws-article-list", ["articles" => $articles])
+                @component("components/nieuws-article-list", ["limit" => 20])
                 @endcomponent
             </div>
             <div class="col-sm-6">
