@@ -93,6 +93,20 @@ class TrendingNews extends Model
     }
 
     /**
+     * Fix single keyword record
+     * @return array|mixed|string[]
+     */
+    public function getKeywordsAttribute()
+    {
+        $keywords = json_decode($this->attributes["keywords"], true);
+        if(is_array($keywords) && count($keywords) > 1){
+            return $keywords;
+        }else{
+            return preg_split("#,#", $keywords[0], -1, PREG_SPLIT_NO_EMPTY);
+        }
+    }
+
+    /**
      * Increase view counter
      * @return void
      */

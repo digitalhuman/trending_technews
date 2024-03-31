@@ -12,7 +12,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
         </header>
         <div class="bg-light">
                 <h2>Swipe door het actuele nieuws</h2>
-            @component("components/horizontal-news-scroller", ["items" => $articles])
+            @component("components/horizontal-news-scroller", ["items" => $articles->take(35)])
             @endcomponent()
             <hr />
             <div class="row">
@@ -24,6 +24,13 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                     <h2 class="h2">Overzicht per maand</h2>
                     @component("components/nieuws-maand-list")
                     @endcomponent
+                    <p><br></p>
+                    <h2 class="h2">Nieuws artikelen bij #hashtag</h2>
+                    <br/>
+                    @foreach($articles->take(35) as $article)
+                        @component("components/keywords", ["keywords" => $article->keywords])
+                        @endcomponent
+                    @endforeach
                 </div>
             </div>
             <br/>
