@@ -61,7 +61,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" as="style" media="all" />
+    <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" media="all" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css" integrity="sha512-d0olNN35C6VLiulAobxYHZiXJmq+vl+BGIgAxQtD5+kqudro/xNMvv2yIHAciGHpExsIbKX3iLg+0B6d0k4+ZA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css" integrity="sha512-pZlKGs7nEqF4zoG0egeK167l6yovsuL8ap30d07kA5AJUq+WysFlQ02DLXAmN3n0+H3JVz5ni8SJZnrOaYXWBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
@@ -73,7 +73,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
         <h1 class="h1">Het laatste trending tech nieuws</h1>
         Laatst bijgewerkt: <time datetime="{{$pubDate}}">{{$pubDate}}</time>
     </header>
-    <main class="media-body">
+    <div class="media-body">
         <p>Actueel nieuws over informatie technologie, hacking, vulnerabilities, games en cyber criminaliteit. Wij updaten onze site ieder uur met nieuwe berichten zodat jij altijd het laatste tech nieuws leest!</p>
         <div class="row-fluid">
             <div class="col-sm-6">
@@ -87,7 +87,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                 @endcomponent
             </div>
         </div>
-    </main>
+    </div>
     <hr />
     <div class="row">
         <div class="col-sm-6">

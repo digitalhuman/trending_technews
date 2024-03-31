@@ -8,8 +8,6 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="canonical" href="{{request()->url()}}" />
-    <a rel="me" href="https://mastodon.nl/@technieuws">Mastodon</a>
-
     <link rel="alternate" type="application/rss+xml" href="//www.trendingtech.news/feed" />
 
     <meta property="fb:app_id" content="283029684631081">
@@ -62,7 +60,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="<?=asset("css/app.min.css")."?".time()?>" as="style" media="all" />
+    <link rel="stylesheet" href="<?=asset("css/app.min.css")."?".time()?>" media="all" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css" integrity="sha512-d0olNN35C6VLiulAobxYHZiXJmq+vl+BGIgAxQtD5+kqudro/xNMvv2yIHAciGHpExsIbKX3iLg+0B6d0k4+ZA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css" integrity="sha512-pZlKGs7nEqF4zoG0egeK167l6yovsuL8ap30d07kA5AJUq+WysFlQ02DLXAmN3n0+H3JVz5ni8SJZnrOaYXWBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>

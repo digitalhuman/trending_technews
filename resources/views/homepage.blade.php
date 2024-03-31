@@ -10,8 +10,8 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
             <h1 class="h1">Het laatste trending tech nieuws</h1>
             Laatst bijgewerkt: <time datetime="{{$pubDate}}">{{$pubDate}}</time>
         </header>
-        <main class="bg-light">
-            <h2>Swipe door het actuele nieuws</h2>
+        <div class="bg-light">
+                <h2>Swipe door het actuele nieuws</h2>
             @component("components/horizontal-news-scroller", ["items" => $articles])
             @endcomponent()
             <hr />
@@ -27,6 +27,6 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                 </div>
             </div>
             <br/>
-        </main>
+        </div>
     </article>
 @endsection

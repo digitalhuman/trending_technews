@@ -51,7 +51,7 @@
     @if(count($news->img_urls) > 0)
         @foreach($news->img_urls as $url)
             <div class="col-sm-2">
-                <img height="100%" width="100%" class="img-responsive img-rounded" alt="{{$url}}" src="{{$url}}" />
+                <img style="width:100%;height:100%" class="img-responsive img-rounded" alt="{{$url}}" src="{{$url}}" />
             </div>
         @endforeach
     @endif

@@ -54,7 +54,7 @@
             "articleBody": "@yield("description")",
             "author": {
                 "@type": "Person",
-                "name": "V.A. (Victor) Angelier",
+                "name": "V.A. (Victor) Angelier BSCyS",
                 "url": "https://www.linkedin.com/in/victorangelier/"
             },
             "publisher": {
@@ -73,7 +73,7 @@
     </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" as="style" media="all" />
+    <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" media="all" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css" integrity="sha512-d0olNN35C6VLiulAobxYHZiXJmq+vl+BGIgAxQtD5+kqudro/xNMvv2yIHAciGHpExsIbKX3iLg+0B6d0k4+ZA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css" integrity="sha512-pZlKGs7nEqF4zoG0egeK167l6yovsuL8ap30d07kA5AJUq+WysFlQ02DLXAmN3n0+H3JVz5ni8SJZnrOaYXWBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
@@ -88,7 +88,7 @@
         Gelezen: <i class="fa-regular fa-eye"></i> @yield("views")<br/>
     </header>
     <article class="row-fluid">
-        <main class="media-body">
+        <div class="media-body">
             <div class="container-fluid">
                 <div class="row">
                     <p>
@@ -100,7 +100,7 @@
                     @yield("images")
                 </div>
             </div>
-        </main>
+        </div>
         <hr />
         <footer>
             <div class="row">

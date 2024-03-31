@@ -2,7 +2,7 @@
     <div class="container">
         <ul class="nav navbar-nav navbar-left">
             <li class="dropdown">
-                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button">
+                <div class="dropdown-toggle" data-toggle="dropdown">
                     Menu
                     <ul class="dropdown-menu">
                         <li>
@@ -14,7 +14,7 @@
                             <a href="/privacy">Privacy</a>
                         </li>
                     </ul>
-                </a>
+                </div>
             </li>
         </ul>
     </div>
