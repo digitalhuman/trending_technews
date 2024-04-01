@@ -41,7 +41,7 @@ class TestCVEJob extends Command
     {
         $cve = $this->argument("cve");
         if(!empty($cve)) {
-            dispatch(new WriteCVEArticle("CVE-2024-3094"));
+            dispatch(new WriteCVEArticle($cve));
         }
 
         return 0;
