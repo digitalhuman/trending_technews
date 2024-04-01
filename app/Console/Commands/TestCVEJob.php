@@ -13,7 +13,7 @@ class TestCVEJob extends Command
      *
      * @var string
      */
-    protected $signature = 'cve:write {cve}';
+    protected $signature = 'cve:write {cve} {pretend?}';
 
     /**
      * The console command description.
@@ -41,7 +41,9 @@ class TestCVEJob extends Command
     {
         $cve = $this->argument("cve");
         if(!empty($cve)) {
-            dispatch(new WriteCVEArticle($cve));
+            $pretend = !($this->argument("pretend") === "false");
+
+            dispatch(new WriteCVEArticle($cve, $pretend));
             $this->info("Job dispatched.");
         }
 

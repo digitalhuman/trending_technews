@@ -41,16 +41,23 @@ class WriteCVEArticle implements ShouldQueue
     private string $cve = "";
 
     /**
+     * Don't post or index
+     * @var bool
+     */
+    private bool $pretend = false;
+
+    /**
      * Create a new job instance.
      *
      * @return void
      */
-    public function __construct(string $cve = "")
+    public function __construct(string $cve = "", bool $pretend = false)
     {
         $this->cve = $cve;
         if(empty(trim($cve))){
             exit;
         }
+        $this->pretend = $pretend;
     }
 
     /**
@@ -74,6 +81,12 @@ class WriteCVEArticle implements ShouldQueue
 
                 \Log::info("Article written: {$new_article["title"]}");
 
+                //Only show what we created
+                if($this->pretend === true)
+                {
+                    dd($new_article);
+                }
+
                 //Check if title exists
                 $titleExists = $this->titleExists($new_article["title"]);
 
@@ -95,18 +108,24 @@ class WriteCVEArticle implements ShouldQueue
                         "signature" => $new_article["signature"]
                     ]);
 
-                    //Tweet
-                    Artisan::call("twitter:tweet_article", ["article_id" => $news->id]);
-                    //LinkedIN
-                    Artisan::call("post:linkedin", ["article_id" => $news->id]);
-                    //Facebook
-                    Artisan::call("post:facebook", ["article_id" => $news->id]);
-                    //Mastodon
-                    Artisan::call("post:mastodon", ["article_id" => $news->id]);
+                    //Test without posting or indexinf
+                    if($this->pretend === false) {
 
-                    //Send to search engines
-                    $this->indexNow($news->id);
-                    $this->googleIndex($news->id);
+                        //Tweet
+                        Artisan::call("twitter:tweet_article", ["article_id" => $news->id]);
+                        //LinkedIN
+                        Artisan::call("post:linkedin", ["article_id" => $news->id]);
+                        //Facebook
+                        Artisan::call("post:facebook", ["article_id" => $news->id]);
+                        //Mastodon
+                        Artisan::call("post:mastodon", ["article_id" => $news->id]);
+
+                        //Send to search engines
+                        $this->indexNow($news->id);
+                        $this->googleIndex($news->id);
+
+                        Artisan::call("sitemap:create");
+                    }
                 }
             }
 
