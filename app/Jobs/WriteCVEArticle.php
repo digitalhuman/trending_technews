@@ -66,7 +66,7 @@ class WriteCVEArticle implements ShouldQueue
 
             $details = $this->getCVEDetails($this->cve);
             /** @var array $article */
-            $new_article = $this->writeArticle($details);
+            $new_article = $this->writeCVEArticle($details);
             if (!empty($new_article)) {
 
                 $new_article["signature"] = hash("sha256", $new_article["title"]);
