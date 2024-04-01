@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Traits\CreateSlugTrait;
+use App\Traits\GetCVEDetailsTrait;
+use App\Traits\WriteArticleTrait;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Contracts\Foundation\Application;
@@ -23,15 +25,20 @@ class GeneralController extends Controller
 {
     use AskGPTTrait;
     use CreateSlugTrait;
+    use GetCVEDetailsTrait;
+    use WriteArticleTrait;
 
-    public function victor(Request $request, string $tag)
+    public function victor(Request $request)
     {
+        dd("failed");
     }
 
     //Index page
     public function homepage()
     {
-        $items = TrendingNews::orderBy("published_at", "DESC")->get();
+        $items = TrendingNews::orderBy("published_at", "DESC")
+            ->get()
+            ->take(35);
         return view("homepage")->with([
             "articles" => $items
         ]);

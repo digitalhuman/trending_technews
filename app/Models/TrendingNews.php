@@ -57,6 +57,10 @@ class TrendingNews extends Model
     {
         $query->where("keywords", "LIKE", "%{$tag}%");
     }
+    public function scopePopular(Builder $query)
+    {
+        $query->orderBy("views", "DESC");
+    }
 
     /**
      * Format date to presentation

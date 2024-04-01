@@ -8,7 +8,7 @@ trait GetCVEDetailsTrait
 {
     /**
      * Get CVE details
-     * @param string $cve_code
+     * @param string $cve_code CVE-2023-23204
      * @return false
      */
     public function getCVEDetails(string $cve_code = "")
@@ -19,9 +19,52 @@ trait GetCVEDetailsTrait
                 "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
             ])
                 ->get("https://cve.mitre.org/cgi-bin/cvename.cgi?name={$cve_code}");
-
+            if($response->successful()){
+                return $this->getBody($response->body());
+            }
 
         }
         return false;
+    }
+
+    /**
+     * @param string $page
+     * @return string
+     */
+    private function getBody(string $page): string
+    {
+        $html_body = $this->cleanHtmlBody($page);
+
+        //Grab only the <body> element to save data
+        if(preg_match('/<body[^>]*>(.*?)<\/body>/is', $html_body, $matches)) {
+            return trim(strip_tags((string)$matches[0]));
+        }
+
+        return strip_tags($html_body);
+    }
+
+    /**
+     * Clean and fix HTML body
+     * @param string $html
+     * @return string
+     */
+    private function cleanHtmlBody(string $html = "")
+    {
+        $tidy_config = array(
+            'output-xhtml' => true, // Zet de output om naar XML
+            'input-xml' => false, // Gaat ervan uit dat de input HTML is
+            'add-xml-decl' => true, // Voegt XML-declaratie toe aan het begin
+            'indent' => true, // Netjes inspringen voor leesbaarheid
+            'wrap' => 0 // Voorkomt wrapping om de leesbaarheid te verbeteren,
+        );
+
+        $tidy = new \Tidy();
+        $tidy->parseString(
+            $html,
+            $tidy_config,
+            'utf8'
+        );
+        $tidy->cleanRepair();
+        return tidy_get_output($tidy);
     }
 }

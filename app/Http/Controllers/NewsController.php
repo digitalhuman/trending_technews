@@ -28,7 +28,7 @@ class NewsController extends Controller
         $articles = TrendingNews::tag($tag)
             ->orderBy("published_at", "DESC")
             ->get()
-            ->take(50);
+            ->take(35);
 
         return view("nieuws-overzicht-tag")
                 ->with("tag", $tag)
@@ -65,13 +65,13 @@ class NewsController extends Controller
         $articles = TrendingNews::month($maand, $year)
             ->orderBy("published_at", "DESC")
             ->get()
-            ->take(50);
+            ->take(35);
 
         if($articles->count() === 0){
             $articles = TrendingNews::month($maand, date("Y"))
                 ->orderBy("published_at", "DESC")
                 ->get()
-                ->take(50);
+                ->take(35);
         }
 
         return view("nieuws-overzicht")
@@ -87,7 +87,7 @@ class NewsController extends Controller
     {
         $articles = TrendingNews::orderBy("published_at", "DESC")
             ->get()
-            ->take(15);
+            ->take(35);
 
         return view("laatste-nieuws-overzicht")
             ->with("articles", $articles);
@@ -108,7 +108,7 @@ class NewsController extends Controller
                 ->orderBy("views", "DESC")
                 ->orderBy("published_at", "DESC")
                 ->get()
-                ->take(10);
+                ->take(35);
 
             return view("laatste-nieuws-overzicht")
                 ->with("articles", $articles);
@@ -117,7 +117,7 @@ class NewsController extends Controller
                 ->orderBy("views", "DESC")
                 ->orderBy("published_at", "DESC")
                 ->get()
-                ->take(10);
+                ->take(35);
             return view("laatste-nieuws-overzicht")
                 ->with("articles", $articles);
         }

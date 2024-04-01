@@ -8,6 +8,7 @@ use App\Models\TrendingNews;
 use App\Traits\AskGPTTrait;
 use App\Traits\CheckTitleExistsTrait;
 use App\Traits\CleanStringTrait;
+use App\Traits\DetectHandleCVE;
 use App\Traits\GoogleIndexTrait;
 use Illuminate\Support\Facades\Artisan;
 use App\Traits\IndexNowTrait;
@@ -20,6 +21,7 @@ class BaseRSSService implements RSSServiceInterface
     use IndexNowTrait;
     use CheckTitleExistsTrait;
     use GoogleIndexTrait;
+    use DetectHandleCVE;
 
     /**
      * Ask for SEO keywords
@@ -71,6 +73,11 @@ class BaseRSSService implements RSSServiceInterface
                     $titleExists = $this->titleExists($new_article["title"]);
 
                     if ($titleExists !== true && isset($new_article["body"])) {
+
+                        //Handles CVE detection and write article
+                        if(!$this->handleCVE($new_article["body"])){
+                            $this->handleCVE($titleExists);
+                        }
 
                         $news = TrendingNews::create([
                             "title" => $titleExists,
