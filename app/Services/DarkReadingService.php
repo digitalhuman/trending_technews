@@ -15,8 +15,14 @@ class DarkReadingService extends BaseRSSService implements RSSServiceInterface
      */
     public function read(string $feed_url = "https://www.darkreading.com/rss.xml")
     {
+        $content = $this->get_url($feed_url);
+        if($content === false) {
+            \Log::error("Can't load RSS feed. " . __CLASS__);
+            return $this;
+        }
+
         /** @var \SimpleXMLElement $xml */
-        $xml = simplexml_load_string(file_get_contents($feed_url));
+        $xml = simplexml_load_string($content);
         $list = $xml->xpath("/rss/channel/item");
         foreach ($list as $item) {
             $record = [

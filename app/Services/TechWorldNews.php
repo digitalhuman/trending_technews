@@ -3,14 +3,9 @@
 namespace App\Services;
 
 use App\Interfaces\RSSServiceInterface;
-use App\Models\ArticleSignatures;
-use App\Models\TrendingNews;
-use App\Traits\GetOGImageTag;
 
 class TechWorldNews extends BaseRSSService implements RSSServiceInterface
 {
-    use GetOGImageTag;
-
     /**
      * Read the feed and store them in $results
      * @param string $feed_url RSS feed
@@ -18,8 +13,14 @@ class TechWorldNews extends BaseRSSService implements RSSServiceInterface
      */
     public function read(string $feed_url = "https://www.technewsworld.com/rss-feed")
     {
+        $content = $this->get_url($feed_url);
+        if($content === false) {
+            \Log::error("Can't load RSS feed. " . __CLASS__);
+            return $this;
+        }
+
         /** @var \SimpleXMLElement $xml */
-        $xml = simplexml_load_string(file_get_contents($feed_url));
+        $xml = simplexml_load_string($content);
         $list = $xml->xpath("/rss/channel/item");
         foreach ($list as $item) {
             //If article is in Category Security
@@ -34,8 +35,10 @@ class TechWorldNews extends BaseRSSService implements RSSServiceInterface
             ];
 
             $image = $this->getOgImage($item->link);
+            if($image !== false){
+                $record["attachments"][] = $image;
+            }
 
-            //$record["attachments"][] = $url;
             $this->results[] = $record;
         }
 

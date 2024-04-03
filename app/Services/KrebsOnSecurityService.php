@@ -15,8 +15,14 @@ class KrebsOnSecurityService extends BaseRSSService implements RSSServiceInterfa
      */
     public function read(string $feed_url = "https://krebsonsecurity.com/feed/")
     {
+        $content = $this->get_url($feed_url);
+        if($content === false) {
+            \Log::error("Can't load RSS feed. " . __CLASS__);
+            return $this;
+        }
+
         /** @var \SimpleXMLElement $xml */
-        $xml = simplexml_load_string(file_get_contents($feed_url));
+        $xml = simplexml_load_string($content);
         $list = $xml->xpath("/rss/channel/item");
         foreach ($list as $item) {
             $record = [
@@ -24,20 +30,14 @@ class KrebsOnSecurityService extends BaseRSSService implements RSSServiceInterfa
                 "description" => trim(strip_tags((string)$item->description)),
                 "created" => date("Y-m-d H:i:s", strtotime((string)$item->pubDate)),
                 "url" => (string)$item->link,
-                "signature" => hash("sha256", (string)$item->guid),
+                "signature" => hash("sha256", (string)$item->link),
                 "attachments" => []
             ];
 
-            /*
-            $attr_count = (int)$item->enclosure->attributes()->count();
-            if ($attr_count > 0) {
-                $type = (string)$item->enclosure->attributes()["type"];
-                $url = (string)$item->enclosure->attributes()["url"];
-                if (stristr($type, "image")) {
-                    $record["attachments"][] = $url;
-                }
+            $image = $this->getOgImage($item->link);
+            if($image !== false){
+                $record["attachments"][] = $image;
             }
-            */
             $this->results[] = $record;
         }
 

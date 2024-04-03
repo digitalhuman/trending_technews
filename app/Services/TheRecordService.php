@@ -15,8 +15,25 @@ class TheRecordService extends BaseRSSService implements RSSServiceInterface
      */
     public function read(string $feed_url = "https://therecord.media/feed")
     {
+        //Load content
+        /*
+         *
+         *
+         * Blocked our IP.
+         *
+         *
+         *
+         */
+        $content = $this->get_url($feed_url);
+        if($content === false){
+            \Log::error("Can't load The Record RSS feed.");
+
+            dd("die");
+            return $this;
+        }
+
         /** @var \SimpleXMLElement $xml */
-        $xml = simplexml_load_string(file_get_contents($feed_url));
+        $xml = simplexml_load_string($content);
         $list = $xml->xpath("/rss/channel/item");
         foreach ($list as $item) {
             $record = [
@@ -36,6 +53,7 @@ class TheRecordService extends BaseRSSService implements RSSServiceInterface
                     $record["attachments"][] = $url;
                 }
             }
+            dd($record);
             $this->results[] = $record;
         }
 

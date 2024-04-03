@@ -12,6 +12,7 @@ use App\Services\KrebsOnSecurityService;
 use App\Services\TechCrunchService;
 use App\Services\TechNewsWorld;
 use App\Services\TechRadar;
+use App\Services\TechWorldNews;
 use App\Services\TheHackerNewsService;
 use App\Services\TheRecordService;
 use App\Services\TomsHardwareService;
@@ -65,7 +66,7 @@ class ReadRSS extends Command
                 $service = new TheHackerNewsService();
                 break;
             case "therecord":
-                $service = new TheRecordService();
+                $this->info("Heeft ons IP geblocked.");
                 break;
             case "csoonline":
                 $service = new CSOOnlineService();
@@ -91,6 +92,10 @@ class ReadRSS extends Command
             case "techradar":
                 $service = new TechRadar();
                 break;
+            case "techworldnews":
+                $service = new TechWorldNews();
+                break;
+
         }
         $provider = new RSSServiceProvider($service);
         $provider->read();

@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Providers\RSSServiceProvider;
+use App\Services\TechCrunchService;
 use App\Services\TechNewsWorld;
 use App\Services\TechRadar;
 use App\Services\TechWorldNews;
+use App\Services\TheRecordService;
 use App\Services\WiredService;
 use App\Traits\CreateSlugTrait;
 use App\Traits\GetCVEDetailsTrait;
@@ -35,9 +37,6 @@ class GeneralController extends Controller
 
     public function victor(Request $request)
     {
-        $service = new TechWorldNews();
-        $provider = new RSSServiceProvider($service);
-        dd($provider->read());
     }
 
     //Index page

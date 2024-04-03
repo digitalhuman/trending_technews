@@ -15,8 +15,14 @@ class ArsTechnicaService extends BaseRSSService implements RSSServiceInterface
      */
     public function read(string $feed_url = "https://arstechnica.com/feed/")
     {
+        $content = $this->get_url($feed_url);
+        if($content === false) {
+            \Log::error("Can't load RSS feed. " . __CLASS__);
+            return $this;
+        }
+
         /** @var \SimpleXMLElement $xml */
-        $xml = simplexml_load_string(file_get_contents($feed_url));
+        $xml = simplexml_load_string($content);
         $list = $xml->xpath("/rss/channel/item");
         foreach ($list as $item) {
             $record = [
@@ -28,16 +34,11 @@ class ArsTechnicaService extends BaseRSSService implements RSSServiceInterface
                 "attachments" => []
             ];
 
-            /*
-            $attr_count = (int)$item->enclosure->attributes()->count();
-            if ($attr_count > 0) {
-                $type = (string)$item->enclosure->attributes()["type"];
-                $url = (string)$item->enclosure->attributes()["url"];
-                if (stristr($type, "image")) {
-                    $record["attachments"][] = $url;
-                }
+            $image = $this->getOgImage($item->link);
+            if($image !== false){
+                $record["attachments"][] = $image;
             }
-            */
+
             $this->results[] = $record;
         }
 

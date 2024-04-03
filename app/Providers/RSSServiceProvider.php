@@ -24,6 +24,16 @@ class RSSServiceProvider implements RSSServiceInterface
             ->process();
     }
 
+    /**
+     * @param string $feed_url
+     * @return mixed
+     */
+    public function readOnly(string $feed_url = "")
+    {
+        return $this->service
+            ->read();
+    }
+
     public function process()
     {
         // TODO: Implement process() method.

@@ -9,6 +9,7 @@ use App\Traits\AskGPTTrait;
 use App\Traits\CheckTitleExistsTrait;
 use App\Traits\CleanStringTrait;
 use App\Traits\DetectHandleCVE;
+use App\Traits\GetOGImageTag;
 use App\Traits\GoogleIndexTrait;
 use Illuminate\Support\Facades\Artisan;
 use App\Traits\IndexNowTrait;
@@ -22,18 +23,7 @@ class BaseRSSService implements RSSServiceInterface
     use CheckTitleExistsTrait;
     use GoogleIndexTrait;
     use DetectHandleCVE;
-
-    /**
-     * Ask for SEO keywords
-     * @var string
-     */
-    private string $q_seo_keywords = "Geef me de 5 belangrijkste unieke SEO sleutelwoorden uit de volgende tekst, comma gescheiden %s: %s";
-
-    private string $q_seo_title = "Schrijf een SEO vriendelijke titel in het Nederlands, voor de volgende tekst, letop spel- en grammatica fouten %s: %s";
-
-    private string $q_seo_description = "Herschrijf de volgende tekst in het Nederlands, letop spel- en grammatica fouten, zorg ervoor dat er ook een introductie one-liner bij zit, %s: %s";
-
-    private string $end_tekst = "en retourneer het antwoord zonder extra text of andere toevoegingen";
+    use GetOGImageTag;
 
     /**
      * Store feed results
@@ -44,6 +34,23 @@ class BaseRSSService implements RSSServiceInterface
     public function __construct()
     {
         $this->remove_tekst = file(storage_path("remove_tekst.txt"));
+    }
+
+    /**
+     * Get URL and return results or false.
+     * @param string $url
+     * @return false|string
+     */
+    public function get_url(string $url): false|string
+    {
+        $response = Http::withHeaders([
+            "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+        ])->get($url);
+        if($response->successful()){
+            return $response->body();
+        }
+
+        return false;
     }
 
     /**
@@ -206,5 +213,10 @@ class BaseRSSService implements RSSServiceInterface
         );
         $tidy->cleanRepair();
         return tidy_get_output($tidy);
+    }
+
+    public function readOnly(string $feed_url = "")
+    {
+        // TODO: Implement readOnly() method.
     }
 }
