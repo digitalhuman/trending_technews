@@ -23,15 +23,22 @@ trait GetOGImageTag
         if ($response->successful()) {
             $html = $response->body();
 
-            // Gebruik de DomCrawler component om door de HTML te navigeren
-            $crawler = new Crawler($html);
+            try
+            {
+                // Gebruik de DomCrawler component om door de HTML te navigeren
+                $crawler = new Crawler($html);
 
-            // Zoek naar de og:image meta tag
-            $ogImage = $crawler->filter('meta[property="og:image"]')->attr('content');
+                // Zoek naar de og:image meta tag
+                $ogImage = $crawler->filter('meta[property="og:image"]')->attr('content');
 
-            // Controleer of de og:image tag is gevonden
-            if (!empty($ogImage)) {
-                return $ogImage;
+                // Controleer of de og:image tag is gevonden
+                if (!empty($ogImage)) {
+                    return $ogImage;
+                }
+
+            }catch (\Exception $err)
+            {
+                //
             }
         }
 

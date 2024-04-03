@@ -3,6 +3,7 @@ const urlsToCache = [
     '/',
     '/css/app.min.css',
     '/js/app.min.js',
+    '/js/sw.js'
 ];
 
 self.addEventListener('install', event => {
@@ -13,7 +14,6 @@ self.addEventListener('install', event => {
             })
     );
 });
-
 self.addEventListener('fetch', event => {
     event.respondWith(
         caches.match(event.request)
@@ -25,5 +25,15 @@ self.addEventListener('fetch', event => {
                     return fetch(event.request);
                 }
             )
+    );
+});
+self.addEventListener('push', event => {
+    const data = event.data.json();
+    console.log('Push event!', data);
+    event.waitUntil(
+        self.registration.showNotification(data.title, {
+            body: data.body,
+            icon: 'icons/full_sunny.png'
+        })
     );
 });

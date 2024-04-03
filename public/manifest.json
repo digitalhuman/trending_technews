@@ -5,6 +5,7 @@
   "display": "standalone",
   "name": "Trending Tech Nieuws",
   "orientation": "any",
+  "gcm_sender_id": "369346185215",
   "scope": "/",
   "short_name": "TechNieuws",
   "start_url": "/",
