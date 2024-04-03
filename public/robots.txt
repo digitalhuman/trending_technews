@@ -1,7 +1,2 @@
-User-agent: AhrefsBot
-Disallow: /
-
 User-agent: *
-Allow:
-
-Sitemap: https://www.trendingtech.news/sitemap.xml
+Disallow: /

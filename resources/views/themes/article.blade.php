@@ -12,6 +12,9 @@
     <meta property="fb:admins" content="203805466323736">
     <meta name="facebook-domain-verification" content="vg4cxb5zdlecfev6uqg8s95xldhofb" />
 
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#165e6f" />
+
     <link rel="dns-prefetch" href="//www.googletagmanager.com" />
     <link rel="dns-prefetch" href="//pagead2.googlesyndication.com"/>
     
@@ -71,6 +74,20 @@
             "datemodified": "@yield('updated_at')"
         }
     </script>
+    <script type="text/javascript">
+        async function shareLink() {
+            const shareData = {
+                title: "@yield('title')",
+                text: "@yield('description')",
+                url: "@yield('permaurl')",
+            };
+            try {
+                await navigator.share(shareData);
+            } catch (e) {
+                console.error(e);
+            }
+        }
+    </script>
 
     <!-- Styles -->
     <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" media="all" />
@@ -94,12 +111,21 @@
                     <p>
                         @yield("description")
                     </p>
+                    <div class="row visible-xs">
+                        <div class="col-xs-4 col-xs-offset-4">
+                            <button class="btn btn-info" onclick="shareLink();">
+                                Delen
+                            </button>
+                            <p><br/></p>
+                        </div>
+                    </div>
                 </div>
                 <hr />
                 <div class="row">
                     @yield("images")
                 </div>
             </div>
+            <div class="clearfix"></div>
         </div>
         <hr />
         <footer>

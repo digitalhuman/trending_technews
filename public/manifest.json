@@ -1,0 +1,50 @@
+{
+  "background_color": "#ffffff",
+  "description": "Het laatste tech nieuws. Breaking tech nieuws. Het meest actuele tech nieuws vind je hier. Meest gelezen tech nieuws van Nederland.",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Trending Tech Nieuws",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "TechNieuws",
+  "start_url": "/",
+  "theme_color": "#165e6f",
+  "icons": [
+    {
+      "src": "/android/android-launchericon-192-192.png",
+      "sizes": "196x196",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.ico",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/android/android-launchericon-512-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/android/android-launchericon-192-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ios/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ios/192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "www.trendingtech.news",
+  "lang": "nl"
+}

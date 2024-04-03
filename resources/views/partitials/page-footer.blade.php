@@ -5,8 +5,6 @@
 
     <div class="container-fluid">
         <footer class="media-bottom">
-            @component("components/bottom-menu")
-            @endcomponent
             <hr/>
             <div class="row mt5">
                 <p class="text-center">Copyright © 2023-2024, Het laatste, actuele tech nieuws.</p>
@@ -25,3 +23,5 @@
 
     gtag('config', 'G-0HDQJ977GN');
 </script>
+@component("components/pwa")
+@endcomponent
