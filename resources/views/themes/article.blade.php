@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    @include("partitials/dns-preload")
+
     <link rel="canonical" href="@yield("permaurl")" />
 
     <link rel="alternate" type="application/rss+xml" href="//www.trendingtech.news/feed" />
@@ -15,9 +18,6 @@
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#165e6f" />
 
-    <link rel="dns-prefetch" href="//www.googletagmanager.com" />
-    <link rel="dns-prefetch" href="//pagead2.googlesyndication.com"/>
-    
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
     <title>@yield('seo_title')</title>
     <meta name="description" content="@yield("seo_description")" />
