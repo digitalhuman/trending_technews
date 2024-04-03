@@ -83,7 +83,9 @@ class PostMastodon extends Command
                         ])
                         ->post("https://mastodon.social/api/v1/statuses", $params);
 
-                    \Log::info($req->json());
+                    if(!$req->successful()) {
+                        \Log::info($req->json());
+                    }
 
                 }catch(\Exception $err)
                 {
