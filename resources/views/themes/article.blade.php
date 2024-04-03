@@ -79,7 +79,7 @@
             "isAccessibleForFree": true,
             "image": ["@yield("seo_image")"],
             "datePublished": "@yield('pubDate')",
-            "datemodified": "@yield('updated_at')"
+            "dateModified": "@yield('updated_at')"
         }
     </script>
     <script type="text/javascript">
@@ -99,6 +99,21 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" media="all" />
+    <style>
+        pre.article_text
+        {
+            text-align: left !important;
+            border: none !important;
+            background-color: inherit !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-family: inherit !important;
+            font-size: inherit !important;
+            font-weight: inherit !important;
+            white-space: pre-line !important;
+            word-break: auto-phrase !important;
+        }
+    </style>
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css" integrity="sha512-d0olNN35C6VLiulAobxYHZiXJmq+vl+BGIgAxQtD5+kqudro/xNMvv2yIHAciGHpExsIbKX3iLg+0B6d0k4+ZA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css" integrity="sha512-pZlKGs7nEqF4zoG0egeK167l6yovsuL8ap30d07kA5AJUq+WysFlQ02DLXAmN3n0+H3JVz5ni8SJZnrOaYXWBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
