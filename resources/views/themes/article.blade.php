@@ -41,8 +41,8 @@
         <meta property="og:image:height" content="@yield("seo_image_height")" />
         <meta property="og:image" content="@yield("seo_image")" />
     @else
-        <meta property="og:image:width" content="100px" />
-        <meta property="og:image:height" content="100px" />
+        <meta property="og:image:width" content="1024" />
+        <meta property="og:image:height" content="1024" />
         <meta property="og:image" content="https://www.trendingtech.news/logo.png" />
     @endif
     <meta property="og:type" content="article" />

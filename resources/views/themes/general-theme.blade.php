@@ -37,8 +37,8 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Het laatste, trending tech nieuws" />
     <meta property="og:locale" content="nl_NL" />
-    <meta property="og:image:width" content="100px" />
-    <meta property="og:image:height" content="100px" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
     <meta property="og:image" content="https://www.trendingtech.news/logo.png" />
 
     <meta name="twitter:card" content="summary_large_image">
