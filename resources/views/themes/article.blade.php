@@ -43,7 +43,7 @@
     @else
         <meta property="og:image:width" content="100px" />
         <meta property="og:image:height" content="100px" />
-        <meta property="og:image" content="//www.trendingtech.news/logo.webp" />
+        <meta property="og:image" content="https://www.trendingtech.news/logo.png" />
     @endif
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Het laatste, trending tech nieuws" />
