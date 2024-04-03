@@ -26,7 +26,7 @@
 
     <meta name="revised" content="@yield('pubDate')" />
     <meta name="author" content="V.A. (Victor) Angelier BSCyS" />
-    <meta name="publish_date" content="@yield('pubDate')BSCyS" />
+    <meta name="publish_date" property="og:publish_date" content="@yield('pubDate')" />
     <meta name="dateModified" content="@yield('pubDate')" />
     <meta name="article:updated_time" content="@yield('pubDate')" />
     <meta name="article:published_time" content="@yield('pubDate')" />
