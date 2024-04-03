@@ -40,6 +40,10 @@
         <meta property="og:image:width" content="@yield("seo_image_width")" />
         <meta property="og:image:height" content="@yield("seo_image_height")" />
         <meta property="og:image" content="@yield("seo_image")" />
+    @else
+        <meta property="og:image:width" content="100px" />
+        <meta property="og:image:height" content="100px" />
+        <meta property="og:image" content="//www.trendingtech.news/logo.webp" />
     @endif
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Het laatste, trending tech nieuws" />
