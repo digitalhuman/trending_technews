@@ -25,6 +25,8 @@
     <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 
     <meta name="revised" content="@yield('pubDate')" />
+    <meta name="author" content="V.A. (Victor) Angelier BSCyS" />
+    <meta name="publish_date" content="@yield('pubDate')BSCyS" />
     <meta name="dateModified" content="@yield('pubDate')" />
     <meta name="article:updated_time" content="@yield('pubDate')" />
     <meta name="article:published_time" content="@yield('pubDate')" />
