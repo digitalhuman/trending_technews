@@ -38,6 +38,9 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
             ->hourly();
 
+        $schedule->command("rss:read techradar")
+            ->withoutOverlapping()
+            ->hourly();
 
         $schedule->command("rss:read ncsc-nl")
             ->withoutOverlapping()
@@ -49,6 +52,9 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
             ->everyThirtyMinutes();
         $schedule->command("rss:read darkreading")
+            ->withoutOverlapping()
+            ->everyThirtyMinutes();
+        $schedule->command("rss:read wired")
             ->withoutOverlapping()
             ->everyThirtyMinutes();
 

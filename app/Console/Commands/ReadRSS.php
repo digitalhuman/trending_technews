@@ -10,9 +10,12 @@ use App\Services\NSCSNLService;
 use App\Services\SecurityMagazinService;
 use App\Services\KrebsOnSecurityService;
 use App\Services\TechCrunchService;
+use App\Services\TechNewsWorld;
+use App\Services\TechRadar;
 use App\Services\TheHackerNewsService;
 use App\Services\TheRecordService;
 use App\Services\TomsHardwareService;
+use App\Services\WiredService;
 use Illuminate\Console\Command;
 
 class ReadRSS extends Command
@@ -81,6 +84,12 @@ class ReadRSS extends Command
                 break;
             case "ncsc-nl":
                 $service = new NSCSNLService();
+                break;
+            case "wired" :
+                $service = new WiredService();
+                break;
+            case "techradar":
+                $service = new TechRadar();
                 break;
         }
         $provider = new RSSServiceProvider($service);
