@@ -17,6 +17,7 @@ use App\Services\TheHackerNewsService;
 use App\Services\TheRecordService;
 use App\Services\TomsHardwareService;
 use App\Services\WiredService;
+use App\Services\YahooNews;
 use Illuminate\Console\Command;
 
 class ReadRSS extends Command
@@ -94,6 +95,9 @@ class ReadRSS extends Command
                 break;
             case "techworldnews":
                 $service = new TechWorldNews();
+                break;
+            case "yahoonews":
+                $service = new YahooNews();
                 break;
 
         }

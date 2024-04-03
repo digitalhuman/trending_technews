@@ -61,6 +61,9 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
             ->everyThirtyMinutes();
 
+        $schedule->command("rss:read yahoonews")
+            ->withoutOverlapping()
+            ->everyTenMinutes();
         $schedule->command("google:trends")
             ->withoutOverlapping()
             ->everyTenMinutes();

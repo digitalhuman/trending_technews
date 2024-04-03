@@ -9,6 +9,7 @@ use App\Services\TechRadar;
 use App\Services\TechWorldNews;
 use App\Services\TheRecordService;
 use App\Services\WiredService;
+use App\Services\YahooNews;
 use App\Traits\CreateSlugTrait;
 use App\Traits\GetCVEDetailsTrait;
 use App\Traits\WriteArticleTrait;
@@ -37,6 +38,8 @@ class GeneralController extends Controller
 
     public function victor(Request $request)
     {
+        $service = new YahooNews();
+        $service->read();
     }
 
     //Index page
