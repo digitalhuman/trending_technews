@@ -33,8 +33,8 @@
     <meta name="csrf-token" content="<?=csrf_token();?>" />
     <meta name="googlebot" content="NOODP" />
 
-    <meta property="og:title" content="@yield("title")" />
-    <meta property="og:description" content="@yield("description")" />
+    <meta property="og:title" content="@yield("seo_title")" />
+    <meta property="og:description" content="@yield("seo_description")" />
     <meta property="og:url" content="@yield("permaurl")" />
     <meta property="og:image:width" content="@yield("seo_image_width")" />
     <meta property="og:image:height" content="@yield("seo_image_height")" />
@@ -112,12 +112,12 @@
                         @yield("description")
                     </pre>
                     <div class="row visible-xs">
-                        <div class="col-xs-4 col-xs-offset-4">
-                            <button class="btn btn-info" onclick="shareLink();">
-                                Delen
+                        <div class="col-xs-4">
+                            <button style="margin-top: 10px;" class="btn btn-info" onclick="shareLink();">
+                                <i class="fa-solid fa-share-nodes"></i> Delen
                             </button>
-                            <p><br/></p>
                         </div>
+                        <div class="clearfix"></div>
                     </div>
                 </div>
                 <hr />
