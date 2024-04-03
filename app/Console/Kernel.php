@@ -58,6 +58,10 @@ class Kernel extends ConsoleKernel
         $schedule->command("sitemap:create")
             ->withoutOverlapping()
             ->everyTenMinutes();
+
+        $schedule->command("weather:create_article")
+            ->dailyAt("06:00")
+            ->withoutOverlapping();
     }
 
     /**

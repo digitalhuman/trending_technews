@@ -143,7 +143,7 @@ class BaseRSSService implements RSSServiceInterface
 
         $article = $this->getArticleByUrl($link);
 
-        $question = "Schrijf een korte SEO vriendelijke samenvatting van de volgende tekst in het Nederlands. ";
+        $question = "Schrijf een hoogwaardig, SEO vriendelijke samenvatting van de volgende tekst in het Nederlands. ";
         $question .= "Denk aan: Correct gebruik van hoofdletters, kleine letters, leestekens, spelling en grammatica. ";
         $question .= "Bedenk er direct een goede titel bij, inclusief 5 unieke SEO keywords. ";
         $question .= "Geef je response terug als een JSON, zonder verdere tekst of andere toevoegingen. Gebruik ";

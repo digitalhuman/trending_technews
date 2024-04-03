@@ -30,7 +30,6 @@ class GeneralController extends Controller
 
     public function victor(Request $request)
     {
-        dd("failed");
     }
 
     //Index page
