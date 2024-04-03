@@ -108,9 +108,9 @@
         <div class="media-body">
             <div class="container-fluid">
                 <div class="row">
-                    <p>
+                    <pre class="article_text">
                         @yield("description")
-                    </p>
+                    </pre>
                     <div class="row visible-xs">
                         <div class="col-xs-4 col-xs-offset-4">
                             <button class="btn btn-info" onclick="shareLink();">
