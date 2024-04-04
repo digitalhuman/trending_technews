@@ -31,7 +31,7 @@ class GoogleTrendService extends BaseRSSService implements RSSServiceInterface
                 $story = $this->getTrendUrl("https://trends.google.com/trends/api/stories/{$storyId}?hl=en-US&tz=-120");
                 if ($story) {
 
-                    if (!$this->titleExists(trim($story["title"]))) {
+                    //if (!$this->titleExists(trim($story["title"]))) {
 
                         $articles = current($story["widgets"]);
                         if (isset($articles["articles"])) {
@@ -57,20 +57,17 @@ class GoogleTrendService extends BaseRSSService implements RSSServiceInterface
 
                             $this->results[] = $record;
 
-                            die($this->results);
-
                             //Max records
                             if($i === count($this->results) || $i === $max){
                                 break;
                             }
                         }
-                    }
+                    //}//Title exists
                 }
             } // End for
 
         }//End is_array
 
-        die("Die");
         return $this;
     }
 
@@ -83,7 +80,7 @@ class GoogleTrendService extends BaseRSSService implements RSSServiceInterface
     {
         $images = [];
         $sources = [];
-        foreach ($articles as $article) {
+        foreach ($articles["articles"] as $article) {
             if (!empty($article["imageUrl"])) {
                 $images[] = $article["imageUrl"];
             }

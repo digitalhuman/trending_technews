@@ -39,8 +39,6 @@ class GeneralController extends Controller
 
     public function victor(Request $request)
     {
-        $service = new GoogleTrendService();
-        $service->read();
     }
 
     //Index page

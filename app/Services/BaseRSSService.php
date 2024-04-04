@@ -65,6 +65,7 @@ class BaseRSSService implements RSSServiceInterface
 
         foreach ($this->results as $article) {
 
+            //Check signature here because of Google Trends
             $existing_item = TrendingNews::where("signature", $article["signature"])
                 ->first();
 
@@ -87,7 +88,7 @@ class BaseRSSService implements RSSServiceInterface
                         if(!$this->handleCVE($new_article["body"])){
                             $this->handleCVE($titleExists);
                         }
-                        //Combine sources
+                        //Combine sources or single source
                         if(is_array($article["sources"])){
                             $sources = $article["sources"];
                         }else{
@@ -95,7 +96,7 @@ class BaseRSSService implements RSSServiceInterface
                         }
 
                         //Replace P tags
-                        $html_body = str_replace([
+                        $plain_body = str_replace([
                             "<p>",
                             "</p>"
                         ],[
@@ -105,14 +106,13 @@ class BaseRSSService implements RSSServiceInterface
 
                         $news = TrendingNews::create([
                             "title" => $titleExists,
-                            "description" => $html_body,
+                            "description" => $plain_body,
                             "sources" => $sources,
                             "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
                             "published_at" => $article["created"],
                             "signature" => $article["signature"],
                             "img_urls" => ($article["attachments"] ?? [])
                         ]);
-
                         ArticleSignatures::firstOrCreate([
                             "url" => $article["url"],
                             "signature" => $article["signature"]

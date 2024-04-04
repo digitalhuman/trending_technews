@@ -6,6 +6,7 @@ use App\Providers\RSSServiceProvider;
 use App\Services\ArsTechnicaService;
 use App\Services\CSOOnlineService;
 use App\Services\DarkReadingService;
+use App\Services\GoogleTrendService;
 use App\Services\NSCSNLService;
 use App\Services\SecurityMagazinService;
 use App\Services\KrebsOnSecurityService;
@@ -98,6 +99,9 @@ class ReadRSS extends Command
                 break;
             case "yahoonews":
                 $service = new YahooNews();
+                break;
+            case "googletrends":
+                $service = new GoogleTrendService();
                 break;
 
         }
