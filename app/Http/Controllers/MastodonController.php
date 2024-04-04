@@ -11,14 +11,24 @@ class MastodonController extends Controller
     protected string $client_secret = "";
     protected string $redirect_uri = "";
 
+    protected string $base_url = "";
+
     public function __construct()
     {
+        $this->base_url = config("services.mastodon.base_url") ?? "";
         $this->client_id = config("services.mastodon.client_id") ?? "";
         $this->client_secret = config("services.mastodon.client_secret") ?? "";
         $this->redirect_uri = config("services.mastodon.redirect_uri") ?? "";
         if(app()->environment("production")){
             $this->redirect_uri = str_replace("staging", "www", $this->redirect_uri);
         }
+
+        /*
+        $this->base_url = "https://mastodon.cloud";
+        $this->client_id = "KDCOv-HahSRzcerA9paBQ5jH_gdGzRfcopncbCAF9mQ";
+        $this->client_secret = "ehGGluGH9ESrHxQtUnx56Au0MsH5AfsDpokVS4aTVT0";
+        $this->redirect_uri = config("services.mastodon.redirect_uri") ?? "";
+        */
     }
 
     /**
@@ -34,7 +44,7 @@ class MastodonController extends Controller
             "scope" => "read write"
         ]);
 
-        return redirect("https://mastodon.social/oauth/authorize?".$params, 301);
+        return redirect("{$this->base_url}/oauth/authorize?".$params, 301);
     }
 
     /**
@@ -54,7 +64,7 @@ class MastodonController extends Controller
             "code" => $code
         ];
 
-        $response = Http::post("https://mastodon.social/oauth/token", $params);
+        $response = Http::post("{$this->base_url}/oauth/token", $params);
         if($response->successful()){
             \Log::info("Mastodon access_token");
             \Log::info($response->json("access_token"));

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Providers\RSSServiceProvider;
+use App\Services\GoogleTrendService;
 use App\Services\TechCrunchService;
 use App\Services\TechNewsWorld;
 use App\Services\TechRadar;
@@ -38,7 +39,7 @@ class GeneralController extends Controller
 
     public function victor(Request $request)
     {
-        $service = new YahooNews();
+        $service = new GoogleTrendService();
         $service->read();
     }
 

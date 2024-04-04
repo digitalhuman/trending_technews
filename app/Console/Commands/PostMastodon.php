@@ -13,7 +13,7 @@ class PostMastodon extends Command
      *
      * @var string
      */
-    protected $signature = 'post:mastodon {article_id}';
+    protected $signature = 'post:mastodon {article_id} {access_token?}';
 
     /**
      * The console command description.
@@ -36,7 +36,6 @@ class PostMastodon extends Command
         $this->access_token = config("services.mastodon.access_token") ?? "";
         if(empty($this->access_token)){
             \Log::info("No valid access_token for Mastodon found.");
-            die();
         }
     }
 
@@ -48,6 +47,13 @@ class PostMastodon extends Command
     public function handle()
     {
         $id = (int)$this->argument("article_id");
+        if(empty($this->access_token)){
+            $this->access_token = $this->argument("access_token");
+            if(empty($this->access_token)){
+                \Log::info("Missing access token");
+                die();
+            }
+        }
         if ($id > 0) {
 
             $article = TrendingNews::find($id);

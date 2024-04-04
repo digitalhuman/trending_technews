@@ -11,6 +11,7 @@ use App\Traits\CleanStringTrait;
 use App\Traits\DetectHandleCVE;
 use App\Traits\GetOGImageTag;
 use App\Traits\GoogleIndexTrait;
+use App\Traits\PostToSocialMedia;
 use Illuminate\Support\Facades\Artisan;
 use App\Traits\IndexNowTrait;
 use Illuminate\Support\Facades\Http;
@@ -24,6 +25,7 @@ class BaseRSSService implements RSSServiceInterface
     use GoogleIndexTrait;
     use DetectHandleCVE;
     use GetOGImageTag;
+    use PostToSocialMedia;
 
     /**
      * Store feed results
@@ -85,13 +87,17 @@ class BaseRSSService implements RSSServiceInterface
                         if(!$this->handleCVE($new_article["body"])){
                             $this->handleCVE($titleExists);
                         }
+                        //Combine sources
+                        if(is_array($article["sources"])){
+                            $sources = $article["sources"];
+                        }else{
+                            $sources = [$article["url"]];
+                        }
 
                         $news = TrendingNews::create([
                             "title" => $titleExists,
                             "description" => $new_article["body"],
-                            "sources" => [
-                                $article["url"]
-                            ],
+                            "sources" => $sources,
                             "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
                             "published_at" => $article["created"],
                             "signature" => $article["signature"],
@@ -114,14 +120,7 @@ class BaseRSSService implements RSSServiceInterface
         if (count($articles) > 0) {
             $lucky_lot = rand(0, count($articles)-1);
 
-            //Tweet
-            Artisan::call("twitter:tweet_article", ["article_id" => $articles[$lucky_lot]]);
-            //LinkedIN
-            Artisan::call("post:linkedin", ["article_id" => $articles[$lucky_lot]]);
-            //Facebook
-            Artisan::call("post:facebook", ["article_id" => $articles[$lucky_lot]]);
-            //Mastodon
-            Artisan::call("post:mastodon", ["article_id" => $articles[$lucky_lot]]);
+            $this->handleSocials($articles[$lucky_lot]);
 
             //Send to search engines
             $this->indexNow($articles[$lucky_lot]);

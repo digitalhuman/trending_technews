@@ -46,6 +46,7 @@ return [
         "redirect_uri" => "https://www.trendingtech.news/oauth2/twitter/callback"
     ],
     "mastodon" => [
+        "base_url" => "https://mastodon.social",
         "client_id" => "dsdaBkKZptDCS2r8xg3XYnlELUGC-abLZVmBJvtCg6M",
         "client_secret" => "d9jeDNciNNoMP-7z37vTG46MCYaTXBsZ2BYTwhg2CxQ",
         "toegangs_code" => "YlOym9SasX-GlUNDVnIUeD8FQcBJu3ifAwxXVIyk4Rk",
