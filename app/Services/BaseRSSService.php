@@ -89,7 +89,7 @@ class BaseRSSService implements RSSServiceInterface
                             $this->handleCVE($titleExists);
                         }
                         //Combine sources or single source
-                        if(is_array($article["sources"])){
+                        if(isset($article["sources"]) && is_array($article["sources"])){
                             $sources = $article["sources"];
                         }else{
                             $sources = [$article["url"]];
