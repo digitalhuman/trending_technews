@@ -52,7 +52,6 @@ class AskGPT extends Command
     public function handle()
     {
         $article = $this->getArticleByUrl("https://www.csoonline.com/article/1309608/insecure-apex-code-plagues-many-salesforce-deployments.html");
-        dd($article);
 
         $question = "Schrijf een korte SEO vriendelijke samenvatting van de volgende tekst in het Nederlands. ";
         $question .= "Denk aan: Correct gebruik van hoofdletters, kleine letters, leestekens spelling en grammatica. ";

@@ -53,7 +53,6 @@ class TheRecordService extends BaseRSSService implements RSSServiceInterface
                     $record["attachments"][] = $url;
                 }
             }
-            dd($record);
             $this->results[] = $record;
         }
 
