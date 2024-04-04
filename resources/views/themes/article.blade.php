@@ -83,17 +83,19 @@
         }
     </script>
     <script type="text/javascript">
-        async function shareLink() {
-            const shareData = {
-                title: "@yield('title')",
-                text: "@yield('description')",
-                url: "@yield('permaurl')",
-            };
-            try {
-                await navigator.share(shareData);
-            } catch (e) {
-                console.error(e);
+        if(navigator.share){
+            function shareLink() {
+                navigator.share({
+                    title: "@yield('title')",
+                    url: "@yield('permaurl')",
+                }).then(() => {
+                    //
+                }).catch(e => {
+                    //
+                });
             }
+        }else{
+            alert('Dit apparaat biedt geen ondersteuning.');
         }
     </script>
 
