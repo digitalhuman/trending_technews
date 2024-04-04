@@ -94,9 +94,18 @@ class BaseRSSService implements RSSServiceInterface
                             $sources = [$article["url"]];
                         }
 
+                        //Replace P tags
+                        $html_body = str_replace([
+                            "<p>",
+                            "</p>"
+                        ],[
+                            "",
+                            "\r\n\r\n"
+                        ], $new_article["body"]);
+
                         $news = TrendingNews::create([
                             "title" => $titleExists,
-                            "description" => $new_article["body"],
+                            "description" => $html_body,
                             "sources" => $sources,
                             "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
                             "published_at" => $article["created"],
