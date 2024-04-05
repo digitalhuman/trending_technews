@@ -80,7 +80,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
 @endcomponent
 <article class="container-fluid">
     <header class="page-header">
-        <h1 class="h1">Het laatste trending tech nieuws</h1>
+        <h1 class="h1" style="font-size: 3vh;">Het laatste trending tech nieuws</h1>
         Laatst bijgewerkt: <time datetime="{{$pubDate}}">{{$pubDate}}</time>
     </header>
     <div class="media-body">

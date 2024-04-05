@@ -11,7 +11,7 @@
                 \Log::info($err->getTraceAsString());
             }
     ?>
-        <a class="badge" href="{{$url}}"
+        <a class="label label-info" href="{{$url}}"
            title="Hashtag {{$word}}">{{$word}}</a>
     @endforeach
 @endif

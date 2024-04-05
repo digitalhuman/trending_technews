@@ -7,7 +7,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     @endcomponent
     <article class="container">
         <header class="page-header">
-            <h1 class="h1">Het laatste trending tech nieuws</h1>
+            <h1 class="h1" style="font-size: 3vh;">Het laatste trending tech nieuws</h1>
             Laatst bijgewerkt: <time datetime="{{$pubDate}}">{{$pubDate}}</time>
         </header>
         <div class="bg-light">
@@ -27,7 +27,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                     <p><br></p>
                     <h2 class="h2">Nieuws artikelen bij #hashtag</h2>
                     <br/>
-                    @foreach(\App\Models\TrendingNews::popular()->select("keywords")->get()->take(35) as $article)
+                    @foreach(\App\Models\TrendingNews::popular()->select("keywords")->get()->take(15) as $article)
                         @component("components/keywords", ["keywords" => $article->keywords])
                         @endcomponent
                     @endforeach
