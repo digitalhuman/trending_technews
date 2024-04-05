@@ -83,7 +83,7 @@ class TweetArticle extends Command
                     "access_token_secret" => $this->oauth_access_secret,
                     "consumer_key" => $this->api_key,
                     "consumer_secret" => $this->api_secret,
-                    "bearer_token" => ""
+                    "bearer_token" => config("services.twitter.access_token")
                 ];
                 $this->client = new Client($settings);
 
@@ -91,9 +91,9 @@ class TweetArticle extends Command
                     $hashtags = array_map(function ($keyword) {
                         return "#{$keyword}";
                     }, $article->keywords);
-                    $hashtags = join(" ", $hashtags)." #Trending #News #Nieuws";
+                    $hashtags = join(" ", $hashtags)." #Trending #Tech #Nieuws";
                 }else{
-                    $hashtags = "#{$article->keywords}"." #Trending #News #Nieuws";
+                    $hashtags = "#{$article->keywords}"." #Trending #Tech #Nieuws";
                 }
 
                 try

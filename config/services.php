@@ -37,13 +37,14 @@ return [
         "access_token" => env("FB_PAGE_ACCESS_TOKEN")
     ],
     'twitter' => [
-        "oauth_access_token" => "1686649051125514240-pyX7uUkHmFoQw2rlgtVoUMclXXCojD",
-        "oauth_access_secret" => "7QXmSdnz7RfQTQnq4JE0JsHabzFJh79XB847WKb3dlWAg",
-        "api_key" => "rorPTgDG1cBBIUJuskwyfyRgN",
-        "api_secret" => "5Xp3WwOjyPy9n09wv0ayDn0iKaEahzcylcWowTiv5Gy2JmYhzP",
+        "oauth_access_token" => "1686649051125514240-85XHy2b1DZ89GL46gAne5u2u4WqxAj",
+        "oauth_access_secret" => "RTaYlP14JLKO3ahOJxEQ915GTQtHMnUi08AnW9Q71FNx2",
+        "api_key" => "wiqEMHr3u4uP79HH71D8qoenY",
+        "api_secret" => "0W66zTTVvaULxLUPTbgCTCjnp049KUYbHH1106B04eI41uUV8x",
         "client_id" => "U1NfVkU0clBkR2daYmNDRm9Pcy06MTpjaQ",
         "client_secret" => "l4dFCv8oTAPFWBRYoTy35tOWf0stl3uvQeb1Ome_QcpajLIhYU",
-        "redirect_uri" => "https://www.trendingtech.news/oauth2/twitter/callback"
+        "redirect_uri" => "https://www.trendingtech.news/oauth2/twitter/callback",
+        "access_token" => env('TWITTER_ACCESS_TOKEN')
     ],
     "mastodon" => [
         "base_url" => "https://mastodon.social",
