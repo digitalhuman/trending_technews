@@ -72,6 +72,10 @@ class WriteCVEArticle implements ShouldQueue
             sleep(rand(1,3)); //Sleep 3/7 seconds prevent rate limit
 
             $details = $this->getCVEDetails($this->cve);
+            if(stristr($details, "Unknown CVE ID") !== false) {
+                \Log::info("Unknown. CVE {$this->cve}");
+                return;
+            }
 
             /** @var array $article */
             $new_article = $this->writeCVEArticle($details);
