@@ -16,6 +16,8 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     <meta property="fb:app_id" content="283029684631081">
     <meta property="fb:admins" content="203805466323736">
     <meta name="facebook-domain-verification" content="vg4cxb5zdlecfev6uqg8s95xldhofb" />
+    <meta name="google-site-verification" content="-WPTE_q4xq2Vkl1RbgmIRLV5cFh-qM2duYrjLrO2NwA" />
+    <meta name="yandex-verification" content="793916e9356525d0" />
 
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#165e6f" />
