@@ -127,6 +127,8 @@ class WriteCVEArticle implements ShouldQueue
                         Artisan::call("sitemap:create");
                     }
                 }
+            }else{
+                \Log::info("Could not write article for CVE {$this->cve}");
             }
 
         }catch(\Exception $err)
