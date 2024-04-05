@@ -5,6 +5,9 @@
 
     <div class="container-fluid">
         <footer class="media-bottom">
+            <script async src="https://cse.google.com/cse.js?cx=017676318030009279754:ovpm8xghst8">
+            </script>
+            <div class="gcse-search"></div>
             <hr/>
             <div class="row mt5">
                 <p class="text-center">Copyright © 2023-2024, Het laatste, actuele tech nieuws.</p>
