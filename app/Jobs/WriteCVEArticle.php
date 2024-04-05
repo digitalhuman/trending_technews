@@ -72,6 +72,7 @@ class WriteCVEArticle implements ShouldQueue
             sleep(rand(1,3)); //Sleep 3/7 seconds prevent rate limit
 
             $details = $this->getCVEDetails($this->cve);
+
             /** @var array $article */
             $new_article = $this->writeCVEArticle($details);
             if (!empty($new_article)) {
@@ -96,12 +97,22 @@ class WriteCVEArticle implements ShouldQueue
                         "title" => $titleExists,
                         "description" => $new_article["body"],
                         "sources" => [
-                            "https://cve.mitre.org/cgi-bin/cvename.cgi?name={$this->cve}"
+                            "https://cve.mitre.org/cgi-bin/cvename.cgi?name={$this->cve}",
+                            "https://nvd.nist.gov/vuln/detail/{$this->cve}",
+                            "https://www.cvedetails.com/cve/{$this->cve}/"
                         ],
                         "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
                         "published_at" => $new_article["created"],
                         "signature" => $new_article["signature"],
                         "img_urls" => ($new_article["attachments"] ?? [])
+                    ]);
+                    ArticleSignatures::firstOrCreate([
+                        "url" => "https://nvd.nist.gov/vuln/detail/{$this->cve}",
+                        "signature" => $new_article["signature"]
+                    ]);
+                    ArticleSignatures::firstOrCreate([
+                        "url" => "https://www.cvedetails.com/cve/{$this->cve}/",
+                        "signature" => $new_article["signature"]
                     ]);
                     ArticleSignatures::firstOrCreate([
                         "url" => "https://cve.mitre.org/cgi-bin/cvename.cgi?name={$this->cve}",

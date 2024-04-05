@@ -16,10 +16,11 @@ trait GetCVEDetailsTrait
         if(!empty($cve_code)) {
             //https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-23204
             //https://nvd.nist.gov/vuln/detail/CVE-2023-50333
+            //https://www.cvedetails.com/cve/CVE-2024-23225/
             $response = Http::withHeaders([
                 "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
             ])
-                ->get("https://nvd.nist.gov/vuln/detail/{$cve_code}");
+                ->get("https://www.cvedetails.com/cve/{$cve_code}");
             if($response->successful()){
                 return $this->getBody($response->body());
             }
