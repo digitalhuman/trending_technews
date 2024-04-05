@@ -83,7 +83,7 @@ class TweetArticle extends Command
                     "access_token_secret" => $this->oauth_access_secret,
                     "consumer_key" => $this->api_key,
                     "consumer_secret" => $this->api_secret,
-                    "bearer_token" => config("services.twitter.access_token")
+                    "bearer_token" => config("services.twitter.access_token") ?? "AAAAAAAAAAAAAAAAAAAAAMKwtAEAAAAAjuqvrp61xz3QKDK2RWE3D1dJmb8%3Dh6R4mvDBfFkoL22TDiHP9iEvIt2khVWYKUpeNaztyCbcuwXh6U"
                 ];
                 $this->client = new Client($settings);
 
@@ -106,7 +106,7 @@ class TweetArticle extends Command
 
                 }catch (\Exception $err)
                 {
-                    //
+                    \Log::error($err->getMessage());
                 }
             }
         }

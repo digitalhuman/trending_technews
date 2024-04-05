@@ -37,12 +37,12 @@ return [
         "access_token" => env("FB_PAGE_ACCESS_TOKEN")
     ],
     'twitter' => [
-        "oauth_access_token" => "1686649051125514240-85XHy2b1DZ89GL46gAne5u2u4WqxAj",
-        "oauth_access_secret" => "RTaYlP14JLKO3ahOJxEQ915GTQtHMnUi08AnW9Q71FNx2",
-        "api_key" => "wiqEMHr3u4uP79HH71D8qoenY",
-        "api_secret" => "0W66zTTVvaULxLUPTbgCTCjnp049KUYbHH1106B04eI41uUV8x",
-        "client_id" => "U1NfVkU0clBkR2daYmNDRm9Pcy06MTpjaQ",
-        "client_secret" => "l4dFCv8oTAPFWBRYoTy35tOWf0stl3uvQeb1Ome_QcpajLIhYU",
+        "oauth_access_token" => "1686649051125514240-Dmi6AuYeAPyOnoDoeKKPUtCctVJ7yZ",
+        "oauth_access_secret" => "09k9Anv3lBEZTwUDobpMyk79jfwDKeZiv7INVs8KZvOpY",
+        "api_key" => "QCavtYrJCMBVJUVx4OXbMKRjd",
+        "api_secret" => "ovtyAqewzDeEL0h4P3sXDgDeB9kRRt3YPGymMgfFLyK6eL8ysa",
+        "client_id" => "Vm5DaW80Mk1OeXRnZlZkT1ZEU0Q6MTpjaQ",
+        "client_secret" => "sVGt1SgmPj-0hlAP3TATPfIoI7lj9XNXkx_hFkwdQ5xk8AOsbK",
         "redirect_uri" => "https://www.trendingtech.news/oauth2/twitter/callback",
         "access_token" => env('TWITTER_ACCESS_TOKEN')
     ],
