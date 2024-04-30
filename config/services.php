@@ -53,6 +53,9 @@ return [
         "toegangs_code" => "YlOym9SasX-GlUNDVnIUeD8FQcBJu3ifAwxXVIyk4Rk",
         "redirect_uri" => "https://staging.trendingtech.news/oauth2/mastodon/callback",
         "access_token" => env("MASTODON_ACCESS_TOKEN", "YlOym9SasX-GlUNDVnIUeD8FQcBJu3ifAwxXVIyk4Rk")
+    ],
+    "linkedin" => [
+        "access_token" => env("LI_ACCESS_TOKEN", "")
     ]
 
 ];

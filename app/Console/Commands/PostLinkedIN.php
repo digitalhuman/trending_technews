@@ -22,7 +22,7 @@ class PostLinkedIN extends Command
      */
     protected $description = 'Post to LinkedIN';
 
-    protected $access_token = "AQVgkUlN84oIdYLAHTtmPzLiIXRokFT3odSbt5PTcOZhozk_6r5HupJhik--JJEtqFY8ACS9IoTAPBgJo7E1ezx46BY81ptgbma9nnC9hGbKPvYaKe3E6fVwxhu1iRPuXLffc_WY8QsQz5URT2nIj75YFoA8vn8Oh2fnpVgBXsLii-B2TepRB7LUoY8jfRHNWBVp47DjB7eWAvJ5aiW_zVR_XJ1k76IMVlPtzejN615dANg8BDdgfxrjPZZbsZRSu6mIWCUB6_cMo5j-TpJGpklBrWk7yoIKvMh-KyXyl-werIUAWI_i5R4XsYJbs3iOzr0CrBW6UQDCo1vByO-hpXTloYvaIA";
+    protected $access_token = "";
 
     protected $urn = "S3LA0Owzn1";
 
@@ -34,6 +34,8 @@ class PostLinkedIN extends Command
     public function __construct()
     {
         parent::__construct();
+
+        $this->access_token = config("services.linkedin.access_token");
     }
 
     /**
