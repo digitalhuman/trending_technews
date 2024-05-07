@@ -96,8 +96,6 @@
                     //
                 });
             }
-        }else{
-            alert('Dit apparaat biedt geen ondersteuning.');
         }
     </script>
 
