@@ -41,11 +41,11 @@
 @section("seo_keywords", join(",", $keywords))
 @if(is_array($news->img_urls) && count($news->img_urls) >= 1)
     <?php
-        list($width, $height) = getimagesize(current($news->img_urls));
+        list($width, $height) = @getimagesize(current($news->img_urls));
     ?>
     @section("seo_image", $news->img_urls[0])
-    @section("seo_image_width", $width)
-    @section("seo_image_height", $height)
+    @section("seo_image_width", $width ?? 0)
+    @section("seo_image_height", $height ?? 0)
 @endif
 @section("images")
     @if(count($news->img_urls) > 0)
