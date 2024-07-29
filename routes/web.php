@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get("/temp/{country}", [\App\Http\Controllers\WeatherController::class, "getTemp"]);
+
+
 Route::get("/", [\App\Http\Controllers\GeneralController::class, "homepage"]);
 
 Route::get("/facebook/delete", [\App\Http\Controllers\FacebookController::class, "delete"]);

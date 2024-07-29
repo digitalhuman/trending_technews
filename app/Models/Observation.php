@@ -48,6 +48,21 @@ class Observation extends Model
         });
     }
 
+    /**
+     * Observations by ICAO
+     * @param Builder $query
+     * @param string $ICAO
+     * @return Builder
+     */
+    public function scopeByICAO(Builder $query, string $sICAO = "DEL"): Builder
+    {
+        $icao = ICAOLocation::where("ICAO", $sICAO)->first();
+
+        return $query->whereHas("icao_id", static function($sql)use($icao) {
+            $sql->where("icao_id", $icao->id);
+        });
+    }
+
     protected $casts = [
         "actual_temp" => "float",
         "max_temp" => "float",

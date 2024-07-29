@@ -125,10 +125,19 @@
 @endcomponent
 <article class="container">
     <header class="page-header">
-        <h1>@yield("title")</h1>
-        Laatst gewijzigd: <time datetime="@yield('updated_at')">@yield('updated_at')</time><br/>
-        Auteur: <a href="https://www.linkedin.com/in/victorangelier/" target="_blank" title="V.A. (Victor) Angelier BSCyS">V.A. (Victor) Angelier BSCyS</a><br/>
-        Gelezen: <i class="fa-regular fa-eye"></i> @yield("views")<br/>
+        <h1 class="h1">@yield("title")</h1>
+        <div class="row-fluid">
+            @yield("keywords")
+        </div>
+        <div class="row-fluid">
+            <br/>
+            <div class="col text-white">
+                Gelezen: <i class="fa-regular fa-eye"></i> @yield("views")
+            </div>
+            <div class="col text-muted">
+                Laatst gewijzigd: <time datetime="@yield('updated_at')">@yield('updated_at')</time>
+            </div>
+        </div>
     </header>
     <article class="row-fluid">
         <div class="media-body">
@@ -139,31 +148,26 @@
                     </pre>
                     <div class="row visible-xs">
                         <div class="col-xs-4">
-                            <button style="margin-top: 10px;" class="btn btn-info" onclick="shareLink();">
+                            <button style="margin-top: 10px;" class="btn btn-primary" onclick="shareLink();">
                                 <i class="fa-solid fa-share-nodes"></i> Delen
                             </button>
                         </div>
                         <div class="clearfix"></div>
                     </div>
+                    <p><br/>
+                    Door: <a href="https://www.linkedin.com/in/victorangelier/" target="_blank" title="V.A. (Victor) Angelier BSCyS">V.A. (Victor) Angelier BSCyS</a>, op @yield('publish_datetime')
+                    </p>
                 </div>
                 <hr />
                 <div class="row">
                     @yield("images")
+                    Bronnen: @yield("sources")
                 </div>
             </div>
             <div class="clearfix"></div>
         </div>
         <hr />
         <footer>
-            <div class="row">
-                <div class="col-sm-6">
-                    Tags: @yield("keywords")
-                </div>
-                <div class="col-sm-6">
-                    Bronnen: @yield("sources")
-                </div>
-            </div>
-            <hr />
             <div class="row">
                 <div class="col-sm-6">
                     <h2>Meer actueel trending nieuws</h2>
@@ -181,3 +185,4 @@
 </article>
 @include("partitials/page-footer")
 </body>
+</html>

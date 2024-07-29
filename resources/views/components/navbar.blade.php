@@ -12,7 +12,7 @@
                 <span class="icon-bar"></span>
             </button>
             <a class="navbar-brand" href="/">
-                <img src="/logo.webp" style="height: 50px;" alt="Tech Nieuws" />
+                <img src="/logo.webp" height="50" width="50" style="height: 50px;" alt="Tech Nieuws" />
             </a>
             <p class="navbar-text" style="color: black;">Tech Nieuws</p>
         </div>

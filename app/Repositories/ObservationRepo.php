@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Cache;
 
 class ObservationRepo
 {
-    private int $year = 2023;
-    private int $month = 7;
+    private int $year = 2024;
+    private int $month = 30;
 
     public function __construct()
     {

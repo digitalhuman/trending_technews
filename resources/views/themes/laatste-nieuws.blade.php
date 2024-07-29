@@ -78,13 +78,13 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
 <body>
 @component("components/navbar")
 @endcomponent
-<article class="container-fluid">
+<article class="container">
     <header class="page-header">
-        <h1 class="h1" style="font-size: 3vh;">Het laatste trending tech nieuws</h1>
+        <h1 class="h1">Actueel trending tech nieuws</h1>
         Laatst bijgewerkt: <time datetime="{{$pubDate}}">{{$pubDate}}</time>
     </header>
     <div class="media-body">
-        <p>Actueel nieuws over informatie technologie, hacking, vulnerabilities, games en cyber criminaliteit. Wij updaten onze site ieder uur met nieuwe berichten zodat jij altijd het laatste tech nieuws leest!</p>
+        <p>Actueel nieuws over informatietechnologie, hacking, vulnerabilities, games en cybercriminaliteit. Wij updaten onze site ieder uur met nieuwe berichten zodat jij altijd het laatste tech nieuws leest!</p>
         <div class="row-fluid">
             <div class="col-sm-6">
                 <h2 class="h2">Het laatste tech nieuws</h2>
@@ -107,10 +107,14 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
         <div class="col-sm-6">
             <h2 class="h2">Nieuws artikelen bij #hashtag</h2>
             <br/>
-            @foreach($articles as $article)
-                @component("components/keywords", ["keywords" => $article->keywords])
-                @endcomponent
-            @endforeach
+            <div style="display: flex">
+                <div style="align-content: center; justify-content: center; line-height: 2;">
+                @foreach($articles as $article)
+                    @component("components/keywords", ["keywords" => $article->keywords])
+                    @endcomponent
+                @endforeach
+                </div>
+            </div>
         </div>
     </div>
     <p><br/></p>

@@ -12,6 +12,7 @@
 @section("description", $news->description)
 @section("pubDate", $news->published_at->format(\DateTime::W3C))
 @section("updated_at", $news->updated_at->format(\DateTime::W3C))
+@section("publish_datetime", $news->updated_at->format("d, M Y"))
 @section("link", $news->link)
 @section("permaurl", $news->url)
 @section("views", $news->views)
@@ -61,13 +62,13 @@
     <ul class="keywords">
         @foreach($keywords as $keyword)
             <li>
-                <h3>
-                    <a class="label label-default"
+                <span class="badge badge-pill">
+                    <a class="text-white"
                        href="{{route("nieuws-overzicht-by-tag", ["tag" => $keyword])}}"
                        title="Hashtag {{$keyword}}">
                         {{$keyword}}
                     </a>
-                </h3>
+                </span>
             </li>
         @endforeach
     </ul>

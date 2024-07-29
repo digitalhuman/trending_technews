@@ -29,6 +29,7 @@ class ProcessMetar extends Command
      * NOAA metar data
      * Alternative: https://nam.aviationweather.gov/cgi-bin/data/metar.php?ids=EHAM&format=raw
      * @var string
+     * VIDP
      */
     private string $endpoint_url = "https://tgftp.nws.noaa.gov/data/observations/metar/stations/%s.TXT";
 
