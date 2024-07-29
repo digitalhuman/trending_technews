@@ -25,7 +25,7 @@
             @foreach($news->sources as $source)
                 @php($parts = parse_url($source))
                 <li>
-                    <h3>
+                    <span>
                         <span class="label label-default">
                             @if(isset($parts["host"]))
                             <a class="text-white" href="{{$source}}" title="{{$parts["host"]}}" target="_blank">{{$parts["host"]}}</a>
@@ -33,7 +33,7 @@
                                 <span class="text-white">{{$source}}</span>
                             @endif
                         </span>
-                    </h3>
+                    </span>
                 </li>
             @endforeach
         </ul>
