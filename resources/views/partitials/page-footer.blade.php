@@ -15,6 +15,24 @@
         </footer>
     </div>
 </div>
+<script type='application/ld+json'>
+{
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "url":"https://www.trendingtech.news",
+    "name":"Trending Tech News",
+    "description":"Trending Tech News de nummer 1 website voor nieuws over technologie, cybersecurity, informatie beveiliging, tech & gadgets."
+}
+</script>
+<script type='application/ld+json'>
+{
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "url":"https://www.trendingtech.news",
+    "name":"Trending Tech News",
+    "logo":"https://www.trendingtech.news/logo.webp"
+}
+</script>
 <script async src="<?=asset("js/app.min.js")?>" defer="defer"></script>
 
 <!-- Google tag (gtag.js) -->
