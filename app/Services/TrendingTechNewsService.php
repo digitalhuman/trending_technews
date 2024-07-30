@@ -28,7 +28,7 @@ class TrendingTechNewsService extends BaseRSSService implements RSSServiceInterf
                     "description" => trim(strip_tags((string)$item->description)),
                     "created" => date("Y-m-d H:i:s", strtotime((string)$item->pubDate)),
                     "url" => (string)$item->link,
-                    "signature" => hash("sha256", (string)$item->guid),
+                    "signature" => hash("sha256", (string)$item->link),
                     "attachments" => []
                 ];
 
