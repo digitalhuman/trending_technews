@@ -123,6 +123,8 @@ class BaseRSSService implements RSSServiceInterface
                         echo (string)$titleExists . "\r\n";
                     }
                 }
+            }else{
+                \Log::info($article["title"]." with url ".$article["url"]." already exists.");
             }
         }//End foreach
 
