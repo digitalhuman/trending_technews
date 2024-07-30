@@ -16,6 +16,7 @@ use App\Services\TechRadar;
 use App\Services\TechWorldNews;
 use App\Services\TheHackerNewsService;
 use App\Services\TheRecordService;
+use App\Services\TheVerge;
 use App\Services\TomsHardwareService;
 use App\Services\TrendingTechNewsService;
 use App\Services\WiredService;
@@ -106,6 +107,9 @@ class ReadRSS extends Command
                 break;
             case "trendingtechnews":
                 $service = new TrendingTechNewsService();
+                break;
+            case "theverge":
+                $service = new TheVerge();
                 break;
         }
         $provider = new RSSServiceProvider($service);
