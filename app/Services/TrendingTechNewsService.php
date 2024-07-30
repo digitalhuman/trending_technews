@@ -14,7 +14,7 @@ class TrendingTechNewsService extends BaseRSSService implements RSSServiceInterf
      * @param string $feed_url
      * @return void
      */
-    public function read(string $feed_url = "https://staging.trendingtech.news/api/articles")
+    public function read(string $feed_url = "https://www.trendingtech.news/api/articles")
     {
         $response = Http::get($feed_url);
         if($response->successful()) {
