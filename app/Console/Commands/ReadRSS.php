@@ -17,6 +17,7 @@ use App\Services\TechWorldNews;
 use App\Services\TheHackerNewsService;
 use App\Services\TheRecordService;
 use App\Services\TomsHardwareService;
+use App\Services\TrendingTechNewsService;
 use App\Services\WiredService;
 use App\Services\YahooNews;
 use Illuminate\Console\Command;
@@ -103,7 +104,9 @@ class ReadRSS extends Command
             case "googletrends":
                 $service = new GoogleTrendService();
                 break;
-
+            case "trendingtechnews":
+                $service = new TrendingTechNewsService();
+                break;
         }
         $provider = new RSSServiceProvider($service);
         $provider->read();

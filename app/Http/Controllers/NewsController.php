@@ -129,6 +129,9 @@ class NewsController extends Controller
             abort(404);
         }
 
+        //Fix HTML
+        $news->description = html_entity_decode($news->description, ENT_QUOTES, "UTF-8");
+
         //Create permanlink URL
         $url = route("show.nieuws.article", [
             "year" => $news->published_at->format("Y"),
