@@ -29,8 +29,12 @@ class ArticleController extends Controller
     {
         if($request->validated()){
             $article = CustomNews::create($request->validated());
+            if(!$request->has("link")) {
+                $article->update([
+                    "link" => route("show.article", $article->id),
+                ]);
+            }
             $article->update([
-                "link" => route("show.article", $article->id),
                 "published_at" => date("Y-m-d H:i:00")
             ]);
 
