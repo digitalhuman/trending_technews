@@ -41,7 +41,7 @@ prompt = (
     f"Eerdere artikelen: {articles_summary}\n\n"
     f"Schrijf een uitgebreid nieuwsartikel over: {topic} in het Nederlands. Let goed op de Nederlandse spelling, grammatica en het gebruik van hoofdletters. "
     f"Beoordeel of dit onderwerp al behandeld is."
-    f"Voeg ook 5 keywords toe. Geef de naam van je bronnen inclusief url, gebruik uitsluitend bestaande, primaire bronnen.\n"
+    f"Voeg ook 5 keywords toe. Geef de naam van de bronnen waarop jou artiekel is geschreven inclusief url. Gebruik primaire bronnen daarna pas secondaire bronnen.\n"
     f"Gebruik de volgende structuur: \n\n"
     f"titel, inleiding, inhoud, achtergrond, conclusie, bronnen en keywords"
 )
