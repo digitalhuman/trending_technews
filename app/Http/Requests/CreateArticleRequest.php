@@ -24,10 +24,7 @@ class CreateArticleRequest extends FormRequest
     public function rules()
     {
         return [
-            "title" => "required|string|min:30",
-            "description" => "required|string|min:255",
-            "link" => "sometimes|string",
-            "keywords" => "sometimes|array"
+            "title" => "required|string|min:80",
         ];
     }
 }

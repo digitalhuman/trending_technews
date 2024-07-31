@@ -9,9 +9,9 @@ trait CheckTitleExistsTrait
     /**
      * Check title exists
      * @param string $title Article title
-     * @return bool
+     * @return bool|string
      */
-    private function titleExists(string $title = "")
+    private function titleExists(string $title = ""): bool|string
     {
         //Prevent articles without a title to be added
         if(empty(trim($title))){

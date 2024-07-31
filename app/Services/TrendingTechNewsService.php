@@ -3,8 +3,7 @@
 namespace App\Services;
 
 use App\Interfaces\RSSServiceInterface;
-use App\Models\ArticleSignatures;
-use App\Models\TrendingNews;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
 
 class TrendingTechNewsService extends BaseRSSService implements RSSServiceInterface
@@ -23,26 +22,9 @@ class TrendingTechNewsService extends BaseRSSService implements RSSServiceInterf
             $xml = simplexml_load_string($response->body());
             $list = $xml->xpath("/rss/channel/item");
             foreach ($list as $item) {
-                $record = [
-                    "title" => (string)$item->title,
-                    "description" => trim(strip_tags((string)$item->description)),
-                    "created" => date("Y-m-d H:i:s", strtotime((string)$item->pubDate)),
-                    "url" => (string)$item->link,
-                    "signature" => hash("sha256", (string)$item->link),
-                    "attachments" => []
-                ];
-
-                /*
-                $attr_count = (int)$item->enclosure->attributes()->count();
-                if ($attr_count > 0) {
-                    $type = (string)$item->enclosure->attributes()["type"];
-                    $url = (string)$item->enclosure->attributes()["url"];
-                    if (stristr($type, "image")) {
-                        $record["attachments"][] = $url;
-                    }
-                }
-                */
-                $this->results[] = $record;
+                Artisan::call("article:write", [
+                    "topic" => (string)$item->title
+                ]);
             }
 
             return $this;
@@ -57,6 +39,6 @@ class TrendingTechNewsService extends BaseRSSService implements RSSServiceInterf
      */
     public function process()
     {
-        parent::process();
+        //Do nothing. We use new AI implementation
     }
 }

@@ -1,0 +1,58 @@
+import os
+import mysql.connector
+import argparse
+from openai import OpenAI
+
+os.environ["OPENAI_API_KEY"] = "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"
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+# Definieer en parse command-line argumenten
+parser = argparse.ArgumentParser(description="Controleer en genereer artikelen over een specifiek onderwerp.")
+parser.add_argument('topic', type=str, help='Het onderwerp van het artikel')
+args = parser.parse_args()
+
+# Haal het topic uit de command-line argumenten
+topic = args.topic
+
+# Verbind met de MySQL-database
+connection = mysql.connector.connect(
+    host="127.0.0.1",
+    user="technews",
+    password="@ZxG46klm234!",
+    database="technews_staging",
+    charset='utf8mb4',
+    collation='utf8mb4_unicode_ci'
+)
+# Haal alle artiekelen op
+cursor = connection.cursor()
+query = "SELECT title FROM trending_news WHERE YEAR(created_at) = YEAR(CURDATE()) AND MONTH(created_at) = MONTH(CURDATE())"
+cursor.execute(query)
+existing_articles = [row[0] for row in cursor.fetchall()]
+
+# Sluit de verbinding
+cursor.close()
+connection.close()
+
+# Concateneer of samenvat bestaande artikelen
+articles_summary = " ".join([article[0] for article in existing_articles])
+
+# Maak een prompt met de samenvatting van bestaande artikelen en het nieuwe onderwerp
+prompt = (
+    f"Eerdere artikelen: {articles_summary}\n\n"
+    f"Schrijf een uitgebreid nieuwsartikel over: {topic} in het Nederlands. Let goed op de Nederlandse spelling, grammatica en het gebruik van hoofdletters. "
+    f"Beoordeel of dit onderwerp al behandeld is."
+    f"Voeg ook 5 keywords toe. Geef de naam van je bronnen inclusief url, gebruik uitsluitend bestaande, primaire bronnen.\n"
+    f"Gebruik de volgende structuur: \n\n"
+    f"titel, inleiding, inhoud, achtergrond, conclusie, bronnen en keywords"
+)
+
+response = client.chat.completions.create(
+  model="gpt-4o",
+  response_format={ "type": "json_object" },
+  temperature=0.6,
+  messages=[
+    {"role": "system", "content": "You are a journalist writing news articles in Dutch about technology designed to output JSON."},
+    {"role": "user", "content": prompt}
+  ]
+)
+print(response.choices[0].message.content)

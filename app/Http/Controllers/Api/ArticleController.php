@@ -17,6 +17,7 @@ class ArticleController extends Controller
         "95.196.204.137",
         "127.0.0.1",
         "80.69.89.113",
+        "90.235.217.226",
         "2a01:7c8:bb0b:480:5054:ff:fe28:800b"
     ];
 
@@ -29,11 +30,6 @@ class ArticleController extends Controller
     {
         if($request->validated()){
             $article = CustomNews::create($request->validated());
-            if(!$request->has("link")) {
-                $article->update([
-                    "link" => route("show.article", $article->id),
-                ]);
-            }
             $article->update([
                 "published_at" => date("Y-m-d H:i:00")
             ]);
@@ -72,9 +68,6 @@ class ArticleController extends Controller
         }
 
         $items = CustomNews::orderBy("published_at", "DESC")->get();
-        foreach($items as $item){
-            $item->url = $item->link;
-        }
 
         $xml = View::make('rss-feed', compact('items'))->render();
 
