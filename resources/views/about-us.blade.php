@@ -3,7 +3,7 @@
 <body>
 @component("components/navbar")
 @endcomponent
-<article class="container-fluid">
+<article class="container">
     <header class="page-header">
         <h1 class="h1">Over ons</h1>
     </header>
