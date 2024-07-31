@@ -68,6 +68,10 @@ class ArticleController extends Controller
         }
 
         $items = CustomNews::orderBy("published_at", "DESC")->get();
+        foreach($items as $item){
+            $item->url = route("show.article", $item->id);
+        }
+
 
         $xml = View::make('rss-feed', compact('items'))->render();
 
