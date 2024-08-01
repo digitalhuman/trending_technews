@@ -45,9 +45,11 @@ class WriteArticle extends Command
     {
         $topic = (string)$this->argument("topic");
         if(!empty($topic)) {
+
+            $id = date("YmdHis");
             //Create storage
             @mkdir(storage_path("articles"));
-            $article_path = storage_path("articles")."/article.json";
+            $article_path = storage_path("articles")."/{$id}-article.json";
 
             $exec_path = realpath(app_path()."/../")."/ai";
             chdir($exec_path);
