@@ -65,7 +65,8 @@ class WriteArticle extends Command
             }
 
             $json = file_get_contents($article_path);
-            unlink($article_path);
+            //@unlink($article_path);
+
             $article = json_decode($json, true);
             if(empty($article)){
                 \Log::error("Invalid JSON response when writing/parsing news article.");
@@ -102,20 +103,43 @@ class WriteArticle extends Command
             $article["achtergrond"],
             $article["conclusie"]
         );
+
+        //Images
+        $attachments = [];
+        if(is_array($article["attachments"]) && count($article["attachments"]) > 0) {
+            foreach ($article["attachments"] as $image) {
+                try
+                {
+                    if(is_array($image)){
+                        $image = array_values($image)[0];
+                    }
+                    //Test if image exists
+                    $test = file_get_contents($image);
+                    $attachments[] = $image;
+
+                }catch (\Exception $err)
+                {
+                    //
+                }
+            }
+        }
+
+        //Sources
         if(is_array($article["bronnen"]) && count($article["bronnen"]) > 0) {
             foreach ($article["bronnen"] as $source) {
-                $bronnen[] = $source["naam"];
+                $bronnen[] = $source["url"];
             }
         }else{
             \Log::error("Article niet geplaats ivm geen bronnen.");
             return false;
         }
+
+        //Create and check title
         $title = $this->titleExists($article["titel"]);
         if($title === true){
             \Log::error("Er betaat al een artikel met deze titel {$article["titel"]}.");
             return false;
         }
-
         $news = TrendingNews::create([
             "title" => $title,
             "description" => $body,
@@ -123,7 +147,7 @@ class WriteArticle extends Command
             "keywords" => (count($article["keywords"]) > 0 ? $article["keywords"] : ["TechNews"]),
             "published_at" => date("Y-m-d H:i:00"),
             "signature" => hash("sha256", $title),
-            "img_urls" => []
+            "img_urls" => $attachments
         ]);
         foreach ($article["bronnen"] as $source) {
             ArticleSignatures::firstOrCreate([

@@ -41,9 +41,14 @@ prompt = (
     f"Eerdere artikelen: {articles_summary}\n\n"
     f"Schrijf een uitgebreid nieuwsartikel over: {topic} in het Nederlands. Let goed op de Nederlandse spelling, grammatica en het gebruik van hoofdletters. "
     f"Beoordeel of dit onderwerp al behandeld is."
-    f"Voeg ook 5 keywords toe. Geef de naam van de bronnen waarop jou artiekel is geschreven inclusief url. Gebruik primaire bronnen daarna pas secondaire bronnen.\n"
-    f"Gebruik de volgende structuur: \n\n"
+    f"Voeg ook 5 keywords toe. Geef de naam van de bronnen waarop jouw artiekel is geschreven inclusief url.\n"
+    f"Gebruik de volgende JSON structuur: \n\n"
     f"titel, inleiding, inhoud, achtergrond, conclusie, bronnen en keywords"
+)
+system = (
+    f"You are a journalist writing news articles in Dutch. Ensure that your articles are based solely on information from primary sources. Avoid using secondary or tertiary sources. "
+    f"Output the result in JSON format.\n"
+    f"You also find 1 or more images matching the topic. You check that the image exists. You put the links to the images in the JSON structure as the attribute 'attachments'"
 )
 
 response = client.chat.completions.create(
@@ -51,8 +56,8 @@ response = client.chat.completions.create(
   response_format={ "type": "json_object" },
   temperature=0.6,
   messages=[
-    {"role": "system", "content": "You are a journalist writing news articles in Dutch about technology designed to output JSON."},
-    {"role": "user", "content": prompt}
+    {"role": "system", "content": system },
+    {"role": "user", "content": prompt }
   ]
 )
 print(response.choices[0].message.content)
