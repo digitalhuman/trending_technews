@@ -68,14 +68,13 @@ class TrendingNews extends Model
      * @param string $format
      * @return false|string
      */
-    public static function formatDate(string $date, string $format = "EEEE, d MMMM H:mm"): ?string
+    public static function formatDate(string $date, string $format = "EEEE, d MMMM"): ?string
     {
         setlocale(LC_ALL, "nl_NL");
 
+        $ts = strtotime($date);
         $formatter = self::getPresentationDateFormatter($format);
-        $date = $formatter->format(
-            strtotime($date)
-        );
+        $date = $formatter->format($ts);
 
         return ($date !== false ? $date : null);
     }

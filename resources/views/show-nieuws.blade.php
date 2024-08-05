@@ -12,7 +12,7 @@
 @section("description", $news->description)
 @section("pubDate", $news->published_at->format(\DateTime::W3C))
 @section("updated_at", $news->updated_at->format(\DateTime::W3C))
-@section("publish_datetime", $news->updated_at->format("d, M Y"))
+@section("publish_datetime", $news->updated_at->format("d, M Y")." om ".$news->updated_at->format("H:i"))
 @section("link", $news->link)
 @section("permaurl", $news->url)
 @section("views", $news->views)

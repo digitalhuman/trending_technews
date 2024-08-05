@@ -11,9 +11,9 @@ if (empty($articles)) {
 }
 ?>
 @if(count($articles) > 0)
-<ul class="keywords block">
+<ul class="keywords block most-read">
     @foreach($articles as $article)
-        <li>
+        <li class="most-read-item">
             <?php
             $url = route("show.nieuws.article", [
                 "id" => $article->id,
@@ -23,10 +23,19 @@ if (empty($articles)) {
             ]);
             ?>
             <a class="text-dark" href="{{$url}}" title="{{$article->title}}">
+                @if(count($article->img_urls) > 0)
+                    <img src="{{$article->img_urls[0]}}" alt="{{$article->title}}" width="80">
+                @else
+                    <img src="/logo.webp" alt="{{$article->title}}">
+                @endif
                 <h3 class="h3">{{$article->title}}</h3>
+                <span class="label published-at">
+                    <?=\App\Models\TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))." om ".$article->published_at->format("H:i")?>
+                </span>
+                <i class="fa-regular fa-eye"> {{$article->views}}</i>
+                <div class="clearfix"></div>
+                    <br/>
             </a>
-            <span class="label label-info rounded"><?=\App\Models\TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))?></span>
-            <i class="fa-regular fa-eye"></i> {{$article->views}}
             @component("components/keywords", ["keywords" => $article->keywords])
             @endcomponent
         </li>
