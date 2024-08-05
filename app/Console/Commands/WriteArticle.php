@@ -9,6 +9,7 @@ use App\Traits\CheckTitleExistsTrait;
 use App\Traits\GoogleIndexTrait;
 use App\Traits\IndexNowTrait;
 use App\Traits\PostToSocialMedia;
+use App\Traits\RedditPost;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
@@ -21,6 +22,7 @@ class WriteArticle extends Command
     use IndexNowTrait;
     use PostToSocialMedia;
     use CheckTitleExistsTrait;
+    use RedditPost;
 
     /**
      * The name and signature of the console command.
@@ -81,6 +83,8 @@ class WriteArticle extends Command
                     //We don't post on staging or local
                     return 0;
                 }
+
+                $this->postReddit($news_article);
 
                 $this->handleSocials($news_article);
 

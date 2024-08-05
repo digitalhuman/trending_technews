@@ -33,12 +33,23 @@ class TrendingNews extends Model
     ];
 
     protected $appends = [
-        "slug"
+        "slug",
+        "perm_url"
     ];
 
     public function getSlugAttribute():string
     {
         return $this->createSlug($this->title);
+    }
+
+    public function getPermUrlAttribute()
+    {
+        return route("show.nieuws.article", [
+                "year" => $this->published_at->format("Y"),
+                "month" => $this->published_at->format("m"),
+                "id" => $this->id,
+                "title" => rawurlencode(trim($this->slug))
+            ]);
     }
 
     /**

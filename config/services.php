@@ -56,6 +56,14 @@ return [
     ],
     "linkedin" => [
         "access_token" => env("LI_ACCESS_TOKEN", "")
+    ],
+    "reddit" => [
+        "base_url" => "https://www.reddit.com/api/v1",
+        "client_id" => "W_8W9LCTo70rcKCdI0rINA",
+        "client_secret" => "gaDJitvQbb7ZpVg3q8HttOFp6zvy4w",
+        "redirect_uri" => "https://staging.trendingtech.news/oauth2/reddit/callback",
+        "mod_hash" => "q8k0uvo5l245dcc36ee56a0db74d0a9c6d8dee6e991c450409",
+        "access_token" => "eyJhbGciOiJSUzI1NiIsImtpZCI6IlNIQTI1NjpzS3dsMnlsV0VtMjVmcXhwTU40cWY4MXE2OWFFdWFyMnpLMUdhVGxjdWNZIiwidHlwIjoiSldUIn0.eyJzdWIiOiJ1c2VyIiwiZXhwIjoxNzIyOTQ1MDI3LjIzOTUwMiwiaWF0IjoxNzIyODU4NjI3LjIzOTUwMiwianRpIjoiQnhCR3ItckRmbEdsbmVjQm5oWFZRS0MyQnQ5NWNBIiwiY2lkIjoiV184VzlMQ1RvNzByY0tDZEkwcklOQSIsImxpZCI6InQyXzE2MHozNWtveTIiLCJhaWQiOiJ0Ml8xNjB6MzVrb3kyIiwibGNhIjoxNzIyODU0NjE3NjU0LCJzY3AiOiJlSnlLVmlvdVRjck5MRkdLQlFRQUFQX19FNk1Ea1EiLCJyY2lkIjoiTF9ZelY2Q3JjbTQ3RDlFcEc0azloX1V1R1cxSkN2d1V2S2xodGhycUx6cyIsImZsbyI6OH0.dLEmsAU8rCQGpd_-nD5B75Cr-ybUHvKzwTXzagITN_y8UIsCuUNis30HT8WCpn9N9GCiRq4TZAgIi7-bRGhPRM7BSjRb25iRja3jLOaoxl14fejkiAtc79vN3xvR56XARVBs7EA3t4dXmjIrV0GSY6QoEEaGcOcVGKng1tfN49wT0HtLjL8vzRYExwDY6foHOQxj2NNEgAfwn2pohrKPROOeCCKbghgaIiPRBgMItPIeCXbNR2ifu7IDVq95838a4cIWy-A6SgNi3-ZQxrZzOk5Q2q7qjVSjMmQKZ_uAf2UB2We4RU4lPAVpH3RTDuwaqt2F3U2zthdWQXWKhcQgpA"
     ]
 
 ];

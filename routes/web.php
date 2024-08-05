@@ -47,6 +47,15 @@ Route::get("/oauth2/twitter", [
 Route::get("/oauth2/twitter/callback", [
     \App\Http\Controllers\TwitterController::class, "callback2"
 ]);
+Route::get("oauth2/reddit", [
+    \App\Http\Controllers\RedditController::class, "auth2"
+]);
+Route::get("oauth2/reddit/callback", [
+    \App\Http\Controllers\RedditController::class, "callback"
+]);
+Route::get("oauth2/reddit/test", [
+    \App\Http\Controllers\RedditController::class, "test"
+]);
 
 Route::get("/victor-dev/{iets?}", [\App\Http\Controllers\GeneralController::class, "victor"]);
 

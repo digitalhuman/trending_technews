@@ -12,7 +12,7 @@ use App\Traits\DetectHandleCVE;
 use App\Traits\GetOGImageTag;
 use App\Traits\GoogleIndexTrait;
 use App\Traits\PostToSocialMedia;
-use Illuminate\Support\Facades\Artisan;
+use App\Traits\RedditPost;
 use App\Traits\IndexNowTrait;
 use Illuminate\Support\Facades\Http;
 
@@ -26,6 +26,7 @@ class BaseRSSService implements RSSServiceInterface
     use DetectHandleCVE;
     use GetOGImageTag;
     use PostToSocialMedia;
+    use RedditPost;
 
     /**
      * Store feed results
@@ -136,6 +137,8 @@ class BaseRSSService implements RSSServiceInterface
             //Send to search engines
             $this->indexNow($articles[$lucky_lot]);
             $this->googleIndex($articles[$lucky_lot]);
+
+            $this->postReddit($articles[$lucky_lot]);
         }
     }
 
