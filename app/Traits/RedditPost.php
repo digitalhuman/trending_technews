@@ -28,7 +28,7 @@ trait RedditPost
         $article = [
             $nieuws->title,
             substr($nieuws->description, 0, 250)."....",
-            "Tags: ".join(", ", $nieuws->keywords),
+            "**Tags:** ".join(", ", $nieuws->keywords),
             "[Lees meer op Trending Tech Nieuws]({$nieuws->perm_url})"
         ];
 
