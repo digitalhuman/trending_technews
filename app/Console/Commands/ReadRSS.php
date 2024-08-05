@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Providers\RSSServiceProvider;
 use App\Services\ArsTechnicaService;
+use App\Services\BleepingComputerService;
 use App\Services\CSOOnlineService;
 use App\Services\DarkReadingService;
 use App\Services\GoogleTrendService;
@@ -110,6 +111,9 @@ class ReadRSS extends Command
                 break;
             case "theverge":
                 $service = new TheVerge();
+                break;
+            case "bleepingcomputer":
+                $service = new BleepingComputerService();
                 break;
         }
         $provider = new RSSServiceProvider($service);
