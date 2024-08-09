@@ -20,7 +20,11 @@ trait PostToSocialMedia
         //Facebook
         Artisan::call("post:facebook", ["article_id" => $article_id]);
         //Mastodon
-        Artisan::call("post:mastodon", ["article_id" => $article_id]);
+        Artisan::call("post:mastodon", [
+            "article_id" => $article_id,
+            "access_token" => "YlOym9SasX-GlUNDVnIUeD8FQcBJu3ifAwxXVIyk4Rk", //For Mastodon.social
+            "base_url" => "https://mastodon.social"
+        ]);
         //Mastodon Mastodon.cloud
         $mastodon_access_token = "7yV76WduUS59Xg1lKePC4y8yRZ6sPqP26Y91M9hqcRw"; //For Mastodon.cloud
         Artisan::call("post:mastodon", [

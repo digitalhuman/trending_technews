@@ -33,16 +33,6 @@ class PostMastodon extends Command
     public function __construct()
     {
         parent::__construct();
-
-        $this->access_token = $this->argument("access_token");
-        if(empty($this->access_token)){
-            $this->access_token = config("services.mastodon.access_token") ?? "";
-            \Log::info("No valid access_token for Mastodon found.");
-        }
-        $this->endpoint = $this->argument("base_url") ?? "";
-        if(empty($this->endpoint)){
-            $this->endpoint = config("services.mastodon.base_url") ?? "";
-        }
     }
 
     /**
@@ -52,9 +42,15 @@ class PostMastodon extends Command
      */
     public function handle()
     {
+        $this->access_token = $this->argument("access_token");
+        $this->endpoint = $this->argument("base_url") ?? "";
+        if(empty($this->endpoint)){
+            $this->endpoint = config("services.mastodon.base_url") ?? "";
+        }
+
         $id = (int)$this->argument("article_id");
         if(empty($this->access_token)){
-            $this->access_token = $this->argument("access_token");
+            $this->access_token = config("services.mastodon.access_token") ?? "";
             if(empty($this->access_token)){
                 \Log::info("Missing access token");
                 die();
