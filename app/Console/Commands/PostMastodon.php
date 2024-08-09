@@ -23,6 +23,7 @@ class PostMastodon extends Command
     protected $description = 'Post to Mastodon';
 
     protected string $access_token = "";
+    protected string $endpoint = "";
 
     /**
      * Create a new command instance.
@@ -33,9 +34,14 @@ class PostMastodon extends Command
     {
         parent::__construct();
 
-        $this->access_token = config("services.mastodon.access_token") ?? "";
+        $this->access_token = $this->argument("access_token");
         if(empty($this->access_token)){
+            $this->access_token = config("services.mastodon.access_token") ?? "";
             \Log::info("No valid access_token for Mastodon found.");
+        }
+        $this->endpoint = $this->argument("endpoint") ?? "";
+        if(empty($this->endpoint)){
+            $this->access_token = config("services.mastodon.endpoint") ?? "";
         }
     }
 
