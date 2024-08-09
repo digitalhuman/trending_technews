@@ -46,13 +46,13 @@ return [
         "redirect_uri" => "https://www.trendingtech.news/oauth2/twitter/callback",
         "access_token" => env('TWITTER_ACCESS_TOKEN')
     ],
-    "mastodon" => [
-        "base_url" => "https://mastodon.social",
-        "client_id" => "dsdaBkKZptDCS2r8xg3XYnlELUGC-abLZVmBJvtCg6M",
-        "client_secret" => "d9jeDNciNNoMP-7z37vTG46MCYaTXBsZ2BYTwhg2CxQ",
-        "toegangs_code" => "YlOym9SasX-GlUNDVnIUeD8FQcBJu3ifAwxXVIyk4Rk",
+    "infosec_exchange" => [
+        "base_url" => "https://infosec.exchange",
+        "client_id" => "D2vbCqyvcam1p-1jwdA96mefKt1Wu8iGpl4-Q2mnoxM",
+        "client_secret" => "diN1wzFb4xy8N6UmOMQjm6N1bu0W1OtHO5_Q9TvNaRU",
+        "toegangs_code" => "M_Kk9v6VV_2KiAVrCTwQkkMtn5YzuJV0V9AL0xDwhqw",
         "redirect_uri" => "https://staging.trendingtech.news/oauth2/mastodon/callback",
-        "access_token" => env("MASTODON_ACCESS_TOKEN", "YlOym9SasX-GlUNDVnIUeD8FQcBJu3ifAwxXVIyk4Rk")
+        "access_token" => env("MASTODON_ACCESS_TOKEN")
     ],
     "linkedin" => [
         "access_token" => env("LI_ACCESS_TOKEN", "")
