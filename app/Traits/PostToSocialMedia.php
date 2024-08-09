@@ -13,8 +13,6 @@ trait PostToSocialMedia
      */
     public function handleSocials(int $article_id = 0): void
     {
-        $mastodon_access_token = "7yV76WduUS59Xg1lKePC4y8yRZ6sPqP26Y91M9hqcRw"; //For Mastodon.cloud
-
         //Tweet
         Artisan::call("twitter:tweet_article", ["article_id" => $article_id]);
         //LinkedIN
@@ -23,7 +21,11 @@ trait PostToSocialMedia
         Artisan::call("post:facebook", ["article_id" => $article_id]);
         //Mastodon
         Artisan::call("post:mastodon", ["article_id" => $article_id]);
-        //Mastodon
+        //Mastodon Mastodon.cloud
+        $mastodon_access_token = "7yV76WduUS59Xg1lKePC4y8yRZ6sPqP26Y91M9hqcRw"; //For Mastodon.cloud
+        Artisan::call("post:mastodon", ["article_id" => $article_id, "access_token" => $mastodon_access_token]);
+        //Mastodon InfoSec.exchange
+        $mastodon_access_token = "mw7PR1qI-lMK3-QA8C6dqqaFJBDVl1uuWkJDXNuIrlM"; //For InfoSec.exchange
         Artisan::call("post:mastodon", ["article_id" => $article_id, "access_token" => $mastodon_access_token]);
     }
 }
