@@ -31,10 +31,12 @@ class MastodonController extends Controller
         */
 
         //Infosec.exchange.
+        /*
         $this->base_url = "https://infosec.exchange";
         $this->client_id = "D2vbCqyvcam1p-1jwdA96mefKt1Wu8iGpl4-Q2mnoxM";
         $this->client_secret = "diN1wzFb4xy8N6UmOMQjm6N1bu0W1OtHO5_Q9TvNaRU";
         $this->redirect_uri = "https://staging.trendingtech.news/oauth2/mastodon/callback";
+        */
     }
 
     /**

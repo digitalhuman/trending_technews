@@ -13,7 +13,7 @@ class PostMastodon extends Command
      *
      * @var string
      */
-    protected $signature = 'post:mastodon {article_id} {access_token?}';
+    protected $signature = 'post:mastodon {article_id} {access_token?} {base_url?}';
 
     /**
      * The console command description.
@@ -39,9 +39,9 @@ class PostMastodon extends Command
             $this->access_token = config("services.mastodon.access_token") ?? "";
             \Log::info("No valid access_token for Mastodon found.");
         }
-        $this->endpoint = $this->argument("endpoint") ?? "";
+        $this->endpoint = $this->argument("base_url") ?? "";
         if(empty($this->endpoint)){
-            $this->access_token = config("services.mastodon.endpoint") ?? "";
+            $this->endpoint = config("services.mastodon.base_url") ?? "";
         }
     }
 
@@ -93,7 +93,7 @@ class PostMastodon extends Command
                             "Content-Type" => "application/json",
                             "Idempotency-Key" => $article->signature
                         ])
-                        ->post("https://mastodon.social/api/v1/statuses", $params);
+                        ->post("{$this->endpoint}/api/v1/statuses", $params);
 
                     if(!$req->successful()) {
                         \Log::info($req->json());
