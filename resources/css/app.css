@@ -278,6 +278,7 @@ a.hashtag
     min-height: 24px;
     padding: 4px;
     text-transform: lowercase;
+    line-height: 24px;
 }
 
 header.page-header .h1

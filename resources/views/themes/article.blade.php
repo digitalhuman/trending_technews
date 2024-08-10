@@ -100,11 +100,9 @@
     </script>
 
     <!-- Styles -->
-    <link rel="stylesheet" href="<?=asset("css/app.min.css")?>" media="all" />
+    @component("components/link-stylesheet")
+    @endcomponent
     <style>
-        @import url("//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css");
-        @import url("//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/solid.min.css");
-
         pre.article_text
         {
             text-align: left !important;
