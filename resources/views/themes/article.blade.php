@@ -159,8 +159,14 @@
                 </div>
                 <hr />
                 <div class="row">
-                    @yield("images")
-                    Bronnen: @yield("sources")
+                    <div class="col-md-6 no-padding">
+                        @yield("images")
+                    </div>
+                    <div class="col-md-6 no-padding">
+                        <div class="col-xs-12">
+                            Bronnen: @yield("sources")
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="clearfix"></div>

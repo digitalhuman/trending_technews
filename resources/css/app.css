@@ -330,3 +330,6 @@ span.published-at
     color: black;
     float: left;
 }
+.no-padding {
+    padding: 0 !important;
+}
