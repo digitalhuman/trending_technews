@@ -85,7 +85,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     </header>
     <div class="media-body">
         <p>Actueel nieuws over informatietechnologie, hacking, vulnerabilities, games en cybercriminaliteit. Wij updaten onze site ieder uur met nieuwe berichten zodat jij altijd het laatste tech nieuws leest!</p>
-        <div class="row-fluid">
+        <div class="row">
             <div class="col-sm-6">
                 <h2 class="h2">Het laatste tech nieuws</h2>
                 @component("components/nieuws-article-list", ["articles" => $articles])

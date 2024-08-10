@@ -275,7 +275,7 @@ header.page-header
 a.hashtag
 {
     min-width: 24px;
-    min-height: 20px;
+    min-height: 24px;
     padding: 4px;
     text-transform: lowercase;
 }
@@ -327,4 +327,5 @@ span.published-at
     margin: 0px; padding: 0px;
     font-style: italic;
     color: black;
+    float: left;
 }

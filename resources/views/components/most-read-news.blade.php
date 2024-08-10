@@ -52,15 +52,15 @@ $articles = TrendingNews::whereRaw("YEAR(published_at)={$year} AND MONTH(publish
                         <img src="/logo.webp" alt="{{$article->title}}">
                     @endif
                     <h3 class="h3">{{$article->title}}</h3>
-                    <span class="label published-at">
+                </a>
+                <span class="label published-at">
                         <?php
-                            echo TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))." om ".$article->published_at->format("H:i");
+                        echo TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))." om ".$article->published_at->format("H:i");
                         ?>
                     </span>
-                    <i class="fa-regular fa-eye"> {{$article->views}}</i>
-                    <div class="clearfix"></div>
-                    <br/>
-                </a>
+                <i class="fa-regular fa-eye"> {{$article->views}}</i>
+                <div class="clearfix"></div>
+                <br/>
                 @component("components/keywords", ["keywords" => $article->keywords])
                 @endcomponent
             </li>
