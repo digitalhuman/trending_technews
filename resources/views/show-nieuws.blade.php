@@ -63,7 +63,14 @@ use Illuminate\Support\Facades\Auth;
     @if(count($news->img_urls) > 0)
         @foreach($news->img_urls as $url)
             <div class="col-sm-2 col-md-4">
-                <img style="width:100%;height:100%;" height="100%" width="100%" class="img-responsive img-rounded" alt="{{$url}}" src="{{$url}}" />
+                <img style="width:100%;height:100%;" height="100%" width="100%"
+                     class="img-responsive img-rounded"
+                     alt="Article image"
+                     title="{{$url}}"
+                     src="{{$url}}"
+                     loading="lazy"
+                     referrerpolicy="no-referrer" crossorigin="anonymous"
+                >
             </div>
         @endforeach
     @endif
