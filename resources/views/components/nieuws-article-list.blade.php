@@ -24,9 +24,9 @@ if (empty($articles)) {
             ?>
             <a class="text-dark" href="{{$url}}" title="{{$article->title}}">
                 @if(count($article->img_urls) > 0)
-                    <img src="{{$article->img_urls[0]}}" alt="Article image" loading="lazy" title="{{$article->title}}" width="80" referrerpolicy="no-referrer" crossorigin="anonymous">
+                    <img src="{{$article->img_urls[0]}}" alt="Article image" loading="lazy" title="{{$article->title}}" width="80" referrerpolicy="no-referrer">
                 @else
-                    <img src="/logo.webp" height="50" alt="Article image" loading="eager" title="{{$article->title}}" referrerpolicy="no-referrer" crossorigin="anonymous">
+                    <img src="/logo.webp" height="50" alt="Article image" loading="eager" title="{{$article->title}}" referrerpolicy="no-referrer">
                 @endif
                 <h3 class="h3">{{$article->title}}</h3>
             </a>

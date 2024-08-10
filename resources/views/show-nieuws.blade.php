@@ -69,7 +69,7 @@ use Illuminate\Support\Facades\Auth;
                      title="{{$url}}"
                      src="{{$url}}"
                      loading="lazy"
-                     referrerpolicy="no-referrer" crossorigin="anonymous"
+                     referrerpolicy="no-referrer"
                 >
             </div>
         @endforeach
