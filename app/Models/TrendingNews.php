@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use IntlDateFormatter;
 use Illuminate\Database\Eloquent\Builder;
 use App\Traits\CreateSlugTrait;
@@ -12,6 +13,7 @@ class TrendingNews extends Model
 {
     use HasFactory;
     use CreateSlugTrait;
+    use SoftDeletes;
 
     protected $fillable = [
         "title",
@@ -22,11 +24,13 @@ class TrendingNews extends Model
         "img_urls",
         "published_at",
         "signature",
-        "views"
+        "views",
+        "deleted_at"
     ];
 
     protected $casts = [
         "published_at" => "datetime",
+        "deleted_at" => "datetime",
         "keywords" => "array",
         "img_urls" => "array",
         "sources" => "array"

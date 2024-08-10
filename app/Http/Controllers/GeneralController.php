@@ -47,6 +47,7 @@ class GeneralController extends Controller
         $items = TrendingNews::orderBy("published_at", "DESC")
             ->get()
             ->take(35);
+
         return view("homepage")->with([
             "articles" => $items
         ]);

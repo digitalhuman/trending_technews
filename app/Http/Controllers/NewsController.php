@@ -123,6 +123,7 @@ class NewsController extends Controller
         }
 
         $news = TrendingNews::find($id);
+
         if(!empty($news)) {
             $news->increaseViews();
         }else{
@@ -143,5 +144,31 @@ class NewsController extends Controller
 
         return view("show-nieuws")
             ->with("news", $news);
+    }
+
+    /**
+     * Delete news article
+     * @param Request $request
+     * @param int $id
+     * @return void
+     */
+    public function delete(Request $request, int $id)
+    {
+        if(auth("web")->check()){
+            try
+            {
+                $news = TrendingNews::find($id);
+                if(!empty($news)) {
+                    $news->delete();
+                }
+            }catch (\Exception $err)
+            {
+                \Log::error($err->getTraceAsString());
+            }
+        }else{
+            die("Access denied.");
+        }
+
+        return redirect("/trending-news");
     }
 }

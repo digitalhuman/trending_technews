@@ -142,6 +142,7 @@
     <article class="row-fluid">
         <div class="media-body">
             <div class="container-fluid">
+                @yield("admin_actions", "")
                 <div class="row">
                     <pre class="article_text">
                         @yield("description")

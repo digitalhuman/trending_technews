@@ -14,7 +14,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get("/temp/{country}", [\App\Http\Controllers\WeatherController::class, "getTemp"]);
+Route::get("/login", [
+    \App\Http\Controllers\AuthController::class, "login"
+])->middleware("auth.basic");
 
+Route::group(["prefix" => "news", "middleware" => "auth.basic"], function(){
+    Route::get("delete/{id}", [\App\Http\Controllers\NewsController::class, "delete"])->name("news.delete");
+});
 
 Route::get("/", [\App\Http\Controllers\GeneralController::class, "homepage"]);
 

@@ -1,3 +1,6 @@
+<?php
+use Illuminate\Support\Facades\Auth;
+?>
 @extends("themes/article")
 <?php
     if(!is_array($news->keywords)) {
@@ -6,6 +9,14 @@
         $keywords = $news->keywords;
     }
 ?>
+@if(Auth::check())
+    @section("admin_actions")
+        <div class="row">
+            <a href="{{route("news.delete", $news->id)}}" class="btn btn-danger" data-name="{{Auth::user()->email}}">Delete</a>
+        </div>
+        <hr />
+    @endsection
+@endif
 @section("seo_title", substr($news->title,0,69))
 @section("seo_description", substr($news->description,0,159))
 @section("title", $news->title)
