@@ -27,7 +27,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                     <p><br></p>
                     <h2 class="h2">Nieuws artikelen bij #hashtag</h2>
                     <br/>
-                    <div style="display: flex">
+                    <div style="display: flex;">
                         <div style="align-content: center; justify-content: center; line-height: 2;">
                     @foreach(\App\Models\TrendingNews::popular()->select("keywords")->get()->take(15) as $article)
                         @component("components/keywords", ["keywords" => $article->keywords])
