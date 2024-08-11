@@ -47,6 +47,8 @@ class IndexNow extends Command
             ];
         }
 
+        \Log::info("IndexNow start");
+
         $post = [
             "host" => "www.trendingtech.news",
             "key" => "4c8bada9542e4b6da9150bf766634701",
