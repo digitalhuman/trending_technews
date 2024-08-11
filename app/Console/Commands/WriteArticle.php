@@ -89,7 +89,7 @@ class WriteArticle extends Command
                 $this->handleSocials($news_article);
 
                 //Send to search engines
-                $this->indexNow($news_article);
+                $this->indexNow([$news_article]);
                 $this->googleIndex($news_article);
             }
         }
