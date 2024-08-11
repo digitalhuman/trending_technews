@@ -12,7 +12,7 @@ class IndexNow extends Command
      *
      * @var string
      */
-    protected $signature = 'bing:indexnow {url}';
+    protected $signature = 'bing:indexnow {urls}';
 
     /**
      * The console command description.
@@ -38,20 +38,32 @@ class IndexNow extends Command
      */
     public function handle()
     {
-        $url = $this->argument("url");
+        $urls = $this->argument("urls");
+        if(str_contains($urls, ",")){
+            $urls = explode(",", $urls);
+        }else{
+            $urls = [
+                $urls
+            ];
+        }
+
+        \Log::info($urls);
 
         $post = [
             "host" => "www.trendingtech.news",
             "key" => "4c8bada9542e4b6da9150bf766634701",
             "keyLocation" => "https://www.trendingtech.news/4c8bada9542e4b6da9150bf766634701.txt",
-            "urlList" => [
-                $url
-            ]
+            "urlList" => $urls
         ];
         $response = Http::withHeaders([
                 "Content-Type" => "application/json"
             ])
             ->post("https://api.indexnow.org/IndexNow", $post);
+
+        if(!$response->successful()){
+            \Log::error("Can't index urls with IndexNow.");
+            \Log::error($response->status());
+        }
 
         return 0;
     }

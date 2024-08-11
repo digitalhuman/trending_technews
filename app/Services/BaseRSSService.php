@@ -135,7 +135,7 @@ class BaseRSSService implements RSSServiceInterface
             $this->handleSocials($articles[$lucky_lot]);
 
             //Send to search engines
-            $this->indexNow($articles[$lucky_lot]);
+            $this->indexNow($articles);
             $this->googleIndex($articles[$lucky_lot]);
 
             $this->postReddit($articles[$lucky_lot]);

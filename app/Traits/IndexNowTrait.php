@@ -9,21 +9,25 @@ trait IndexNowTrait
 {
     /**
      * Index now
-     * @param int $article_id
+     * @param array $articles
      * @return void
      */
-    public function indexNow(int $article_id = 0)
+    public function indexNow(array $articles = [])
     {
-        $article = TrendingNews::find($article_id);
+        $urls = [];
+        $articles = TrendingNews::whereIn("id", $articles)->get();
         try
         {
-            $url = route("show.nieuws.article", [
-                "year" => $article->published_at->format("Y"),
-                "month" => $article->published_at->format("m"),
-                "id" => $article->id,
-                "title" => rawurlencode(trim($article->slug))
-            ]);
-            Artisan::call("bing:indexnow", ["url" => $url]);
+            foreach($articles as $article) {
+                $urls[] = route("show.nieuws.article", [
+                    "year" => $article->published_at->format("Y"),
+                    "month" => $article->published_at->format("m"),
+                    "id" => $article->id,
+                    "title" => rawurlencode(trim($article->slug))
+                ]);
+            }
+
+            Artisan::call("bing:indexnow", ["urls" => join(",", $urls)]);
 
         }catch(\Exception $err)
         {
