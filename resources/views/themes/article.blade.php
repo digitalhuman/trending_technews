@@ -111,7 +111,7 @@
             margin: 0 !important;
             padding: 0 !important;
             font-family: inherit !important;
-            font-size: inherit !important;
+            font-size: 1.2em !important;
             font-weight: inherit !important;
             white-space: pre-line !important;
             word-break: auto-phrase !important;
