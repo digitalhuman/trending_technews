@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Auth;
 @section("description", $news->description)
 @section("pubDate", $news->published_at->format(\DateTime::W3C))
 @section("updated_at", $news->updated_at->format(\DateTime::W3C))
-@section("publish_datetime", $news->updated_at->format("d, M Y")." om ".$news->updated_at->format("H:i"))
+@section("publish_datetime", $news->published_at->format("d, M Y")." om ".$news->published_at->format("H:i"))
 @section("link", $news->link)
 @section("permaurl", $news->url)
 @section("views", $news->views)
@@ -76,19 +76,6 @@ use Illuminate\Support\Facades\Auth;
     @endif
 @endsection
 @section("keywords")
-    @if(count($keywords) > 0)
-    <ul class="keywords">
-        @foreach($keywords as $keyword)
-            <li>
-                <span class="badge badge-pill">
-                    <a class="text-white"
-                       href="{{route("nieuws-overzicht-by-tag", ["tag" => $keyword])}}"
-                       title="Hashtag {{$keyword}}">
-                        {{$keyword}}
-                    </a>
-                </span>
-            </li>
-        @endforeach
-    </ul>
-    @endif
+    @component("components/article-keywords", ["keywords" => $keywords])
+    @endcomponent
 @endsection

@@ -227,6 +227,10 @@ ul.block > li
 {
     margin-top: 2px !important;
 }
+.mt5
+{
+    margin-top: 5px !important;
+}
 .p5
 {
     padding: 5px !important;
@@ -332,4 +336,11 @@ span.published-at
 }
 .no-padding {
     padding: 0 !important;
+}
+
+.front-page-article
+{
+    background-color: aliceblue;
+    border-radius: 15px;
+    padding: 0 15px;
 }
