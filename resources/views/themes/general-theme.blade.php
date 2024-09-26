@@ -44,6 +44,13 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
     <meta name="twitter:description" content="Het laatste trending tech nieuws. Breaking tech nieuws. Het meest actuele tech nieuws vind je hier. Meest gelezen tech nieuws van Nederland.">
     <meta name="twitter:image" content="@yield("seo_image")">
 
+    <!-- Google tag (gtag.js) event -->
+    <script>
+        gtag('event', 'ads_conversion_Contact_1', {
+            // <event_parameters>
+        });
+    </script>
+
     <script type="application/ld+json">
         {
           "@context": "https://schema.org",

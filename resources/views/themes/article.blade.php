@@ -52,6 +52,13 @@
     <meta name="twitter:title" content="Trending tech nieuws | Actueel tech nieuws, trending, breaking">
     <meta name="twitter:description" content="Het laatste trending tech nieuws. Breaking tech nieuws. Het meest actuele tech nieuws vind je hier. Meest gelezen tech nieuws.">
 
+    <!-- Google tag (gtag.js) event -->
+    <script>
+        gtag('event', 'ads_conversion_Contact_1', {
+            // <event_parameters>
+        });
+    </script>
+
     <!-- Bestaande head-elementen -->
     <script type="application/ld+json">
         {
