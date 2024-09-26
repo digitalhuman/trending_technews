@@ -10,10 +10,26 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
             <h3 class="h1">Het laatste trending tech nieuws</h3>
             Laatst bijgewerkt: <time datetime="{{$pubDate}}">{{$pubDate}}</time>
         </header>
+        <?php
+        $last_article = $articles->first();
+        if(count($last_article->img_urls) > 0){
+            $img_url = $last_article->img_urls[0];
+        }else{
+            $img_url = "";
+        }
+        ?>
+        <style>
+            .front-page-article {
+                background-image: url('<?php echo $img_url; ?>');
+                background-size: cover; /* Zorgt ervoor dat de afbeelding de hele achtergrond vult */
+                background-position: center; /* Plaatst de afbeelding in het midden */
+                background-repeat: no-repeat; /* Voorkomt dat de afbeelding herhaalt */
+                height: 50vh; /* Instellen van de hoogte op 100% van het zichtbare venster */
+                width: 100%; /* Zorgt dat de sectie de volledige breedte van de pagina inneemt */
+                position: relative; /* Houdt de inhoud binnen de sectie correct gepositioneerd */
+            }
+        </style>
         <section class="row-fluid front-page-article">
-            <?php
-            $last_article = $articles->first();
-            ?>
             <h1 class="h2">{{$last_article->title}}</h1>
             <div class="row">
                 <div class="col-xs-6">
@@ -22,7 +38,6 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                 </div>
                 <div class="col-xs-6">
                     @if(count($last_article->img_urls) > 0)
-                        <img src="{{$last_article->img_urls[0]}}" alt="Article image" loading="lazy" title="{{$last_article->title}}" height="100" referrerpolicy="no-referrer">
                     @else
                         <img src="/logo.webp" height="100" alt="Article image" loading="eager" title="{{$last_article->title}}" referrerpolicy="no-referrer">
                     @endif
@@ -32,8 +47,8 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                     </p>
                 </div>
             </div>
-            <div class="row-fluid text-center">
-                <div class="col-xs-12 col-md-4 col-md-offset-4">
+            <div class="row">
+                <div class="col-xs-12">
                     <?php
                     $url = route("show.nieuws.article", [
                         "id" => $last_article->id,
@@ -42,7 +57,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                         "month" => $last_article->published_at->format("m"),
                     ]);
                     ?>
-                    <a class="btn text-dark" style="font-weight: 800;" href="{{$url}}" title="{{$last_article->title}}">Lees meer</a>
+                    <a class="btn text-dark" style="font-weight: 800; border: solid 1px lightblue; text-decoration: underline;" href="{{$url}}" title="{{$last_article->title}}">Lees meer</a>
                 </div>
                 <div class="clearfix"></div>
             </div>
