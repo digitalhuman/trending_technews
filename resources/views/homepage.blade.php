@@ -60,7 +60,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                         "month" => $last_article->published_at->format("m"),
                     ]);
                     ?>
-                    <a class="btn text-dark" style="font-weight: 800; border: solid 1px lightblue; background-color: lightblue; text-decoration: underline;" href="{{$url}}" title="{{$last_article->title}}">Lees meer</a>
+                    <a class="btn text-white" style="font-weight: 800; border: solid 1px white; background-color: #145971; text-decoration: underline;" href="{{$url}}" title="{{$last_article->title}}">Lees meer</a>
                 </div>
                 <div class="clearfix"></div>
             </div>
