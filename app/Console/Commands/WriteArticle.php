@@ -112,7 +112,7 @@ class WriteArticle extends Command
 
         //Images
         $attachments = [];
-        if(is_array($article["attachments"]) && count($article["attachments"]) > 0) {
+        if(isset($article["attachments"]) && is_array($article["attachments"]) && count($article["attachments"]) > 0) {
             foreach ($article["attachments"] as $image) {
                 try
                 {
