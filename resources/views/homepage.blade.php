@@ -27,6 +27,8 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                 height: 50vh; /* Instellen van de hoogte op 100% van het zichtbare venster */
                 width: 100%; /* Zorgt dat de sectie de volledige breedte van de pagina inneemt */
                 position: relative; /* Houdt de inhoud binnen de sectie correct gepositioneerd */
+                padding: 0 5px 5px 5px;
+                color: '<?php echo (empty($img_url) ? "" : "white");?>;'
             }
         </style>
         <section class="row-fluid front-page-article">
