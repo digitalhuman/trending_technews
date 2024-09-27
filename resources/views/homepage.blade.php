@@ -27,12 +27,22 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                 height: 50vh; /* Instellen van de hoogte op 100% van het zichtbare venster */
                 width: 100%; /* Zorgt dat de sectie de volledige breedte van de pagina inneemt */
                 position: relative; /* Houdt de inhoud binnen de sectie correct gepositioneerd */
-                padding: 2px 5px 5px 5px;
+                padding: 0px 5px 5px 5px;
                 color: <?php echo (empty($img_url) ? "" : "#fff");?>;
+            }
+            .article-h2 {
+                background-color: aliceblue;
+                opacity: 90%;
+                padding: 5px;
+                border: solid 1px #145971;
+                border-radius: 4px;
+                color: black;
+                position: relative;
+                bottom: 0px;
             }
         </style>
         <section class="row-fluid front-page-article">
-            <h1 class="h2">{{$last_article->title}}</h1>
+            <h1 class="h2 article-h2">{{$last_article->title}}</h1>
             <div class="row">
                 <div class="col-xs-6">
                     @component("components/article-keywords", ["keywords" => $last_article->keywords])
@@ -60,7 +70,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                         "month" => $last_article->published_at->format("m"),
                     ]);
                     ?>
-                    <a class="btn text-white" style="font-weight: 800; border: solid 1px white; background-color: #145971; text-decoration: underline;" href="{{$url}}" title="{{$last_article->title}}">Lees meer</a>
+                    <a class="btn text-white" style="font-weight: 800; background-color: #145971; text-decoration: underline;" href="{{$url}}" title="{{$last_article->title}}">Lees meer</a>
                 </div>
                 <div class="clearfix"></div>
             </div>
