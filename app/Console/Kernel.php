@@ -86,6 +86,10 @@ class Kernel extends ConsoleKernel
         $schedule->command("weather:create_article")
             ->dailyAt("06:00")
             ->withoutOverlapping();
+
+        $schedule->command("article:process_related 40")
+            ->withoutOverlapping()
+            ->everyThreeHours();
     }
 
     /**

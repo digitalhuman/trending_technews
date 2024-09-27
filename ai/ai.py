@@ -2,6 +2,15 @@ import os
 import mysql.connector
 import argparse
 from openai import OpenAI
+from dotenv import load_dotenv
+
+# Laad de variabelen uit het .env-bestand
+load_dotenv()
+
+# Verkrijg de database-informatie uit de omgevingsvariabelen
+dbuser = os.getenv('DB_USERNAME')
+dbpassword = os.getenv('DB_PASSWORD')
+dbdatabase = os.getenv('DB_DATABASE')
 
 os.environ["OPENAI_API_KEY"] = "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"
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
@@ -17,9 +26,9 @@ topic = args.topic
 # Verbind met de MySQL-database
 connection = mysql.connector.connect(
     host="127.0.0.1",
-    user="technews",
-    password="@ZxG46klm234!",
-    database="technews_staging",
+    user=dbuser,
+    password=dbpassword,
+    database=dbdatabase,
     charset='utf8mb4',
     collation='utf8mb4_unicode_ci'
 )

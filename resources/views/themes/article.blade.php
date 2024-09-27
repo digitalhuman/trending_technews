@@ -159,6 +159,7 @@
             <div class="clearfix"></div>
         </div>
         <hr />
+        @yield("related_news")
         <footer>
             <div class="row">
                 <div class="col-sm-6">

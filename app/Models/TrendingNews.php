@@ -126,6 +126,11 @@ class TrendingNews extends Model
         }
     }
 
+    public function related_articles()
+    {
+        return $this->hasOne(RelatedArticles::class, "id", "id");
+    }
+
     /**
      * Increase view counter
      * @return void

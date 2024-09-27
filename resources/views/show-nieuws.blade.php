@@ -27,6 +27,15 @@ use Illuminate\Support\Facades\Auth;
 @section("link", $news->link)
 @section("permaurl", $news->url)
 @section("views", $news->views)
+@section("related_news")
+    @if(is_array($news->related_articles?->related_articles) && count($news->related_articles?->related_articles) > 0)
+        <div class="row-fluid">
+            <h2>Gerelateerd nieuws</h2>
+            @component("components/nieuws-article-list", ["articles" => \App\Models\TrendingNews::whereIn("id", $news->related_articles?->related_articles)->get()])
+            @endcomponent
+        </div>
+    @endif
+@endsection
 @section("sources")
     @if(!is_array($news->sources))
         @php($news->sources = explode(",", str_replace(["]", "[", '"'], "", $news->sources)))
