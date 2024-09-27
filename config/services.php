@@ -70,6 +70,14 @@ return [
         "redirect_uri" => "https://staging.trendingtech.news/oauth2/mastodon/callback",
         "access_token" => env("NEWSMAST_ACCESS_TOKEN", "DfQ5ZTa2xV9XwzW5fi8z7HTmhWyIElaqPNTT9XsFmJ4")
     ],
+    "mastodon_nl" => [
+        "base_url" => "https://mastodon.nl",
+        "client_id" => "mA7etVn-pDvYjHyQCdoESdnBcZHn8anEJehpp_-COfE",
+        "client_secret" => "u4tKS8yLxkn5EeAkYK0Wg9Kf37yzPBIfDdRH4He3_mM",
+        "toegangs_code" => "HAJddPo8ZsRpOoo8m_C_bdCh4_LMB3ETsukGB868Uqw",
+        "redirect_uri" => "https://staging.trendingtech.news/oauth2/mastodon/callback",
+        "access_token" => env("MASTODONNL_ACCESS_TOKEN", "HAJddPo8ZsRpOoo8m_C_bdCh4_LMB3ETsukGB868Uqw")
+    ],
     "linkedin" => [
         "access_token" => env("LI_ACCESS_TOKEN", "")
     ],

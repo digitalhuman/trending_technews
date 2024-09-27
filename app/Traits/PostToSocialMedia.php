@@ -45,5 +45,11 @@ trait PostToSocialMedia
             "access_token" => $newsmast_access_token,
             "base_url" => "https://newsmast.social"
         ]);
+        $mastodonnl_access_token = "HAJddPo8ZsRpOoo8m_C_bdCh4_LMB3ETsukGB868Uqw"; //mastodon.nl
+        Artisan::call("post:mastodon", [
+            "article_id" => $article_id,
+            "access_token" => $mastodonnl_access_token,
+            "base_url" => "https://mastodon.nl"
+        ]);
     }
 }

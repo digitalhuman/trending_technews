@@ -15,10 +15,10 @@ class MastodonController extends Controller
 
     public function __construct()
     {
-        $this->base_url = config("services.newsmast.base_url") ?? "";
-        $this->client_id = config("services.newsmast.client_id") ?? "";
-        $this->client_secret = config("services.newsmast.client_secret") ?? "";
-        $this->redirect_uri = config("services.newsmast.redirect_uri") ?? "";
+        $this->base_url = config("services.mastodon_nl.base_url") ?? "";
+        $this->client_id = config("services.mastodon_nl.client_id") ?? "";
+        $this->client_secret = config("services.mastodon_nl.client_secret") ?? "";
+        $this->redirect_uri = config("services.mastodon_nl.redirect_uri") ?? "";
         if(app()->environment("production")){
             $this->redirect_uri = str_replace("staging", "www", $this->redirect_uri);
         }
