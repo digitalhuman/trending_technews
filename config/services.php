@@ -62,6 +62,14 @@ return [
         "redirect_uri" => "https://staging.trendingtech.news/oauth2/mastodon/callback",
         "access_token" => env("MASTODON_ACCESS_TOKEN")
     ],
+    "newsmast" => [
+        "base_url" => "https://newsmast.social",
+        "client_id" => "5sArojRu5wVMgWyr06ysuG_kaOnVRZ4iRqugleqmUYM",
+        "client_secret" => "rxig5pSwYVvza5lkFvjG9wjKKYDeFrwZYgSpJVxxTbg",
+        "toegangs_code" => "DfQ5ZTa2xV9XwzW5fi8z7HTmhWyIElaqPNTT9XsFmJ4",
+        "redirect_uri" => "https://staging.trendingtech.news/oauth2/mastodon/callback",
+        "access_token" => env("NEWSMAST_ACCESS_TOKEN", "DfQ5ZTa2xV9XwzW5fi8z7HTmhWyIElaqPNTT9XsFmJ4")
+    ],
     "linkedin" => [
         "access_token" => env("LI_ACCESS_TOKEN", "")
     ],

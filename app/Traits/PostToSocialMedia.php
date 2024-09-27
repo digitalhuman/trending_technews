@@ -39,5 +39,11 @@ trait PostToSocialMedia
             "access_token" => $mastodon_access_token,
             "base_url" => "https://infosec.exchange"
         ]);
+        $newsmast_access_token = "A3_Y41rB964Lou5K41E3jr-Dpsozesa37DjKJz6122A"; //Newsmast.social
+        Artisan::call("post:mastodon", [
+            "article_id" => $article_id,
+            "access_token" => $newsmast_access_token,
+            "base_url" => "https://newsmast.social"
+        ]);
     }
 }
