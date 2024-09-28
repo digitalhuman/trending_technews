@@ -41,7 +41,7 @@ class ContentAPI extends Command
         $submit_urls = [];
         $articles = TrendingNews::orderBy("created_at", "DESC")
                 ->orderBy("views", "DESC")
-            ->take(5);
+                ->take(5);
         foreach ($articles as $article) {
             //Creer jaar/maand land url
             $submit_urls[] = route("show.nieuws.article", [
