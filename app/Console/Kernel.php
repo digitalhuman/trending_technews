@@ -90,6 +90,10 @@ class Kernel extends ConsoleKernel
         $schedule->command("article:process_related 40")
             ->withoutOverlapping()
             ->everyThreeHours();
+
+        $schedule->command("bing:content_submit")
+            ->dailyAt("18:00")
+            ->withoutOverlapping();
     }
 
     /**
