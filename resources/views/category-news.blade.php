@@ -14,11 +14,12 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
             Laatst bijgewerkt: <time datetime="{{$pubDate}}">{{$pubDate}}</time>
         </header>
         <?php
+        $img_url = "";
         $last_article = $articles->first();
-        if(count($last_article->img_urls) > 0){
-            $img_url = $last_article->img_urls[0];
-        }else{
-            $img_url = "";
+        if(!empty($last_article)) {
+            if (count($last_article->img_urls) > 0) {
+                $img_url = $last_article->img_urls[0];
+            }
         }
         ?>
         <style>
