@@ -344,3 +344,7 @@ span.published-at
     border-radius: 15px;
     padding: 0 15px;
 }
+label .label
+{
+    font-size: 12px !important;
+}
