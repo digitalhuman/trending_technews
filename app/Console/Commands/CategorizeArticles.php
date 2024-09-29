@@ -104,7 +104,6 @@ class CategorizeArticles extends Command
                 }
             }else{
                 \Log::error("Can't find category: {$str_category}");
-                die();
             }
         }
 
