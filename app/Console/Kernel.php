@@ -91,6 +91,10 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
             ->everyThreeHours();
 
+        $schedule->command("article:categorize 100")
+            ->hourly()
+            ->withoutOverlapping();
+
         $schedule->command("bing:content_submit")
             ->dailyAt("18:00")
             ->withoutOverlapping();
