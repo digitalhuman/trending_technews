@@ -15,7 +15,7 @@ class CategorizeArticles extends Command
      *
      * @var string
      */
-    protected $signature = 'article:categorize {max}';
+    protected $signature = 'article:categorize {max} {?start}';
 
     /**
      * The console command description.
@@ -33,6 +33,7 @@ class CategorizeArticles extends Command
     {
         \Log::info("Categorizing articles start");
         $exec_path = realpath(app_path() . "/../") . "/ai";
+        $start = (int)$this->argument("start") ?? 0;
 
         //Save money
         if (!file_exists("{$exec_path}/result.json")) {
@@ -42,7 +43,7 @@ class CategorizeArticles extends Command
             //CD into the AI folder
             chdir($exec_path);
 
-            $command = sprintf("/bin/bash categorize-articles.sh %s 2&>1", $max);
+            $command = sprintf("/bin/bash categorize-articles.sh %s %s 2&>1", $max, $start);
 
             //Execute command
             exec($command, $output, $retval);

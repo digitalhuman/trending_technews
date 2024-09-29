@@ -17,8 +17,10 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 parser = argparse.ArgumentParser(description="Maximaal aantal")
 parser.add_argument('max', type=int, help='Het maximum aantal records')
+parser.add_argument('start', type=int, help='Het startpunt')
 args = parser.parse_args()
 max = int(args.max)
+start = int(args.start)
 
 # Verbind met de MySQL-database
 connection = mysql.connector.connect(
@@ -38,9 +40,9 @@ WHERE
 YEAR(created_at) = YEAR(CURDATE()) AND
 MONTH(created_at) = MONTH(CURDATE())
 ORDER BY id DESC
-LIMIT %s
+LIMIT %s OFFSET %s
 """
-cursor.execute(query, (max,))
+cursor.execute(query, (max,start,))
 existing_articles = cursor.fetchall()
 
 # Sluit de verbinding
@@ -53,7 +55,7 @@ articles_summary = "\n".join([f"ID: {article[0]}, Titel: {article[1]}, KeyWords:
 # Maak een prompt met de samenvatting van bestaande artikelen en het nieuwe onderwerp
 prompt = (
     f"Eerdere artiekelen: {articles_summary}\n\n"
-    f"We hebben 6 categorieen, te weten: Mobiel, Technologie, Games, Cybersecurity, Innovatie.\n"
+    f"We hebben maximaal 6 categorieen. Dit zijn: Mobiel, Technologie, Games, Cybersecurity, Innovatie.\n"
     f"Categoriseer de artiekelen aan de hand van de titel. Verifieer daarna je besluit aan de hand van de keywords. 1 artiekel kan maximaal bij 1 categorie horen.\n"
     f"Geef de resultaten terug in een JSON format. Begin met de categorie en daarna de id's van de artiekelen die bij deze categorie horen.\n"
 )
