@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get("/temp/{country}", [\App\Http\Controllers\WeatherController::class, "getTemp"]);
 Route::get("/login", [
     \App\Http\Controllers\AuthController::class, "login"
 ])->middleware("auth.basic");
@@ -26,6 +25,14 @@ Route::get("/", [\App\Http\Controllers\GeneralController::class, "homepage"]);
 
 Route::get("/facebook/delete", [\App\Http\Controllers\FacebookController::class, "delete"]);
 Route::get("/facebook", [\App\Http\Controllers\FacebookController::class, "index"]);
+
+Route::get("oauth2/inoreader/callback", [
+    \App\Http\Controllers\InoReaderController::class, "callback"
+]);
+
+Route::get("oauth2/inoreader", [
+    \App\Http\Controllers\InoReaderController::class, "auth2"
+]);
 
 Route::get("/oauth2/facebook", [
     \App\Http\Controllers\FacebookController::class, "auth2"
@@ -73,10 +80,13 @@ Route::get("/about", [\App\Http\Controllers\GeneralController::class, "aboutUs"]
 Route::get("/contact", [\App\Http\Controllers\GeneralController::class, "getContact"]);
 Route::post("/contact", [\App\Http\Controllers\GeneralController::class, "postContact"])->name("post-contact-form");
 
+Route::get("/{category}/nieuws", [
+    \App\Http\Controllers\NewsController::class, "byCategory"
+])->name("nieuws-overzicht-by-category");
+
 Route::get("/tag/{tag}", [
     \App\Http\Controllers\NewsController::class, "byTag"
 ])->name("nieuws-overzicht-by-tag");
-
 
 Route::get("/overzicht/{maand?}/{jaar?}", [
     \App\Http\Controllers\NewsController::class, "all"

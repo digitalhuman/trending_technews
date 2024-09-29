@@ -20,7 +20,40 @@
         <!-- Collect the nav links, forms, and other content for toggling -->
         <div class="collapse navbar-collapse" id="tm-navbar-collapse">
             <ul class="nav navbar-nav">
-                <li class="active"><a href="/trending-news" style="color: black;">Actueel nieuws <span class="sr-only">(current)</span></a></li>
+                <?php
+                $path = request()->path();
+                if (stristr($path, "cybersecurity/nieuws")) {
+                    $cybersecurity = "active";
+                }
+                if (stristr($path, "mobiel/nieuws")) {
+                    $mobiel = "active";
+                }
+                if (stristr($path, "technologie/nieuws")) {
+                    $technologie = "active";
+                }
+                if (stristr($path, "innovatie/nieuws")) {
+                    $innovatie = "active";
+                }
+                if (stristr($path, "games/nieuws")) {
+                    $games = "active";
+                }
+                ?>
+                <li class="{{$cybersecurity ?? ""}}">
+                    <a href="/cybersecurity/nieuws">Cybersecurity nieuws</a>
+                </li>
+                <li class="{{$mobiel ?? ""}}">
+                    <a href="/mobiel/nieuws">Mobiel nieuws</a>
+                </li>
+                <li class="{{$technologie ?? ""}}">
+                    <a href="/technologie/nieuws">Technologisch nieuws</a>
+                </li>
+                <li class="{{$innovatie ?? ""}}">
+                    <a href="/innovatie/nieuws">Innovatie nieuws</a>
+                </li>
+                <li class="{{$games ?? ""}}">
+                    <a href="/games/nieuws">Game nieuws</a>
+                </li>
+                <li><a href="/trending-news" style="color: black;">Actueel nieuws <span class="sr-only">(current)</span></a></li>
             </ul>
             <ul class="nav navbar-nav navbar-right">
                 <li><a href="/privacy">Privacy</a></li>

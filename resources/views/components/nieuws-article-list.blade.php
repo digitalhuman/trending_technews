@@ -30,6 +30,9 @@ if (empty($articles)) {
                 @endif
                 <h3 class="h3">{{$article->title}}</h3>
             </a>
+            <?php if(isset($peek) && $peek === true): ?>
+            <p><?=substr($article->description,0, 255)?>...<a href="{{$url}}">lees meer</a></p>
+            <?php endif; ?>
             <span class="label published-at">
                     <?=\App\Models\TrendingNews::formatDate($article->published_at->format("Y-m-d H:i:s"))." om ".$article->published_at->format("H:i")?>
                 </span>

@@ -75,6 +75,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                 <div class="clearfix"></div>
             </div>
         </section>
+        <div class="clearfix"></div>
         <hr />
         <div class="bg-light">
             <h2>Swipe door het actuele nieuws</h2>

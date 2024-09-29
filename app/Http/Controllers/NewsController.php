@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\TrendingNews;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
@@ -10,6 +11,29 @@ use Illuminate\Http\Request;
 
 class NewsController extends Controller
 {
+    /**
+     * Nieuws by category
+     * @param Request $request
+     * @param string $category
+     * @return void
+     */
+    public function byCategory(Request $request, string $category)
+    {
+        if(empty($category)){
+            abort(404);
+        }
+
+        $category = urldecode($category);
+        $category = filter_var($category, FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_SANITIZE_ENCODED);
+        $category = html_entity_decode($category);
+        $category = Category::where("category", "LIKE", $category)->first();
+        if(!empty($category)){
+            return view("category-news")
+                ->with("category", $category->category)
+                ->with("articles", $category->articles);
+        }
+    }
+
     /**
      * @param Request $request
      * @param string $tag
