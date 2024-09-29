@@ -15,7 +15,7 @@ class CategorizeArticles extends Command
      *
      * @var string
      */
-    protected $signature = 'article:categorize {max} {?start}';
+    protected $signature = 'article:categorize {max} {start?}';
 
     /**
      * The console command description.

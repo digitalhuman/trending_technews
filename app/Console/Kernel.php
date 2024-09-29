@@ -91,7 +91,7 @@ class Kernel extends ConsoleKernel
             ->withoutOverlapping()
             ->everyThreeHours();
 
-        $schedule->command("article:categorize 100")
+        $schedule->command("article:categorize 100 0")
             ->hourly()
             ->withoutOverlapping();
 
