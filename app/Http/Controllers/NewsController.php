@@ -27,10 +27,12 @@ class NewsController extends Controller
         $category = filter_var($category, FILTER_SANITIZE_FULL_SPECIAL_CHARS|FILTER_SANITIZE_ENCODED);
         $category = html_entity_decode($category);
         $category = Category::where("category", "LIKE", $category)->first();
-        if(!empty($category)){
+        if(!empty($category) && $category->articles->count() > 0){
             return view("category-news")
                 ->with("category", $category->category)
                 ->with("articles", $category->articles);
+        }else{
+            return "Geen nieuws gevonden in {$category}";
         }
     }
 
