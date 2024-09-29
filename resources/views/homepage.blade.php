@@ -1,4 +1,7 @@
 <?php
+use Jenssegers\Agent\Agent;
+$agent = new Agent();
+
 $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))->format("Y-m-d H:i:s");
 ?>
 @extends("themes/general-theme")
@@ -78,10 +81,17 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
         <div class="clearfix"></div>
         <hr />
         <div class="bg-light">
-            <h2>Swipe door het actuele nieuws</h2>
-            @component("components/horizontal-news-scroller", ["items" => $articles->take(35)])
-            @endcomponent()
-            <hr />
+
+            @if($agent->isMobile())
+                <h2 class="h2">Swipe door het actuele nieuws</h2>
+                @component("components/horizontal-news-scroller", ["items" => $articles->take(35)])
+                @endcomponent()
+            @else
+                <h2>Meer actueel nieuws</h2>
+                @component("components/nieuws-article-list", ["articles" => $articles->take(45), "peek" => true])
+                @endcomponent
+            @endif
+
             <div class="row">
                 <div class="col-sm-6">
                     @component("components/most-read-news")
