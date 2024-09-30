@@ -20,27 +20,27 @@ class Kernel extends ConsoleKernel
 
         $schedule->command("rss:read securitymag")
             ->withoutOverlapping()
-            ->hourly();
+            ->hourlyAt(05);
 
         $schedule->command("rss:read krebsonsec")
             ->withoutOverlapping()
-            ->hourly();
+            ->hourlyAt(15);
 
         $schedule->command("rss:read thehackernews")
             ->withoutOverlapping()
-            ->hourly();
+            ->hourlyAt(25);
 
         $schedule->command("rss:read tomshardware")
             ->withoutOverlapping()
-            ->hourly();
+            ->hourlyAt(35);
 
         $schedule->command("rss:read arstechnica")
             ->withoutOverlapping()
-            ->hourly();
+            ->hourlyAt(45);
 
         $schedule->command("rss:read techradar")
             ->withoutOverlapping()
-            ->hourly();
+            ->hourlyAt(55);
 
         $schedule->command("rss:read trendingtechnews")
             ->withoutOverlapping()
@@ -92,7 +92,7 @@ class Kernel extends ConsoleKernel
             ->everyThreeHours();
 
         $schedule->command("article:categorize 80 0")
-            ->hourly()
+            ->hourlyAt(55)
             ->withoutOverlapping();
 
         $schedule->command("bing:content_submit")
