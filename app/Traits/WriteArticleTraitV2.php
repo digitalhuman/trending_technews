@@ -26,8 +26,11 @@ trait WriteArticleTraitV2
         //Move into the folder
         chdir($exec_path);
 
+        //Schrijf de bron versie naar een file
+        file_put_contents("./source_file.txt", $body);
+
         exec("touch {$article_path}");
-        $command = sprintf("/bin/bash write_article.sh %s >> %s",
+        $command = sprintf("/bin/bash write_article.sh >> %s",
             escapeshellarg($body),
             $article_path
         );

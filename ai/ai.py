@@ -7,6 +7,10 @@ from dotenv import load_dotenv
 # Laad de variabelen uit het .env-bestand
 load_dotenv()
 
+# Open het bestand in schrijfmodus
+with open('source_file.txt', 'r') as file:
+    topic = file.read()
+
 # Verkrijg de database-informatie uit de omgevingsvariabelen
 dbuser = os.getenv('DB_USERNAME')
 dbpassword = os.getenv('DB_PASSWORD')
@@ -14,14 +18,6 @@ dbdatabase = os.getenv('DB_DATABASE')
 
 os.environ["OPENAI_API_KEY"] = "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"
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
-
-# Definieer en parse command-line argumenten
-parser = argparse.ArgumentParser(description="Controleer en genereer artikelen over een specifiek onderwerp.")
-parser.add_argument('topic', type=str, help='Het onderwerp van het artikel')
-args = parser.parse_args()
-
-# Haal het topic uit de command-line argumenten
-topic = args.topic
 
 # Verbind met de MySQL-database
 connection = mysql.connector.connect(

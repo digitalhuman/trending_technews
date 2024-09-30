@@ -42,7 +42,7 @@ class PostMastodon extends Command
      */
     public function handle()
     {
-        $this->access_token = $this->argument("access_token");
+        $this->access_token = $this->argument("access_token") ?? "";
         $this->endpoint = $this->argument("base_url") ?? "";
         if(empty($this->endpoint)){
             $this->endpoint = config("services.mastodon.base_url") ?? "";
