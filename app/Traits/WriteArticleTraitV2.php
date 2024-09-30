@@ -30,10 +30,7 @@ trait WriteArticleTraitV2
         file_put_contents("./source_file.txt", $body);
 
         exec("touch {$article_path}");
-        $command = sprintf("/bin/bash write_article.sh >> %s",
-            escapeshellarg($body),
-            $article_path
-        );
+        $command = sprintf("/bin/bash write_article.sh >> %s", $article_path);
         exec($command, $output, $retval);
 
         if($retval !== 0){
