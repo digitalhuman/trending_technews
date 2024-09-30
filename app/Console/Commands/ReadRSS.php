@@ -57,9 +57,9 @@ class ReadRSS extends Command
      */
     public function handle()
     {
-        \Log::info("Reading RSS feeds.");
-
         $provider = $this->argument("provider");
+        \Log::info("Reading RSS feed {$provider}.");
+
         switch($provider){
             case "securitymag":
                 $service = new SecurityMagazinService();
@@ -118,6 +118,8 @@ class ReadRSS extends Command
         }
         $provider = new RSSServiceProvider($service);
         $provider->read();
+
+        \Log::info("END reading RSS feed {$provider}.");
 
         return 0;
     }
