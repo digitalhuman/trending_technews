@@ -48,17 +48,17 @@ articles_summary = " ".join([article[0] for article in existing_articles])
 # Maak een prompt met de samenvatting van bestaande artikelen en het nieuwe onderwerp
 prompt = (
     f"Eerdere artikelen: {articles_summary}\n\n"
-    f"Schrijf een uitgebreid nieuwsartikel over: {topic} in het Nederlands. Let goed op de Nederlandse spelling, grammatica en het gebruik van hoofdletters. "
-    f"Beoordeel of dit onderwerp al behandeld is.\n"
-    f"Je bedenkt een eigen SEO vriendelijke titel.\n"
-    f"Voeg ook 5 keywords toe. Geef de naam van de bronnen waarop jouw artiekel is geschreven inclusief url.\n"
-    f"Gebruik de volgende JSON structuur: \n\n"
+    f"Je leest de volgende tekst {topic}. Schrijf nu een uitgebreid nieuwsartikel, in het Nederlands.\n"
+    f"Je let goed op de Nederlandse spelling, grammatica en het gebruik van hoofdletters en leestekens.\n"
+    f"Je zorgt dat het onderwerp niet al is behandeld door te kijken naar de eerdere artiekelen. Anders stop je het process en retourneer je 'bestaat al'\n"
+    f"Je bedenkt zelf, een eigen SEO vriendelijke titel.\n"
+    f"Voeg ook exact 5 keywords toe. Geef de naam van de bronnen waarop jouw artiekel is geschreven inclusief url.\n"
+    f"Gebruik altijd de volgende JSON structuur: \n"
     f"titel, inleiding, inhoud, achtergrond, conclusie, bronnen en keywords"
 )
 system = (
-    f"You are a journalist writing news articles in Dutch. Ensure that your articles are based solely on information from primary sources. Avoid using secondary or tertiary sources. "
-    f"Output the result in JSON format.\n"
-    f"You also find 1 or more images matching the topic. You check that the image exists. You put the links to the images in the JSON structure as the attribute 'attachments'"
+    f"You are a journalist writing high quality news articles in Dutch. Ensure that your articles are based solely on information from primary sources. Avoid using secondary or tertiary sources. "
+    f"Output the result in JSON format without any additional info or comments.\n"
 )
 
 response = client.chat.completions.create(

@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Models\ApplicationAccessToken;
 use App\Models\ArticleSignatures;
 use App\Models\TrendingNews;
 use App\Traits\CheckTitleExistsTrait;
@@ -10,11 +9,8 @@ use App\Traits\GoogleIndexTrait;
 use App\Traits\IndexNowTrait;
 use App\Traits\PostToSocialMedia;
 use App\Traits\RedditPost;
+use App\Traits\WriteArticleTraitV2;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Http;
-use Noweh\TwitterApi\Client;
-use TwitterAPIExchange;
 
 class WriteArticle extends Command
 {
@@ -23,6 +19,7 @@ class WriteArticle extends Command
     use PostToSocialMedia;
     use CheckTitleExistsTrait;
     use RedditPost;
+    use WriteArticleTraitV2;
 
     /**
      * The name and signature of the console command.
@@ -48,34 +45,8 @@ class WriteArticle extends Command
         $topic = (string)$this->argument("topic");
         if(!empty($topic)) {
 
-            $id = date("YmdHis");
-            //Create storage
-            @mkdir(storage_path("articles"));
-            $article_path = storage_path("articles")."/{$id}-article.json";
-
-            $exec_path = realpath(app_path()."/../")."/ai";
-            chdir($exec_path);
-
-            exec("touch {$article_path}");
-            $command = sprintf("/bin/bash write_article.sh %s >> %s",
-                escapeshellarg($topic),
-                $article_path
-            );
-            exec($command, $output, $retval);
-
-            if($retval !== 0){
-                \Log::error("Can't execute write article command.");
-                return $retval;
-            }
-
-            $json = file_get_contents($article_path);
-            //@unlink($article_path);
-
-            $article = json_decode($json, true);
-            if(empty($article)){
-                \Log::error("Invalid JSON response when writing/parsing news article.");
-                return -1;
-            }
+            //Write the article
+            $article = $this->writeArticle($topic);
 
             if(($news_article = $this->createArticle($article)) !== false){
 

@@ -15,6 +15,7 @@ use App\Traits\PostToSocialMedia;
 use App\Traits\RedditPost;
 use App\Traits\IndexNowTrait;
 use Illuminate\Support\Facades\Http;
+use App\Traits\WriteArticleTraitV2;
 
 class BaseRSSService implements RSSServiceInterface
 {
@@ -27,6 +28,7 @@ class BaseRSSService implements RSSServiceInterface
     use GetOGImageTag;
     use PostToSocialMedia;
     use RedditPost;
+    use WriteArticleTraitV2;
 
     /**
      * Store feed results
@@ -74,29 +76,42 @@ class BaseRSSService implements RSSServiceInterface
 
                 sleep(rand(1,3)); //Sleep 3/7 seconds prevent rate limit
 
-                /** @var array $article */
-                $new_article = $this->writeArticle($article["url"]);
-                if (!empty($new_article)) {
+                //Get the source article
+                $source_article = $this->getArticleByUrl($article["url"]);
 
-                    \Log::info("Article written: {$new_article["title"]}");
+                /** @var array $article */
+                $new_article = $this->writeArticle($source_article);
+                if (!empty($new_article) && is_array($new_article) && isset($new_article["titel"])) {
+
+                    \Log::info("Article written: {$new_article["titel"]}");
 
                     //Check if title exists
-                    $titleExists = $this->titleExists($new_article["title"]);
+                    $titleExists = $this->titleExists($new_article["titel"]);
 
-                    if ($titleExists !== true && isset($new_article["body"])) {
+                    $body = sprintf("%s\n\n%s\n\n%s\n\n%s",
+                        $new_article["inleiding"],
+                        $new_article["inhoud"],
+                        $new_article["achtergrond"],
+                        $new_article["conclusie"]
+                    );
+
+                    if ($titleExists !== true && !empty($body)) {
 
                         //Handles CVE detection and write article
-                        if(!$this->handleCVE($new_article["body"])){
+                        if(!$this->handleCVE($body)){
                             $this->handleCVE($titleExists);
                         }
+
                         //Combine sources or single source
-                        if(isset($article["sources"]) && is_array($article["sources"])){
-                            $sources = $article["sources"];
-                        }else{
-                            $sources = [$article["url"]];
+                        $sources = [$article["url"]];
+                        if(isset($article["bronnen"]) && is_array($article["bronnen"])){
+                            foreach ($article["bronnen"] as $source) {
+                                $sources[] = $source["url"];
+                            }
                         }
 
                         //Replace P tags
+                        /* volgens mij nu onnodig.
                         $plain_body = str_replace([
                             "<p>",
                             "</p>"
@@ -104,20 +119,24 @@ class BaseRSSService implements RSSServiceInterface
                             "",
                             "\r\n\r\n"
                         ], $new_article["body"]);
+                        */
 
                         $news = TrendingNews::create([
                             "title" => $titleExists,
-                            "description" => $plain_body,
-                            "sources" => $sources,
+                            "description" => $body,
+                            "sources" => array_unique($sources),
                             "keywords" => (count($new_article["keywords"]) > 0 ? $new_article["keywords"] : ["TechNews"]),
                             "published_at" => $article["created"],
                             "signature" => $article["signature"],
                             "img_urls" => ($article["attachments"] ?? [])
                         ]);
-                        ArticleSignatures::firstOrCreate([
-                            "url" => $article["url"],
-                            "signature" => $article["signature"]
-                        ]);
+
+                        foreach ($sources as $source) {
+                            ArticleSignatures::firstOrCreate([
+                                "url" => $source,
+                                "signature" => hash("sha256", $source)
+                            ]);
+                        }
 
                         $articles[] = $news->id;
 
@@ -125,11 +144,17 @@ class BaseRSSService implements RSSServiceInterface
                     }
                 }
             }else{
-                \Log::info($article["title"]." with url ".$article["url"]." already exists.");
+                \Log::info($article["title"]." | already exists. Source url: {$article["url"]}");
             }
         }//End foreach
 
         if (count($articles) > 0) {
+
+            if(app()->environment(['local', 'staging'])){
+                //We don't post on staging or local
+                return 0;
+            }
+
             $lucky_lot = rand(0, count($articles)-1);
 
             $this->handleSocials($articles[$lucky_lot]);
@@ -150,31 +175,6 @@ class BaseRSSService implements RSSServiceInterface
     public function read(string $feed_url = "")
     {
         //implemented in extended class
-    }
-
-    /**
-     * Write article and return title, body, keywords
-     * @param string $link
-     * @return array|null
-     */
-    public function writeArticle(string $link): ?array
-    {
-        \Log::info("Writing article for {$link}");
-
-        $article = $this->getArticleByUrl($link);
-
-        $question = "Schrijf een hoogwaardig, SEO vriendelijk artikel van de volgende tekst in het Nederlands. Maak gebruik van paragrafen. ";
-        $question .= "Denk aan: Correct gebruik van hoofdletters, kleine letters, leestekens, spelling en grammatica. ";
-        $question .= "Bedenk er direct een goede titel bij, inclusief 5 unieke SEO keywords. ";
-        $question .= "Geef je response terug als een JSON, zonder verdere tekst of andere toevoegingen. Gebruik ";
-        $question .= "de volgende keys in de JSON structuur: title, body, keywords. Hier is het artiekel: %s";
-
-        $result = $this->askChatGPT(
-            sprintf($question, $article)
-        );
-        $clean_result = str_replace(['```json', '```'], "", $result);
-
-        return json_decode($clean_result, true);
     }
 
     /**
