@@ -119,7 +119,7 @@ class ReadRSS extends Command
         $provider = new RSSServiceProvider($service);
         $provider->read();
 
-        \Log::info("END reading RSS feed {$provider}.");
+        \Log::info("END reading RSS feed.");
 
         return 0;
     }
