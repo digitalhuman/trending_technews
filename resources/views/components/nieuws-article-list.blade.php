@@ -1,6 +1,6 @@
 <?php
 if (!isset($limit) ) {
-    $limit = 20;
+    $limit = 10;
 }
 if (empty($articles)) {
     $articles = \App\Models\TrendingNews::whereRaw("YEAR(published_at)=".date("Y"))

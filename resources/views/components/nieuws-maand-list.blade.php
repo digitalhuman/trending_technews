@@ -12,7 +12,7 @@ $months = TrendingNews::whereRaw("YEAR(published_at)=".date("Y"))
     ->selectRaw("DISTINCT MONTH(published_at) AS month")
     ->orderBy("published_at", "DESC")
     ->get()
-    ->take(20);
+    ->take(10);
 
 ?>
 @if(count($months) > 0)

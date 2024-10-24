@@ -106,7 +106,7 @@ $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))
                     <br/>
                     <div style="display: flex;">
                         <div style="align-content: center; justify-content: center; line-height: 2;">
-                    @foreach(\App\Models\TrendingNews::popular()->select("keywords")->get()->take(10 as $article)
+                    @foreach(\App\Models\TrendingNews::popular()->select("keywords")->get()->take(10 as $article))
                         @component("components/keywords", ["keywords" => $article->keywords])
                         @endcomponent
                     @endforeach
