@@ -126,8 +126,7 @@ class NewsController extends Controller
      */
     public function mostRead(Request $request)
     {
-        $articles = TrendingNews::whereRaw("MONTH(published_at)=MONTH(now())")
-            ->whereRaw("YEAR(published_at)=YEAR(now())")
+        $articles = TrendingNews::whereRaw("YEAR(published_at)=YEAR(now())")
             ->orderBy("views", "DESC")
             ->orderBy("published_at", "DESC")
             ->get()

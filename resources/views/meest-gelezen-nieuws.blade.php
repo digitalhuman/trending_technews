@@ -22,8 +22,8 @@ $maand = $monthName(date("n", strtotime($pubDate)));
     </header>
     <div class="bg-light">
 
-    @component("components/horizontal-news-scroller", ["items" => $articles])
-    @endcomponent()
+        @component("components/nieuws-article-list", ["articles" => $articles, "peek" => true])
+        @endcomponent
 
     </div>
 
@@ -40,6 +40,7 @@ $maand = $monthName(date("n", strtotime($pubDate)));
                 @endcomponent
             </div>
         </div>
+        <br />
     </main>
 </article>
 </body>

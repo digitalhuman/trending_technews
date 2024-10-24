@@ -37,6 +37,10 @@
                 if (stristr($path, "games/nieuws")) {
                     $games = "active";
                 }
+                if (stristr($path, "most-read-news")) {
+                    $mostRead = "active";
+                }
+
                 ?>
                 <li class="{{$cybersecurity ?? ""}}">
                     <a href="/cybersecurity/nieuws">Cybersecurity nieuws</a>
@@ -52,6 +56,9 @@
                 </li>
                 <li class="{{$games ?? ""}}">
                     <a href="/games/nieuws">Game nieuws</a>
+                </li>
+                <li class="{{$mostRead ?? ""}}">
+                    <a href="/most-read-news">Meest gelezen</a>
                 </li>
                 <li><a href="/trending-news" style="color: black;">Actueel nieuws <span class="sr-only">(current)</span></a></li>
             </ul>
