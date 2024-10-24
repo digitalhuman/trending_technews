@@ -1,6 +1,6 @@
 @extends("themes/general-theme")
 @section("page-title", "Nieuws overzicht {$maand} | Trending tech nieuws")
-<body>
+@section('body')
 @component("components/navbar")
 @endcomponent
 <article class="container">
@@ -21,5 +21,4 @@
         </div>
     </main>
 </article>
-</body>
-</html>
+@endsection()
