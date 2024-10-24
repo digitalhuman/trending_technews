@@ -1,3 +1,5 @@
+@extends("themes/general-theme")
+@section("page-title", "Meest gelezen nieuws | Trending tech nieuws")
 <?php
 use App\Models\TrendingNews;
 use Jenssegers\Agent\Agent;
@@ -15,9 +17,7 @@ $monthName = function(int $maand) {
 
 $maand = $monthName(date("n", strtotime($pubDate)));
 ?>
-@extends("themes/general-theme")
-@section("page-title", "Meest gelezen nieuws | Trending tech nieuws")
-<body>
+@section('body')
 @component("components/navbar")
 @endcomponent
 <article class="container">
@@ -54,5 +54,4 @@ $maand = $monthName(date("n", strtotime($pubDate)));
         <br />
     </main>
 </article>
-</body>
-</html>
+@endsection()
