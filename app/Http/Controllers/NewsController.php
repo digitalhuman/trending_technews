@@ -120,6 +120,24 @@ class NewsController extends Controller
     }
 
     /**
+     * Meest gelezen nieuws
+     * @param Request $request
+     * @return Application|Factory|View
+     */
+    public function mostRead(Request $request)
+    {
+        $articles = TrendingNews::whereRaw("MONTH(published_at)=MONTH(now())")
+            ->whereRaw("YEAR(published_at)=YEAR(now())")
+            ->orderBy("views", "DESC")
+            ->orderBy("published_at", "DESC")
+            ->get()
+            ->take(35);
+
+        return view("meest-gelezen-nieuws")
+            ->with("articles", $articles);
+    }
+
+    /**
      * @param Request $request
      * @param int $year
      * @param int $month

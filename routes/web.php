@@ -82,19 +82,30 @@ Route::post("/contact", [\App\Http\Controllers\GeneralController::class, "postCo
 
 Route::get("/{category}/nieuws", [
     \App\Http\Controllers\NewsController::class, "byCategory"
-])->name("nieuws-overzicht-by-category");
+])->name("nieuws-overzicht-by-category")
+    ->middleware('cacheResponse');
 
 Route::get("/tag/{tag}", [
     \App\Http\Controllers\NewsController::class, "byTag"
-])->name("nieuws-overzicht-by-tag");
+])->name("nieuws-overzicht-by-tag")
+    ->middleware('cacheResponse');
 
 Route::get("/overzicht/{maand?}/{jaar?}", [
     \App\Http\Controllers\NewsController::class, "all"
-])->name("nieuws-overzicht-maand-jaar");
+])->name("nieuws-overzicht-maand-jaar")
+    ->middleware('cacheResponse');
+
+Route::get("/most-read-news", [
+    \App\Http\Controllers\NewsController::class, "mostRead"
+])
+    ->name("meest-gelezen-nieuws")
+    ->middleware('cacheResponse');
 
 Route::get("/trending-news", [
     \App\Http\Controllers\NewsController::class, "index"
-])->name("home");
+])->name("home")
+    ->middleware('cacheResponse');
+
 Route::get("/trending-news/{year}/{month?}/{id?}/{title?}", [
     \App\Http\Controllers\NewsController::class, "show"
 ])->name("show.nieuws.article");

@@ -8,12 +8,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use IntlDateFormatter;
 use Illuminate\Database\Eloquent\Builder;
 use App\Traits\CreateSlugTrait;
+use App\Traits\ModelClearCache;
 
 class TrendingNews extends Model
 {
     use HasFactory;
     use CreateSlugTrait;
     use SoftDeletes;
+    use ModelClearCache;
 
     protected $fillable = [
         "title",
