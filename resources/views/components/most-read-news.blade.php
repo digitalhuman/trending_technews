@@ -2,7 +2,7 @@
 use App\Models\TrendingNews;
 
 if(!isset($limit)){
-    $limit = 20;
+    $limit = 10;
 }
 
 if(isset($month_year)){
