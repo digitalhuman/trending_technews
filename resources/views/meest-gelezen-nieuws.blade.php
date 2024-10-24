@@ -1,5 +1,9 @@
 <?php
 use App\Models\TrendingNews;
+use Jenssegers\Agent\Agent;
+
+$agent = new Agent();
+
 $pubDate = \Illuminate\Support\Carbon::now(new DateTimeZone("Europe/Amsterdam"))->format("Y-m-d H:i:s");
 
 $monthName = function(int $maand) {
@@ -22,8 +26,15 @@ $maand = $monthName(date("n", strtotime($pubDate)));
     </header>
     <div class="bg-light">
 
-        @component("components/nieuws-article-list", ["articles" => $articles, "peek" => true])
-        @endcomponent
+        @if($agent->isMobile())
+            <h2 class="h2">Swipe door het meest gelezen nieuws</h2>
+            @component("components/horizontal-news-scroller", ["items" => $articles])
+            @endcomponent()
+        @else
+            <h2>Meest gelezen nieuws</h2>
+            @component("components/nieuws-article-list", ["articles" => $articles, "peek" => true])
+            @endcomponent
+        @endif
 
     </div>
 
