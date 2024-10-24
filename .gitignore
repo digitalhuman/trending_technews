@@ -4,3 +4,5 @@
 vendor/
 node_modules/
 ._logo-wide-light.png
+
+.DS_Store
