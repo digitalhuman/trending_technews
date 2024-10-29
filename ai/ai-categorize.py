@@ -12,7 +12,7 @@ dbuser = os.getenv('DB_USERNAME')
 dbpassword = os.getenv('DB_PASSWORD')
 dbdatabase = os.getenv('DB_DATABASE')
 
-os.environ["OPENAI_API_KEY"] = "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"
+os.environ["OPENAI_API_KEY"] = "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"
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 parser = argparse.ArgumentParser(description="Maximaal aantal")
