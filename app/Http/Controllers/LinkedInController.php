@@ -26,7 +26,7 @@ class LinkedInController extends Controller
             "client_id" => $this->client_id,
             "redirect_uri" => $this->redirect_uri,
             "state" => $state,
-            "scope" => "w_member_social openid profile r_liteprofile"
+            "scope" => "w_member_social openid profile r_liteprofile w_organization_social r_organization_social"
         ]);
 
         return redirect("https://www.linkedin.com/oauth/v2/authorization?".$url, 301);
