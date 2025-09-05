@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Http;
 
 class LinkedInController extends Controller
 {
-    protected $client_id = "773oftyzcu4u2t";
+    protected $client_id = "****";
 
-    protected $client_secret = "Voy4KqEXfS2aPG4q";
+    protected $client_secret = "****";
 
     protected $redirect_uri = "https://www.trendingtech.news/oauth/linkedin/callback";
 

@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Http;
 
 class InoReaderController extends Controller
 {
-    protected $client_id = "1000002750";
+    protected $client_id = "****";
 
-    protected $client_secret = "ZLOc1eCl9zlJzsmautbdJYpKbAydMOkj";
+    protected $client_secret = "****";
 
     protected $redirect_uri = "https://staging.trendingtech.news/oauth2/inoreader/callback";
 

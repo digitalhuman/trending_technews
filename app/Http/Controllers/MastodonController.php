@@ -22,21 +22,6 @@ class MastodonController extends Controller
         if(app()->environment("production")){
             $this->redirect_uri = str_replace("staging", "www", $this->redirect_uri);
         }
-
-        /*
-        $this->base_url = "https://mastodon.cloud";
-        $this->client_id = "KDCOv-HahSRzcerA9paBQ5jH_gdGzRfcopncbCAF9mQ";
-        $this->client_secret = "ehGGluGH9ESrHxQtUnx56Au0MsH5AfsDpokVS4aTVT0";
-        $this->redirect_uri = config("services.mastodon.redirect_uri") ?? "";
-        */
-
-        //Infosec.exchange.
-        /*
-        $this->base_url = "https://infosec.exchange";
-        $this->client_id = "D2vbCqyvcam1p-1jwdA96mefKt1Wu8iGpl4-Q2mnoxM";
-        $this->client_secret = "diN1wzFb4xy8N6UmOMQjm6N1bu0W1OtHO5_Q9TvNaRU";
-        $this->redirect_uri = "https://staging.trendingtech.news/oauth2/mastodon/callback";
-        */
     }
 
     /**
