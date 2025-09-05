@@ -51,8 +51,8 @@ class IndexNow extends Command
 
         $post = [
             "host" => "www.trendingtech.news",
-            "key" => "4c8bada9542e4b6da9150bf766634701",
-            "keyLocation" => "https://www.trendingtech.news/4c8bada9542e4b6da9150bf766634701.txt",
+            "key" => "****",
+            "keyLocation" => "https://www.trendingtech.news/****.txt",
             "urlList" => $urls
         ];
         $response = Http::withHeaders([

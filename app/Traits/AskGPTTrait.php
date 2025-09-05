@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Http;
 
 trait AskGPTTrait
 {
-    private $openai_access_token = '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';
+    private $openai_access_token = '****';
 
     private $openai_model = 'gpt-4-turbo-preview';
 

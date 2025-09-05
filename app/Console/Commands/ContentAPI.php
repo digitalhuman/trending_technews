@@ -26,7 +26,7 @@ class ContentAPI extends Command
      * Bing Webmaster API key
      * @var string
      */
-    protected string $api_key = "74b34cd2383149b2a0de5a42fd83d6dd";
+    protected string $api_key = "****";
 
     /**
      * Execute the console command.
